@@ -329,6 +329,18 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 .tarif.star{font-size:1.1rem;border-color:var(--accent);background:#fdf1ef}
 .tarif.star b{color:var(--accent)}
 .tarif.sans{font-size:.8rem;color:var(--gris)}
+.privbox{border:2px solid #c8913a;background:#fffaf0;border-radius:3px;margin:10px 0 6px;padding:10px 12px}
+.privbox>.tarif{padding:0;margin:0 0 4px}.privbox .pv-t{color:#8a5d17;font-size:1rem}
+.pv-court{list-style:none;font-size:.88rem;margin:2px 0 4px 28px}.pv-court li{margin:2px 0}
+.pv-voir{display:inline-block;margin-left:28px;font-size:.85rem;color:var(--accent)}
+.pv-detail{margin-top:8px}.pv-pack{display:block;width:100%;height:auto;margin:8px 0}
+.pv-liste{list-style:none;font-size:.88rem;line-height:1.5}.pv-liste li{margin:0 0 10px;padding-left:1.7rem;position:relative}
+.pv-pic{position:absolute;left:0;top:0}.pv-g{color:var(--gris)}
+.pv-livres{display:flex;gap:10px;margin:8px 0 4px}
+.pv-livre{flex:1;border:1px solid var(--gris-clair);background:#fff;border-radius:2px;padding:8px;text-align:center;cursor:pointer;font-size:.8rem;line-height:1.3;text-transform:none;letter-spacing:normal;font-weight:400;color:var(--texte)}
+.pv-livre img{display:block;width:100%;height:auto;margin-bottom:6px}.pv-livre input{width:16px;height:16px;margin:0 4px 0 0;padding:0;vertical-align:middle;accent-color:#d8281f}
+.pv-livre:has(input:checked){border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.pv-reste{font-size:.82rem;font-weight:600;color:var(--accent)}
 .tarif.privilege{font-size:.8rem;color:var(--gris);align-items:flex-start;position:relative}
 .tarif.privilege small{display:block;font-size:.78rem;color:var(--gris);margin-top:2px}
 .priv-i{display:inline-block;margin-top:3px;font-size:.78rem;color:var(--accent);text-decoration:underline;cursor:pointer}
@@ -602,8 +614,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
     <div id="f-resa" style="display:none">
       <div class="fgrid"><div class="field"><label for="f-places">Nombre de places</label><input id="f-places" type="number" min="1" value="1"><div id="f-places-min" style="display:none;color:#d62828;font-size:.85rem;margin-top:.4rem">Si vous prenez l'option entreprise pour pitcher sur scène, vous devez prendre au moins 10 billets. Si vous voulez juste venir en équipe, passez par les billets unitaires et mettez le nombre que vous souhaitez.</div></div></div>
       <div class="tarifs">
-        <label class="tarif star"><input type="radio" name="tarif" value="partenaire"><span id="t-norm-txt"><b>Tarif normal — 20&nbsp;€</b></span></label>
-        <label class="tarif"><input type="radio" name="tarif" value="reduit"><span id="t-red-txt"><b>Tarif réduit — 15&nbsp;€</b> (étudiants, demandeurs d'emploi…) · justificatif à présenter à l'entrée</span></label>
+        <label class="tarif star"><input type="radio" name="tarif" value="partenaire"><span id="t-norm-txt"><b>Tarif normal — 20&nbsp;€</b> · placement libre</span></label>
+        <label class="tarif"><input type="radio" name="tarif" value="reduit"><span id="t-red-txt"><b>Tarif réduit — 15&nbsp;€</b> · placement libre (étudiants, demandeurs d'emploi…) · justificatif à présenter à l'entrée</span></label>
         <p id="red-accord" style="display:none;margin:.1rem 0 .6rem 1.8rem;color:#444;font-size:.78rem;line-height:1.4">✔ J’autorise que mes informations soient partagées avec des acteurs susceptibles d’accélérer mon retour à l’emploi.</p>
         <label class="tarif" id="t-ent" style="display:none"><input type="radio" name="tarif" value="entreprise"><span><b>Mon entreprise recrute — dès 10 places, 200&nbsp;€</b><span id="t-ent-txt"></span> <b id="t-ent-slots" style="color:var(--accent)"></b></span></label>
         <div id="f-ent-wrap" class="fgrid" style="display:none;margin-top:.6rem">
@@ -616,16 +628,23 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
           <div class="field"><label for="f-statut">Je suis</label><select id="f-statut"><option value="Demandeur d'emploi">Demandeur d'emploi</option><option value="Étudiant">Étudiant</option><option value="Autre">Autre</option></select></div>
           <div class="field" id="f-ft-wrap"><p class="petit" style="margin:.4rem 0 0">Votre statut sera vérifié à l'entrée : pensez à apporter votre justificatif.</p><input id="f-ft" type="hidden" value=""></div>
         </div>
-        <label class="tarif privilege" id="t-priv"><input type="radio" name="tarif" value="privilege"><span><b>Offre Privilège — 50&nbsp;€ TTC</b><small>Vous invitez un client ou un proche pour un moment un peu spécial&nbsp;?</small><a href="#" class="priv-i" id="priv-i" aria-expanded="false" aria-controls="priv-pop">Voir tout ce qui est inclus</a>
-          <div class="privpop" id="priv-pop" role="dialog" hidden>
-            <h4>Vous invitez vos clients ou un proche pour une occasion spéciale&nbsp;?</h4>
-            <ul>
-              <li>Une place numérotée à votre nom en <b>Carré Or</b> (3 premiers rangs)</li>
-              <li>Un coffret cadeau sur son siège : un livre (prix de vente seul : 20&nbsp;€) — <a href="/livres.html?livre=reuje#bon" target="_blank" rel="noopener">Recruter est un jeu d'enfant</a> ou <a href="/livres.html?livre=tjej#bon" target="_blank" rel="noopener">Trouver un job est un jeu d'enfant</a> — et un pack souvenir (prix de vente seul : 15&nbsp;€)</li>
-              <li>Un verre au bar du théâtre ou au bar partenaire à côté</li>
+        <div class="privbox" id="t-priv">
+          <label class="tarif"><input type="radio" name="tarif" value="privilege"><span><b class="pv-t">⭐ Offre Privilège — 50&nbsp;€ la place</b></span></label>
+          <ul class="pv-court"><li>👑 Votre place en Carré Or (dans l'un des 3 premiers rangs)</li><li>📕 Votre livre en édition papier, à choisir (prix de vente public 20&nbsp;€)</li><li>🎁 Votre pack souvenir de la pièce</li></ul>
+          <a href="#" class="pv-voir" id="pv-voir">Voir le détail</a>
+          <div class="pv-detail" id="pv-detail" hidden>
+            <ul class="pv-liste">
+              <li><span class="pv-pic">👑</span><b>Votre place en Carré Or</b>, dans l'un des 3 premiers rangs, avec votre pack souvenir qui vous attend sur votre siège</li>
+              <li><span class="pv-pic">📕</span><b>Votre livre en édition papier, à choisir</b> <span class="pv-g">(prix de vente public 20&nbsp;€)</span> :
+                <div class="pv-livres">
+                  <label class="pv-livre"><img src="/images/livre/couverture-reuje.jpg" width="700" height="993" alt="Recruter est un jeu d'enfant"><input type="radio" name="livre" value="Recruter est un jeu d'enfant"><b>Recruter est un jeu d'enfant</b></label>
+                  <label class="pv-livre"><img src="/images/livre/couverture-tjej.jpg" width="700" height="993" alt="Trouver un job est un jeu d'enfant"><input type="radio" name="livre" value="Trouver un job est un jeu d'enfant"><b>Trouver un job est un jeu d'enfant</b></label>
+                </div></li>
+              <li><span class="pv-pic">🎁</span><b>Votre pack souvenir de la pièce</b>, dans le sac ODYSSÉE BUREAUTIQUE : le sous-main de Delphine, la gourde de Pascal, le stylo, le badge, les Post-it, le jeu de cartes des questions à poser en entretien d'embauche et l'affiche <span class="pv-g">(vendu 15&nbsp;€ sur place)</span>
+                <img class="pv-pack" src="/assets/ovr/pack-souvenir.jpg?v=2" width="1000" height="1777" alt="Le pack souvenir de la pièce : sac ODYSSÉE BUREAUTIQUE, sous-main, gourde, stylo, badge, Post-it, jeu de cartes, affiche et livre"></li>
             </ul>
-            <p class="fin">Faites vivre un moment d'exception à votre invité.</p>
-          </div></span></label>
+          </div>
+        </div>
         <hr class="tsep">
         <label class="refus"><input type="checkbox" id="f-accord"><span class="petit"><b>Option veille d'emploi</b> — Je suis à l'écoute d'une opportunité d'emploi, je souhaite que mes coordonnées soient transmises à des cabinets de recrutement et à des portails d'emploi.</span></label>
       </div>
@@ -644,7 +663,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
       <a href="#" id="f-code-lien" class="codelien">Vous avez un code&nbsp;?</a>
       <div id="f-code-wrap" style="display:none"><input id="f-code" class="codeinput" type="text" placeholder="Votre code" autocomplete="off"></div>
       <div id="fe-ancre"></div>
-      <p class="photonote">Si je suis pris en photo ou filmé pendant la soirée, j'accepte que ces images servent à la communication de la pièce. Je peux retirer mon accord à tout moment en écrivant à <a href="mailto:contact@onvousrappellera.fr">contact@onvousrappellera.fr</a>.</p>
+      
     </div>
     <div id="f-alerte" style="display:none">
       <label class="refus"><input type="checkbox" id="f-part">
@@ -675,7 +694,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
       </div>
     </details>
     <p class="liens" style="text-align:center;margin-top:1.4rem;color:var(--gris);font-size:.92rem">Une question ? <a href="tel:0610703090">06 10 70 30 90</a></p>
-    <p class="liens" style="text-align:center;font-size:.8rem;margin-top:.6rem"><a href="/entreprises.html" style="color:var(--gris)">Vous voulez faire jouer la pièce en représentation privée dans votre entreprise ?</a></p>
+    
   </div>
 </section>
 
@@ -874,7 +893,7 @@ document.addEventListener('DOMContentLoaded',function(){
       var tfp=tarifChoisi();
       window.OVR_DINER=!!(g('f-diner')&&g('f-diner').checked); if(window.ovrOrigine) ovrOrigine(p.email,S.c,'Site onvousrappellera.fr',p.code,p.reco);
       fetch('https://thierryb.app.n8n.cloud/webhook/billetterie-paiement',{method:'POST',headers:{'Content-Type':'text/plain'},
-        body:JSON.stringify({seance:S.c,tarif:tfp,qty:parseInt(p.places,10)||1,prenom:p.prenom,nom:p.nom,email:p.email,portable:p.telephone,statut:p.statut,ft:p.france_travail,accord:g('f-accord').checked,code:p.code,reco:p.reco||'',source:'grand-public',diner:!!(g('f-diner')&&g('f-diner').checked),cadeau_url:cadeauUrl(S,p,tfp)})})
+        body:JSON.stringify({seance:S.c,tarif:tfp,qty:parseInt(p.places,10)||1,prenom:p.prenom,nom:p.nom,email:p.email,portable:p.telephone,statut:p.statut,ft:p.france_travail,accord:g('f-accord').checked,code:p.code,reco:p.reco||'',source:'grand-public',livre:(tfp==='privilege'&&document.querySelector('input[name=livre]:checked'))?document.querySelector('input[name=livre]:checked').value:'',diner:!!(g('f-diner')&&g('f-diner').checked),cadeau_url:cadeauUrl(S,p,tfp)})})
         .then(function(r){return r.json();})
         .then(function(d){ var cu=cadeauUrl(S,p,tfp); if(d&&d.ok&&d.invite){ if(cu){ show('ok','<b>'+esc(d.message)+'</b>'+lienCadeau(cu)); return; } var lu2=LIEUX[S.l], rep=/^[a-z]{2,3}(22|26)nov$/i.test(p.code||''); show('ok','<b>'+esc(d.message)+'</b>'+(rep&&lu2?'<br><br><span style="color:#c00;font-weight:700">⚠️ Attention, le lieu a changé : ce n\'est plus le Passage vers les Étoiles.</span><br><b>Votre nouveau lieu : <u>'+esc(lu2.n)+', '+esc(lu2.a)+'</u></b>':'')); return; } if(d&&d.ok&&d.url){ if(window.FE) FE.memoriser({seance:p.ville+' — '+p.date,qty:parseInt(p.places,10)||1,pu:PRIX[tfp],tarif:LIB[tfp],prenom:p.prenom,nom:p.nom,email:p.email,portable:p.telephone}); if(cu){ try{ localStorage.setItem('ovrCadeau',JSON.stringify({u:cu,t:Date.now()})); }catch(e){} } location.href=d.url; return; } show('ko',esc((d&&d.message)||'Le paiement n\'a pas pu être préparé.')+' Rien n\'a été débité.'); btn.disabled=false; })
         .catch(function(){ show('ko','Connexion impossible avec le service de paiement. Rien n\'a été débité. Réessayez dans un instant, ou appelez-nous au 06 10 70 30 90.'); btn.disabled=false; });
@@ -1229,14 +1248,14 @@ window.PROP_LIVE=true;
   if(e){
    g('soiree-prog').innerHTML=(e.ent?'<p style="margin:.3rem 0"><b style="color:var(--accent)">'+e.ent+'</b> — Présentations d’employeurs et de regroupements d’entreprises (entreprise qui recrute, fédération locale…), 30 minutes avant le lever de rideau. Les spectateurs en recherche d’emploi viennent y assister.</p>':'')+(e.pres&&!e.ent?'<p style="margin:.3rem 0"><b style="color:var(--accent)">'+e.pres+' – '+e.piece+'</b> — plusieurs associations prennent la parole pour se présenter aux participants.</p>':'')+'<p style="margin:.3rem 0"><b style="color:var(--accent)">'+e.piece+'</b> — La pièce.</p>'+(e.diner?'<p style="margin:.3rem 0"><b style="color:var(--accent)">En option, dès '+e.diner+'</b> — pour ceux qui le souhaitent, '+(e.carte&&window.carte9?carte9('dîner à la carte'):'dîner')+' sur place avant la pièce.</p>':'')+'<p style="margin:.3rem 0"><b style="color:var(--accent)">Après</b> — '+e.bar+'</p>';
    var dw=g('f-diner-wrap'); if(dw){ dw.style.display=(e.carte&&e.diner)?'flex':'none'; if(!e.carte) g('f-diner').checked=false; g('f-diner-txt').innerHTML='En option : je viens aussi dîner à partir de '+e.diner+' ('+(window.carte9?carte9('voir la carte'):'à la carte')+'). <span style="color:#6b7280">Sans engagement, réglé sur place : c\'est juste pour prévenir le restaurant.</span>'; }
-   g('t-norm-txt').innerHTML=(!e.ent&&e.diner)?'<b>Tarif normal — 20&nbsp;€</b><br>Arrivée au plus tard à <b>'+e.piece+'</b> pour le lever de rideau (dîner en option dès '+e.diner+').':'<b>Tarif normal — 20&nbsp;€</b><br>Arrivée à partir de <b>'+(e.diner||e.ent)+'</b>'+(e.diner?' pour le '+(e.carte&&window.carte9?carte9('dîner'):'dîner'):'')+', et au plus tard à <b>'+e.piece+'</b> pour le lever de rideau.';
-   g('t-red-txt').innerHTML=e.ent?'<b>Tarif réduit (demandeurs d’emploi et étudiants) — 15&nbsp;€</b><br>Arrivée au plus tard à <b>'+e.ent+'</b> pour assister à la présentation d’employeurs.':'<b>Tarif réduit (demandeurs d’emploi et étudiants) — 15&nbsp;€</b> · justificatif à présenter à l’entrée';
+   g('t-norm-txt').innerHTML=(!e.ent&&e.diner)?'<b>Tarif normal — 20&nbsp;€</b> · placement libre<br>Arrivée au plus tard à <b>'+e.piece+'</b> pour le lever de rideau (dîner en option dès '+e.diner+').':'<b>Tarif normal — 20&nbsp;€</b> · placement libre<br>Arrivée à partir de <b>'+(e.diner||e.ent)+'</b>'+(e.diner?' pour le '+(e.carte&&window.carte9?carte9('dîner'):'dîner'):'')+', et au plus tard à <b>'+e.piece+'</b> pour le lever de rideau.';
+   g('t-red-txt').innerHTML=e.ent?'<b>Tarif réduit (demandeurs d’emploi et étudiants) — 15&nbsp;€</b> · placement libre<br>Arrivée au plus tard à <b>'+e.ent+'</b> pour assister à la présentation d’employeurs.':'<b>Tarif réduit (demandeurs d’emploi et étudiants) — 15&nbsp;€</b> · placement libre · justificatif à présenter à l’entrée';
    g('t-ent-txt').innerHTML='<br>Je réserve 10 places et je présente mes offres d’emploi sur scène à <b>'+(e.ent||e.pres)+'</b>'+(e.pres&&!e.ent?', une demi-heure avant le lever de rideau':'')+'. ';
    var l=5-(PRIS[s.c]||0); g('t-ent-slots').textContent=l>0?'Il reste au moins une des 5 places.':'Les 5 places sont déjà prises.';
   } else {
    if(g('f-diner')) g('f-diner').checked=false;
-   g('t-norm-txt').innerHTML='<b>Tarif normal — 20&nbsp;€</b>';
-   g('t-red-txt').innerHTML='<b>Tarif réduit — 15&nbsp;€</b> (étudiants, demandeurs d’emploi…) · justificatif à présenter à l’entrée';
+   g('t-norm-txt').innerHTML='<b>Tarif normal — 20&nbsp;€</b> · placement libre';
+   g('t-red-txt').innerHTML='<b>Tarif réduit — 15&nbsp;€</b> · placement libre (étudiants, demandeurs d’emploi…) · justificatif à présenter à l’entrée';
    var x=document.querySelector('input[name=tarif][value=entreprise]'); if(x&&x.checked){ document.querySelector('input[name=tarif][value=partenaire]').checked=true; }
   }
   var t=(document.querySelector('input[name=tarif]:checked')||{}).value;
@@ -1392,6 +1411,14 @@ window.PROP_LIVE=true;
  setInterval(maj,1000);
  /* null = manquant (bloque) ; sinon le nom retenu */
  window.ovrReco=function(){ var w=g('f-reco-wrap'); if(!w||w.style.display==='none') return ''; var v=sel.value; if(!v) return ''; if(v==='__autre'){ var a=autre.value.trim(); return a?('Autre : '+a):'Autre'; } return v; };
+})();
+</script>
+<script>
+(function(){var d=document.getElementById('pv-detail'),v=document.getElementById('pv-voir'),r=document.querySelector('input[name=tarif][value=privilege]');
+function ouvre(o){d.hidden=!o;v.textContent=o?'Masquer le détail':'Voir le détail';}
+v.addEventListener('click',function(e){e.preventDefault();ouvre(d.hidden);});
+document.querySelectorAll('input[name=tarif]').forEach(function(x){x.addEventListener('change',function(){ouvre(r.checked);});});
+document.getElementById('f-btn').addEventListener('click',function(e){if(r.checked&&!document.querySelector('input[name=livre]:checked')){e.stopImmediatePropagation();ouvre(true);var m=document.getElementById('f-msg');if(m){m.className='msg ko';m.textContent='Merci de choisir votre livre pour l\'Offre Privilège.';}document.querySelector('.pv-livres').scrollIntoView({block:'center'});}},true);
 })();
 </script>
 </body>
