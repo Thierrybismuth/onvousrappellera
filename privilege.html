@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Offre Privilège — ON VOUS RAPPELLERA</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--accent:#d8281f;--gris:#6b7280;--gris-clair:#e7e2d8;--texte:#1c1c1c}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#fff;color:var(--texte);font-family:'Outfit',sans-serif;font-weight:300;line-height:1.6;padding:24px 5% 60px}
+.wrap{max-width:620px;margin:0 auto}
+h1{font-family:'Cormorant Garamond',serif;font-size:1.9rem;line-height:1.15;margin-bottom:6px}
+h1 b{color:var(--accent)}
+.box{border:2px solid #c8913a;background:#fffaf0;border-radius:3px;padding:14px;margin-top:16px}
+.box h2{font-size:1.1rem;color:#8a5d17;margin-bottom:8px}
+ul{list-style:none;font-size:.95rem}li{margin:0 0 14px;padding-left:1.7rem;position:relative}
+.pic{position:absolute;left:0;top:0}.g{color:var(--gris)}
+.livres{display:flex;gap:10px;margin:8px 0 4px}
+.livre{flex:1;border:1px solid var(--gris-clair);background:#fff;border-radius:2px;padding:8px;text-align:center;cursor:pointer;font-size:.82rem;line-height:1.3}
+.livre img{display:block;width:100%;height:auto;margin-bottom:6px}.livre input{accent-color:var(--accent);margin-right:4px;vertical-align:middle}
+.livre:has(input:checked){border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+img.pack{display:block;width:100%;height:auto;margin-top:8px}
+.btn{display:block;width:100%;background:var(--accent);color:#fff;font:600 .95rem 'Outfit',sans-serif;padding:15px;border:none;border-radius:2px;cursor:pointer;margin-top:16px}
+.btn:disabled{opacity:.6}
+.msg{margin-top:12px;font-size:.92rem}.ko{color:var(--accent);font-weight:500}
+.note{font-size:.85rem;color:var(--gris);margin-top:10px}
+</style>
+</head>
+<body><div class="wrap">
+<div id="offre">
+  <h1>Passez en <b>Offre Privilège</b></h1>
+  <p>Votre réservation pour <b style="color:var(--accent)">ON VOUS RAPPELLERA</b> peut passer en Offre Privilège (50&nbsp;€ la place). Seule la différence avec votre billet vous est facturée.</p>
+  <div class="box">
+    <h2>⭐ Offre Privilège</h2>
+    <ul>
+      <li><span class="pic">👑</span><b>Votre place en Carré Or</b>, dans l'un des 3 premiers rangs, avec votre pack souvenir qui vous attend sur votre siège</li>
+      <li><span class="pic">📕</span><b>Votre livre en édition papier, à choisir</b> <span class="g">(prix de vente public 20&nbsp;€)</span> :
+        <div class="livres">
+          <label class="livre"><img src="/images/livre/couverture-reuje.jpg" width="700" height="993" alt="Recruter est un jeu d'enfant"><input type="radio" name="livre" value="Recruter est un jeu d'enfant"><b>Recruter est un jeu d'enfant</b></label>
+          <label class="livre"><img src="/images/livre/couverture-tjej.jpg" width="700" height="993" alt="Trouver un job est un jeu d'enfant"><input type="radio" name="livre" value="Trouver un job est un jeu d'enfant"><b>Trouver un job est un jeu d'enfant</b></label>
+        </div></li>
+      <li><span class="pic">🎁</span><b>Votre pack souvenir de la pièce</b>, dans le sac ODYSSÉE BUREAUTIQUE : le sous-main de Delphine, la gourde de Pascal, le stylo, le badge, les Post-it, le jeu de cartes des questions à poser en entretien d'embauche et l'affiche <span class="g">(vendu 15&nbsp;€ sur place)</span>
+        <img class="pack" src="/assets/ovr/pack-souvenir.jpg?v=2" width="1000" height="1777" alt="Le pack souvenir de la pièce"></li>
+    </ul>
+  </div>
+  <button class="btn" id="go">Je passe en Offre Privilège</button>
+  <div class="msg" id="msg"></div>
+  <p class="note">Le montant exact s'affiche sur la page de paiement sécurisé, avant de valider. Une question ? <a href="tel:0610703090">06 10 70 30 90</a></p>
+</div>
+<div id="merci" hidden>
+  <h1>Merci, c'est fait !</h1>
+  <p>Votre réservation passe en <b>Offre Privilège</b>. Vous allez recevoir un mail de confirmation. Vos numéros de billets ne changent pas.</p>
+  <p class="note">Une question ? <a href="tel:0610703090">06 10 70 30 90</a></p>
+</div>
+</div>
+<script>
+(function(){
+  var q=new URLSearchParams(location.search), msg=document.getElementById('msg'), btn=document.getElementById('go');
+  if(q.get('ok')){ document.getElementById('offre').hidden=true; document.getElementById('merci').hidden=false; return; }
+  var b=q.get('b')||'', e=q.get('e')||'';
+  if(q.get('annule')){ msg.className='msg'; msg.textContent="Paiement annulé : rien n'a été débité. Vous pouvez réessayer quand vous voulez."; }
+  if(!b||!e){ btn.disabled=true; msg.className='msg ko'; msg.textContent='Ce lien est incomplet. Utilisez le lien reçu par mail, ou appelez-nous au 06 10 70 30 90.'; return; }
+  btn.addEventListener('click',function(){
+    var l=document.querySelector('input[name=livre]:checked');
+    if(!l){ msg.className='msg ko'; msg.textContent='Merci de choisir votre livre.'; document.querySelector('.livres').scrollIntoView({block:'center'}); return; }
+    btn.disabled=true; msg.className='msg'; msg.textContent='Préparation du paiement sécurisé…';
+    fetch('https://thierryb.app.n8n.cloud/webhook/billetterie-paiement',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({type:'upgrade',billet:b,email:e,livre:l.value})})
+      .then(function(r){return r.json();})
+      .then(function(d){ if(d&&d.ok&&d.url){ location.href=d.url; return; } msg.className='msg ko'; msg.textContent=(d&&d.message)||'Le paiement n\'a pas pu être préparé. Appelez-nous au 06 10 70 30 90.'; btn.disabled=false; })
+      .catch(function(){ msg.className='msg ko'; msg.textContent="Connexion impossible avec le service de paiement. Rien n'a été débité. Réessayez dans un instant, ou appelez-nous au 06 10 70 30 90."; btn.disabled=false; });
+  });
+})();
+</script>
+</body>
+</html>
