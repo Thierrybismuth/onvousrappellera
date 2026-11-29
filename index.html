@@ -729,10 +729,10 @@ document.addEventListener('DOMContentLoaded',function(){
     "Rennes":[{d:"9 décembre 2026 · 20h",t:"Séance de 20h",l:"T3",c:"REN-1209-20"}],
     "Bordeaux":[{d:"10 décembre 2026 · 18h30",t:"Séance de 18h30",l:"T4",c:"BOR-1210-1830"},{d:"10 décembre 2026 · 20h30",t:"Séance de 20h30",l:"T4",c:"BOR-1210-2030"},{d:"17 décembre 2026 · 18h30",t:"Séance de 18h30",l:"T4",c:"BOR-1217-1830"},{d:"17 décembre 2026 · 20h30",t:"Séance de 20h30",l:"T4",c:"BOR-1217-2030"}],
     "Lyon":[{d:"16 décembre 2026 · 19h",t:"Séance de 19h",l:"T6",c:"LYO-1216-19"},{d:"16 décembre 2026 · 21h",t:"Séance de 21h",l:"T6",c:"LYO-1216-21"}],
-    "Nantes":[{d:"10 janvier 2027 · 15h",t:"Séance de 15h",l:"T7",c:"NAN-0110-15"},{d:"17 janvier 2027 · 15h",t:"Séance de 15h",l:"T7",c:"NAN-0117-15"}]
+    "Nantes":[{d:"10 janvier 2027 · horaire à venir",t:"Horaire à venir",l:"T7",c:"NAN-0110"},{d:"17 janvier 2027 · horaire à venir",t:"Horaire à venir",l:"T7",c:"NAN-0117"}]
   };
   // Séances affichées mais non réservables (réactivable en retirant le code de la liste)
-  var EN_PAUSE=["PAR-1122","PAR-1126"];
+  var EN_PAUSE=["PAR-1122","PAR-1126","NAN-0110","NAN-0117"];
   function pause(o){ return !!(o && EN_PAUSE.indexOf(o.c)>=0); }
   // Billetterie : false = pré-réservation (aucun paiement). true = paiement en ligne Stripe. ?billetterie=1 force l'ouverture pour les tests.
   var BILLETTERIE_OUVERTE=true || new URLSearchParams(location.search).get('billetterie')==='1';
@@ -1303,7 +1303,7 @@ window.PROP_LIVE=true;
    if(m){ var dt=new Date(+m[3],MO[m[2]],+m[1]); jour=JR[dt.getDay()]+' '+m[1]+' '+m[2]; h=m[4]; } else jour=o.d;
    var tr=o.tr||'';
    var emp=EMPC.indexOf(o.c)>=0, f=emp?'Pièce + présentation d’employeurs':'Pièce';
-   var op=document.createElement('option'); op.value=v+'|'+o.d; op.textContent=(emp?'★ ':'')+v+' — '+jour+' — '+h+' — '+f; op.dataset.base=v+' · '+(m?JR[new Date(+m[3],MO[m[2]],+m[1]).getDay()].slice(0,3)+'. '+m[1]+' '+({janvier:'janv.','février':'févr.',septembre:'sept.',octobre:'oct.',novembre:'nov.','décembre':'déc.',juillet:'juil.'}[m[2]]||m[2]):jour)+' · '+h; op.dataset.emp=emp?'1':''; if(emp){ op.className='opt-emp'; op.style.color='#c8102e'; op.style.fontWeight='700'; } ss.appendChild(op);
+   var op=document.createElement('option'); op.value=v+'|'+o.d; op.textContent=(emp?'★ ':'')+v+' — '+jour+' — '+h+' — '+f; op.dataset.base=v+' · '+(m?JR[new Date(+m[3],MO[m[2]],+m[1]).getDay()].slice(0,3)+'. '+m[1]+' '+({janvier:'janv.','février':'févr.',septembre:'sept.',octobre:'oct.',novembre:'nov.','décembre':'déc.',juillet:'juil.'}[m[2]]||m[2]):jour)+' · '+h; op.dataset.emp=emp?'1':''; if(/^NAN-01(10|17)$/.test(o.c||'')){ op.disabled=true; op.textContent+=' — non réservable'; } if(emp){ op.className='opt-emp'; op.style.color='#c8102e'; op.style.fontWeight='700'; } ss.appendChild(op);
   });
  });
  /* plus d'option « ma ville n'est pas dans la liste » (décision de Thierry du 25/11) */
