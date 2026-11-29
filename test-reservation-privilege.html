@@ -643,7 +643,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
           <a href="#" class="pv-voir" id="pv-voir">Voir le détail</a>
           <div class="pv-detail" id="pv-detail" hidden>
             <ul class="pv-liste">
-              <li><span class="pv-pic">👑</span><b>Votre place en Carré Or</b>, dans l'un des 3 premiers rangs, avec votre pack souvenir qui vous attend sur votre siège<br><span class="pv-reste" id="pv-reste"></span></li>
+              <li><span class="pv-pic">👑</span><b>Votre place en Carré Or</b>, dans l'un des 3 premiers rangs, avec votre pack souvenir qui vous attend sur votre siège</li>
               <li><span class="pv-pic">📕</span><b>Votre livre en édition papier, à choisir</b> <span class="pv-g">(prix de vente public 20&nbsp;€)</span> :
                 <div class="pv-livres">
                   <label class="pv-livre"><img src="/images/livre/couverture-reuje.jpg" width="700" height="993" alt="Recruter est un jeu d'enfant"><input type="radio" name="livre" value="Recruter est un jeu d'enfant"><b>Recruter est un jeu d'enfant</b></label>
@@ -672,7 +672,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
       <a href="#" id="f-code-lien" class="codelien">Vous avez un code&nbsp;?</a>
       <div id="f-code-wrap" style="display:none"><input id="f-code" class="codeinput" type="text" placeholder="Votre code" autocomplete="off"></div>
       <div id="fe-ancre"></div>
-      <p class="photonote">Si je suis pris en photo ou filmé pendant la soirée, j'accepte que ces images servent à la communication de la pièce. Je peux retirer mon accord à tout moment en écrivant à <a href="mailto:contact@onvousrappellera.fr">contact@onvousrappellera.fr</a>.</p>
+      
     </div>
     <div id="f-alerte" style="display:none">
       <label class="refus"><input type="checkbox" id="f-part">
@@ -703,7 +703,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
       </div>
     </details>
     <p class="liens" style="text-align:center;margin-top:1.4rem;color:var(--gris);font-size:.92rem">Une question ? <a href="tel:0610703090">06 10 70 30 90</a></p>
-    <p class="liens" style="text-align:center;font-size:.8rem;margin-top:.6rem"><a href="/entreprises.html" style="color:var(--gris)">Vous voulez faire jouer la pièce en représentation privée dans votre entreprise ?</a></p>
+    
   </div>
 </section>
 
@@ -1427,7 +1427,6 @@ window.PROP_LIVE=true;
 function ouvre(o){d.hidden=!o;v.textContent=o?'Masquer le détail':'Voir le détail';}
 v.addEventListener('click',function(e){e.preventDefault();ouvre(d.hidden);});
 document.querySelectorAll('input[name=tarif]').forEach(function(x){x.addEventListener('change',function(){ouvre(r.checked);});});
-document.getElementById('pv-reste').textContent='Plus que 12 places en Carré Or pour cette séance (chiffre fictif sur la page de test)';
 document.getElementById('f-btn').addEventListener('click',function(e){if(r.checked&&!document.querySelector('input[name=livre]:checked')){e.stopImmediatePropagation();ouvre(true);var m=document.getElementById('f-msg');if(m){m.className='msg ko';m.textContent='Merci de choisir votre livre pour l\'Offre Privilège.';}document.querySelector('.pv-livres').scrollIntoView({block:'center'});}},true);
 })();
 </script>
