@@ -1291,7 +1291,7 @@ window.PROP_LIVE=true;
  function g(i){return document.getElementById(i);}
  var D=window.DATES_PROP||{}, sv=g('f-ville'), sd=g('f-date');
  var wrap=document.createElement('div'); wrap.className='field full';
- wrap.innerHTML='<label for="f-seance">Votre séance</label><select id="f-seance"><option value="">— Choisissez votre séance —</option></select>';
+ wrap.innerHTML='<label for="f-seance">Votre séance</label><select id="f-seance"><option value="">— Choisissez votre séance (villes par ordre alphabétique) —</option></select>';
  var vw=sv.closest('.field'); vw.parentNode.insertBefore(wrap,vw);
  var ss=g('f-seance');
  var leg=document.createElement('p'); leg.id='emp-legende'; leg.style.cssText='margin:.35rem 0 0;font-size:.9rem;color:#c8102e;font-weight:700'; leg.textContent='★ = soirée avec présentation d’employeurs'; ss.after(leg);
@@ -1345,7 +1345,7 @@ window.PROP_LIVE=true;
   var lst=document.createElement('div'); lst.id='seance-liste'; lst.hidden=true;
   ss.style.display='none'; ss.after(btn); btn.after(lst);
   function esc(t){ return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
-  function lib(op){ return op.dataset.base ? esc(op.dataset.base)+(op.dataset.emp?' <span class="emp">+ présentation d’employeurs</span>':'') : esc(op.textContent); }
+  function lib(op){ return op.dataset.base ? '<b style="font-weight:800">'+esc(op.dataset.base.charAt(0))+'</b>'+esc(op.dataset.base.slice(1))+(op.dataset.emp?' <span class="emp">+ présentation d’employeurs</span>':'') : esc(op.textContent); }
   function maj(){ if(OPEN!==null){ btn.innerHTML='🎁 <b>Billet open</b> — toutes villes, toutes dates'; return; } var op=ss.options[ss.selectedIndex]; btn.innerHTML=op?lib(op):''; }
   function ajuste(el){ var f=12; el.style.fontSize=f+'px'; while(el.scrollWidth>el.clientWidth && f>9){ f-=.5; el.style.fontSize=f+'px'; } }
   function ouvre(){ lst.innerHTML=''; var ops=[].slice.call(ss.options);
