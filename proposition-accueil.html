@@ -453,7 +453,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
       <p class="voc-t">Une comédie qui parle d'entreprise et d'emploi, c'est déjà rare.<br><b>Celle-ci a trois vocations.</b></p>
       <div class="voc-i"><span class="voc-n">1</span><div><h3>Vous faire rire et passer une belle soirée</h3><p>C'est pour cela qu'elle a cartonné au Festival d'Avignon, puis dans 15 villes de France.</p></div></div>
       <div class="voc-i"><span class="voc-n">2</span><div><h3>Faire réfléchir sur l'entreprise, le recrutement et l'emploi</h3><p>Écrite par un professionnel du recrutement et multi-entrepreneur, cette comédie est truffée de conseils, que vous soyez côté recruteur, côté candidat, côté manager ou patron.</p></div></div>
-      <div class="voc-i"><span class="voc-n">3</span><div><h3>Vous cherchez un emploi&nbsp;? Vous êtes une entreprise qui recrute&nbsp;?</h3><p>Une heure avant le lever de rideau, 5 entreprises montent sur scène pour présenter les postes qu'elles ont à pourvoir dans votre ville. Les spectateurs en recherche d'emploi peuvent donc venir 1&nbsp;h avant le lever de rideau pour assister à ces présentations. Après la pièce, direction le bar pour poursuivre les échanges et fixer des rendez-vous&nbsp;😀</p></div></div>
+      <div class="voc-i"><span class="voc-n">3</span><div><h3>Vous cherchez un emploi&nbsp;? Vous êtes une entreprise qui recrute&nbsp;?</h3><p>Une heure avant le lever de rideau, des entreprises, des associations ou des fédérations professionnelles montent sur scène pour se présenter et présenter leurs opportunités d'emploi dans votre ville. Les spectateurs en recherche d'emploi peuvent donc venir 1&nbsp;h avant le lever de rideau pour assister à ces présentations. Après la pièce, direction le bar pour poursuivre les échanges et fixer des rendez-vous&nbsp;😀</p></div></div>
     </div>
     <div class="recit">
       <p class="annonce"><em><span><b>ODYSSÉE BUREAUTIQUE</b> recrute commercial terrain. Vous êtes bac&nbsp;+5, pas trop jeune, pas trop vieux&nbsp;?</span><span>Venez vendre nos ramettes, stylos et imprimantes. (Ah&nbsp;oui… le patron préférerait une fille.)</span></em></p>
@@ -1237,7 +1237,7 @@ values:[[new Date().toLocaleString('fr-FR',{timeZone:'Europe/Paris'}),String(ema
 </script>
 <script>
 window.PROP_LIVE=true;
-/* Proposition : soirées avec présentation des entreprises qui recrutent (5 entreprises, 5 minutes chacune) */
+/* Proposition : soirées avec présentation des entreprises qui recrutent (entreprises, associations, fédérations professionnelles) */
 (function(){
  var EMP={"PAR-1209-19":{ent:"18h",piece:"19h",bar:"Un bar, juste à côté du théâtre, permet de prolonger les échanges."},
   "TLS-1203":{ent:"18h",diner:"19h",piece:"20h30",bar:"Le bar reste ouvert pour prolonger les échanges."},
@@ -1253,7 +1253,7 @@ window.PROP_LIVE=true;
   g('soiree').style.display=e?'':'none';
   g('t-ent').style.display=e?'':'none';
   if(e){
-   g('soiree-prog').innerHTML='<p style="margin:.3rem 0"><b style="color:var(--accent)">'+e.ent+'</b> — Les entreprises qui recrutent se présentent. Les spectateurs en recherche d’emploi viennent assister aux présentations.</p>'+(e.diner?'<p style="margin:.3rem 0"><b style="color:var(--accent)">'+e.diner+'</b> — Dîner sur place.</p>':'')+'<p style="margin:.3rem 0"><b style="color:var(--accent)">'+e.piece+'</b> — La pièce.</p><p style="margin:.3rem 0"><b style="color:var(--accent)">Après</b> — '+e.bar+'</p>';
+   g('soiree-prog').innerHTML='<p style="margin:.3rem 0"><b style="color:var(--accent)">'+e.ent+'</b> — Des entreprises, des associations ou des fédérations professionnelles viennent se présenter et présenter leurs opportunités d’emploi. Les spectateurs en recherche d’emploi viennent assister aux présentations.</p>'+(e.diner?'<p style="margin:.3rem 0"><b style="color:var(--accent)">'+e.diner+'</b> — Dîner sur place.</p>':'')+'<p style="margin:.3rem 0"><b style="color:var(--accent)">'+e.piece+'</b> — La pièce.</p><p style="margin:.3rem 0"><b style="color:var(--accent)">Après</b> — '+e.bar+'</p>';
    g('t-norm-txt').innerHTML='<b>Tarif normal — 20&nbsp;€</b><br>Arrivée à partir de <b>'+(e.diner||e.ent)+'</b>'+(e.diner?' pour le dîner':'')+', et au plus tard à <b>'+e.piece+'</b> pour le lever de rideau.';
    g('t-red-txt').innerHTML='<b>Tarif réduit (demandeurs d’emploi et étudiants) — 15&nbsp;€</b><br>Arrivée au plus tard à <b>'+e.ent+'</b> pour assister aux présentations des entreprises qui recrutent.';
    g('t-ent-txt').innerHTML='<br>Je réserve 10 places et je présente mes offres d’emploi sur scène à <b>'+e.ent+'</b>. ';
