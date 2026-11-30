@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>ON VOUS RAPPELLERA — Dossier de présentation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Caveat:wght@600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: dossier de présentation, drôle et sérieux, comme l'affiche
+   IDEA: l'affiche de la pièce — bandeaux rouges, post-it jaunes, polaroïds tamponnés
+   PICTURE: photos de scène entières en polaroïd, répliques sur post-it
+   COLOUR and TYPE: blanc cassé, rouge #d51e29, jaune post-it #ffe55c ; Fredoka + Caveat + Outfit
+   LAYOUT: bandes empilées à la verticale, une photo par ligne sur téléphone */
+:root{color-scheme:light;--bg:#fbf8f2;--ink:#161616;--red:#d51e29;--pi:#ffe55c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Outfit,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Outfit,sans-serif;line-height:1.08;text-wrap:balance;margin:0 0 .5em;font-weight:600}
+h2{font-size:clamp(28px,4vw,40px);color:var(--red)}
+h3{font-size:22px}
+p{margin:0 0 1em}
+.wrap{max-width:1040px;margin:0 auto}
+.band{padding:clamp(30px,5vw,60px) max(5vw,18px)}
+.titre{color:var(--red);font-weight:700;text-transform:uppercase}
+/* bandeaux rouges de l'affiche */
+.top{background:var(--red);color:#fff;text-align:center;padding:clamp(26px,5vw,54px) max(5vw,18px) clamp(22px,4vw,40px)}
+.top h1{font-size:clamp(46px,9vw,96px);margin:0;font-weight:700;text-transform:uppercase;line-height:.98}
+.top .sous{font-size:clamp(17px,2.4vw,22px);margin:12px 0 0;font-weight:500}
+.kicker{font-size:14px;opacity:.9;margin:0 0 14px}
+/* post-it */
+.postits{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;margin:-18px auto 8px;padding:0 16px;position:relative}
+.pi{background:var(--pi);font:700 22px/1.15 Caveat,cursive;padding:14px 16px;width:200px;text-align:center;box-shadow:0 6px 12px rgba(0,0,0,.15)}
+.pi:nth-child(1){transform:rotate(-3deg)}.pi:nth-child(2){transform:rotate(2deg)}.pi:nth-child(3){transform:rotate(-1.5deg)}
+.chiffres{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:22px 0 0}
+.tampon{display:inline-block;border:3px solid var(--red);color:var(--red);font:700 16px/1 Fredoka,sans-serif;padding:8px 14px;text-transform:uppercase;transform:rotate(-2deg)}
+/* polaroïds : photo entière, jamais recadrée */
+.pol{background:#fff;padding:10px 10px 38px;box-shadow:0 8px 18px rgba(0,0,0,.18);position:relative;margin:0}
+.pol img{display:block;width:100%;height:auto}
+.pol .logo{position:absolute;right:16px;bottom:46px;background:var(--red);color:#fff;font:600 11px/1 Fredoka,sans-serif;padding:5px 8px}
+.pol .ville{position:absolute;left:14px;bottom:8px;border:2px solid var(--red);color:var(--red);font:700 13px/1 Fredoka,sans-serif;padding:4px 8px;text-transform:uppercase;transform:rotate(-3deg)}
+.pol.r1{transform:rotate(-1.5deg)}.pol.r2{transform:rotate(1.2deg)}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;align-items:start;margin-top:24px}
+.solo{max-width:640px;margin:26px auto 0}
+/* personnages */
+.persos{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:10px}
+.persos li{border-left:5px solid var(--red);padding:4px 0 4px 14px;font-size:19px;font-weight:500}
+.bulle{display:inline-block;background:var(--pi);padding:10px 16px;font:700 24px/1.2 Caveat,cursive;transform:rotate(-1deg)}
+/* répliques */
+.repl{background:#fff}
+.quotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:10px}
+.quotes figure{margin:0;background:var(--pi);padding:16px 16px 12px;box-shadow:0 6px 12px rgba(0,0,0,.12)}
+.quotes figure:nth-child(3n+1){transform:rotate(-1.2deg)}.quotes figure:nth-child(3n+2){transform:rotate(1deg)}
+.quotes blockquote{margin:0 0 8px;font:700 23px/1.2 Caveat,cursive}
+.quotes figcaption{font-size:14px;font-weight:600;color:var(--red)}
+/* enjeux */
+.enjeux{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:8px 0 22px}
+.enjeux div{background:var(--red);color:#fff;padding:20px;font-size:18px}
+.enjeux b{font-family:Fredoka,sans-serif;font-size:20px}
+.obj{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:12px}
+.obj div{background:#fff;border:2px solid var(--ink);padding:18px}
+.obj b{display:block;color:var(--red);font:600 20px/1.2 Fredoka,sans-serif;margin-bottom:6px}
+.devise{font:700 clamp(28px,4vw,40px)/1.15 Caveat,cursive;text-align:center;margin:26px 0 0}
+/* références */
+.logos{display:flex;flex-wrap:wrap;gap:22px 30px;align-items:center;margin:18px 0 24px;background:#fff;padding:18px}
+.logos img{height:36px;width:auto;max-width:130px;object-fit:contain}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+/* affiche */
+.affiche{max-width:520px;margin:18px auto 0;box-shadow:0 10px 24px rgba(0,0,0,.2)}
+.affiche img{display:block;width:100%;height:auto}
+/* tarifs */
+table{border-collapse:collapse;width:100%;margin:8px 0 14px;background:#fff}
+th,td{border-bottom:1px solid #e7e2d8;padding:14px 12px;text-align:left;vertical-align:top}
+th{font-size:15px;color:#555;font-weight:500}
+td.prix{text-align:right;white-space:nowrap;font:600 22px/1.2 Fredoka,sans-serif;color:var(--red)}
+.note{font-size:15px;color:#444}
+/* contact : bandeau rouge du bas de l'affiche */
+.contact{background:var(--red);color:#fff;padding:24px}
+.contact a{color:#fff}
+.contact h3{color:#fff;font-size:26px}
+.dl{display:inline-block;margin-top:14px;background:#fff;color:var(--red);font:600 17px/1 Fredoka,sans-serif;padding:13px 20px;text-decoration:none;border:2px solid var(--red)}
+.dlbar{text-align:center;padding:18px 16px 0}
+@media(max-width:700px){.duo,.obj,.enjeux,.cols,.quotes{grid-template-columns:minmax(0,1fr)}}
+@page{size:A4;margin:10mm}
+@media print{
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{font-size:11.5pt}
+  .band{padding:8mm 4mm}
+  .brk{break-before:page}
+  .dlbar{display:none}
+  .pol,.quotes figure,.obj div,.enjeux div,table,.persos li,.cols>div,.contact,.affiche{break-inside:avoid}
+  .pol img{width:auto;max-width:100%;max-height:88mm;margin:0 auto}
+  .cover .pol img{max-height:105mm}
+  .affiche{max-width:none;width:fit-content}.affiche img{width:auto;max-height:235mm}
+}
+</style>
+</head>
+<body>
+
+<header class="top cover">
+ <p class="kicker">Dossier de présentation — Métropole Européenne de Lille · Fondation Mozaïk</p>
+ <h1>On vous rappellera&nbsp;!</h1>
+ <p class="sous">La comédie qui réconcilie les entreprises et les candidats</p>
+</header>
+<div class="dlbar"><a class="dl" href="assets/dossier-mel/dossier-ovr-mel.pdf" download>Télécharger le dossier (PDF)</a></div>
+<section class="band cover" style="padding-top:0">
+ <div class="wrap">
+  <div class="postits">
+   <div class="pi">La comédie qui se moque affectueusement de l'entreprise</div>
+   <div class="pi">La seule pièce de théâtre qui vous prépare aux entretiens d'embauche</div>
+   <div class="pi">Écrite par un pro du recrutement</div>
+  </div>
+  <div class="chiffres"><span class="tampon">1 h 15</span><span class="tampon">5 comédiens</span><span class="tampon">6 personnages</span></div>
+  <figure class="pol r1 solo"><img src="assets/dossier-mel/paris-pascal-johana.jpg" alt="ON VOUS RAPPELLERA sur scène"><span class="logo">On vous rappellera !</span><span class="ville">Paris</span></figure>
+ </div>
+</section>
+
+<section class="band brk">
+ <div class="wrap">
+  <h2>Bienvenue chez Odyssée Bureautique</h2>
+  <p><i>Une entreprise un peu fictive, un peu vraie.</i></p>
+  <ul class="persos">
+   <li>Un manager à foutre en taule</li>
+   <li>Une DRH à bout de souffle</li>
+   <li>Des candidats qui postulent, se confient, s'adaptent, échouent ou réussissent</li>
+  </ul>
+  <p class="bulle">Vous les connaissez tous. On a juste changé leurs noms.</p>
+  <div class="duo">
+   <figure class="pol r1"><img src="assets/dossier-mel/fanny-arthur.jpg" alt="Scène de la pièce"><span class="logo">On vous rappellera !</span><span class="ville">Paris</span></figure>
+   <figure class="pol r2"><img src="assets/dossier-mel/lyon-delphine-pascale.jpg" alt="Scène de la pièce"><span class="logo">On vous rappellera !</span><span class="ville">Lyon</span></figure>
+  </div>
+ </div>
+</section>
+
+<section class="band repl brk">
+ <div class="wrap">
+  <h2>Les répliques qu'on ne quitte plus</h2>
+  <p>Derrière chaque phrase anodine, matière à réflexion pour les employeurs comme pour les candidats.</p>
+  <div class="quotes">
+   <figure><blockquote>« Le seul truc à peu près vrai dans mon CV, c'est mon numéro de portable. »</blockquote><figcaption>Julien, le candidat</figcaption></figure>
+   <figure><blockquote>« Vous avez tellement peur de vous tromper dans votre recrutement que vous ne recrutez personne. »</blockquote><figcaption>Julien, le candidat</figcaption></figure>
+   <figure><blockquote>« Les candidats ne croient plus aux belles promesses. C'est comme en amour : on veut des preuves ! »</blockquote><figcaption>Delphine, la RH</figcaption></figure>
+   <figure><blockquote>« Notre turn-over ressemble à une élection russe. »</blockquote><figcaption>Delphine, la RH</figcaption></figure>
+   <figure><blockquote>« Dans une équipe, les vieux lions sont aussi utiles que les jeunes loups. »</blockquote><figcaption>Dominique, le senior</figcaption></figure>
+   <figure><blockquote>« Candidat, ce n'est pas un métier. Recruteur, ça l'est. »</blockquote><figcaption>Daniel, le psy</figcaption></figure>
+   <figure><blockquote>« Il y a une sacrée différence entre un patron et un leader. »</blockquote><figcaption>Johana</figcaption></figure>
+   <figure><blockquote>« Arrêtez de chercher des gens passionnés par votre boîte. Cherchez ce qui les passionne et alimentez-le. »</blockquote><figcaption>Le pitch final</figcaption></figure>
+   <figure><blockquote>« Ne m'appelle pas candidat. Partenaire, ça me va. »</blockquote><figcaption>Le pitch final</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<section class="band brk">
+ <div class="wrap">
+  <h2>Le double enjeu de la pièce</h2>
+  <div class="enjeux">
+   <div><b>Pour les demandeurs d'emploi</b><br>Les aider à accélérer leur retour à l'emploi.</div>
+   <div><b>Pour les employeurs</b><br>Les faire réfléchir sur leurs pratiques.</div>
+  </div>
+  <h3>1 h 15 pour :</h3>
+  <div class="obj">
+   <div><b>Sensibiliser</b>les employeurs sur les pratiques de recrutement</div>
+   <div><b>Préparer</b>les candidats à réussir leurs entretiens</div>
+   <div><b>Faire réfléchir</b>les uns et les autres sur les pratiques vertueuses et efficaces, d'un côté et de l'autre du bureau d'entretien</div>
+  </div>
+  <p class="devise">Faire rire tout en faisant réfléchir tous les acteurs du recrutement.</p>
+  <div class="duo">
+   <figure class="pol r2"><img src="assets/dossier-mel/thomas-nathalie.jpg" alt="Scène de la pièce"><span class="logo">On vous rappellera !</span></figure>
+   <figure class="pol r1"><img src="assets/dossier-mel/lyon-johana-psy.jpg" alt="Scène de la pièce"><span class="logo">On vous rappellera !</span><span class="ville">Lyon</span></figure>
+  </div>
+ </div>
+</section>
+
+<section class="band brk">
+ <div class="wrap">
+  <h2>Un succès sur scène, un outil pédagogique en entreprise</h2>
+  <p>Succès au festival OFF d'Avignon, mais aussi dans 15 villes de France devant 3 000 spectateurs, cette comédie écrite et mise en scène par un recruteur sert d'outil pédagogique en entreprise.</p>
+  <div class="logos">
+   <img src="assets/logos/orange.svg" alt="Orange"><img src="assets/logos/laposte.svg" alt="La Poste"><img src="assets/logos/safran.png" alt="Safran"><img src="assets/logos/slb.svg" alt="Schlumberger"><img src="assets/logos/andrh.svg" alt="ANDRH"><img src="assets/logos/cci-aura.png" alt="CCI Auvergne-Rhône-Alpes"><img src="assets/logos/sepem.png" alt="SEPEM Industries">
+  </div>
+  <div class="cols">
+   <div>
+    <h3>Dans les entreprises</h3>
+    <p>Orange, La Poste, Safran, Schlumberger… l'ont jouée devant leurs équipes pour les former au recrutement.</p>
+   </div>
+   <div>
+    <h3>Dans les associations et fédérations</h3>
+    <p>Les CCI, les ANDRH (dont l'ANDRH Lille), le Salon de la Franchise, le Salon des entrepreneurs, des salons étudiants… l'ont également fait jouer pour sensibiliser leurs membres au recrutement.</p>
+   </div>
+  </div>
+  <div class="duo">
+   <figure class="pol r1"><img src="assets/dossier-mel/rennes-troupe.jpg" alt="Scène de la pièce"><span class="logo">On vous rappellera !</span><span class="ville">Rennes</span></figure>
+   <figure class="pol r2"><img src="assets/dossier-mel/lyon-julia-dominique.jpg" alt="Scène de la pièce"><span class="logo">On vous rappellera !</span><span class="ville">Lyon</span></figure>
+  </div>
+ </div>
+</section>
+
+<section class="band brk">
+ <div class="wrap">
+  <h2>La comédie qui réconcilie les jeunes avec le théâtre</h2>
+  <p>Difficile de faire venir les jeunes au théâtre classique, encore moins sur des comédies de boulevard. Mais à côté des comedy clubs et autres one-man-shows, <span class="titre">On vous rappellera</span> est une véritable pièce qui les fait rire et réfléchir à l'entreprise, au recrutement et à l'entrepreneuriat.</p>
+  <figure class="pol r2 solo" style="max-width:440px"><img src="assets/dossier-mel/paris-esprit.jpg" alt="Scène de la pièce"><span class="ville">Paris</span></figure>
+ </div>
+</section>
+
+<section class="band brk">
+ <div class="wrap">
+  <h2>La pièce qui se joue partout en France</h2>
+  <figure class="affiche"><img src="assets/dossier-mel/affiche-nationale.jpg" alt="Affiche nationale de la pièce ON VOUS RAPPELLERA"></figure>
+ </div>
+</section>
+
+<section class="band brk">
+ <div class="wrap">
+  <h2>Coût</h2>
+  <table>
+   <thead><tr><th>Formule</th><th style="text-align:right">Prix</th></tr></thead>
+   <tbody>
+    <tr><td><b>La pièce</b><br><span class="note">1 h 15 de spectacle</span></td><td class="prix">2 000 € HT</td></tr>
+    <tr><td><b>La pièce + la conférence</b><br><span class="note">Spectacle suivi d'une conférence animée par l'auteur</span></td><td class="prix">3 000 € HT</td></tr>
+   </tbody>
+  </table>
+  <p class="note">Frais de déplacement en sus.</p>
+  <div class="contact">
+   <h3>Contact</h3>
+   <p><b>Thierry Bismuth</b><br>Auteur de la pièce <b style="text-transform:uppercase">On vous rappellera</b></p>
+   <p style="margin:0">bismuththierry@gmail.com<br>06 10 70 30 90<br><a href="https://onvousrappellera.fr/entreprises.html">onvousrappellera.fr/entreprises.html</a></p>
+  </div>
+ </div>
+</section>
+
+</body>
+</html>
