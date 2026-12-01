@@ -55,15 +55,15 @@ h2{font-size:1.05rem;margin:22px 0 8px;color:#1c1c1c}
     </div>
     <label class="f" for="adresse">Mon adresse postale</label>
     <input type="text" id="adresse" autocomplete="street-address">
-    <label class="f" for="perso">Mon personnage</label>
-    <select id="perso"><option value="">— Choisis ton personnage —</option><option>Pascal</option><option>Delphine</option><option>Johana</option><option>Julien / Julia</option><option>Daniel(e) / Dominique</option></select>
+    <label class="f">Mon ou mes personnages <span class="note">(coche tous ceux que tu joues)</span></label>
+    <div id="perso"><label class="chk"><input type="checkbox" class="pz" value="Pascal"><span>Pascal</span></label><label class="chk"><input type="checkbox" class="pz" value="Delphine"><span>Delphine</span></label><label class="chk"><input type="checkbox" class="pz" value="Johana"><span>Johana</span></label><label class="chk"><input type="checkbox" class="pz" value="Julien / Julia"><span>Julien / Julia</span></label><label class="chk"><input type="checkbox" class="pz" value="Daniel(e) / Dominique"><span>Daniel(e) / Dominique</span></label></div>
     <label class="f" for="mail">Mon adresse mail <span class="note">(pour recevoir mon exemplaire signé)</span></label>
     <input type="email" id="mail" autocomplete="email" inputmode="email">
   </div>
 
   <div class="card texte" id="texte">
 <p class="pa"><strong>Entre</strong> la société <strong>MultiPotentieL</strong>, SAS au capital de 100 €, en cours d'immatriculation, siège au 22 boulevard de Stalingrad, 92320 Châtillon, représentée par Thierry Bismuth, auteur et producteur de la pièce (« la Production »),</p>
-<p class="pa"><strong>et</strong> <strong id="nomTexte">……………………</strong>, demeurant <span id="adrTexte">……………………</span>, interprète du personnage de <span id="persoTexte">……………………</span> (« le Comédien »).</p>
+<p class="pa"><strong>et</strong> <strong id="nomTexte">……………………</strong>, demeurant <span id="adrTexte">……………………</span>, interprète du ou des personnages : <span id="persoTexte">……………………</span> (« le Comédien »).</p>
 
 <h2>1. Ce que nous construisons ensemble</h2>
 <p><strong class="ovr">ON VOUS RAPPELLERA</strong> a été créée au Festival d'Avignon OFF 2022 et jouée une soixantaine de fois dans 15 villes, ainsi qu'en entreprise (La Poste, Orange, Safran, Schlumberger…). Elle repart aujourd'hui avec une troupe dans chaque ville. Le Comédien rejoint ce projet pour interpréter un personnage de la pièce, en grand public comme en entreprise.</p>
@@ -201,10 +201,11 @@ function majNom(){
   document.getElementById('blocAutre').className = sel.value==='autre' ? '' : 'masque';
   var x=nomChoisi(); document.getElementById('nomTexte').textContent = (x&&x.c) ? x.c : '……………………';
   var a=document.getElementById('adresse').value.trim(); document.getElementById('adrTexte').textContent = a || '……………………';
-  var p=document.getElementById('perso').value; document.getElementById('persoTexte').textContent = p || '……………………';
+  var p=persos(); document.getElementById('persoTexte').textContent = p || '……………………';
 }
 document.getElementById('adresse').addEventListener('input', majNom);
-document.getElementById('perso').addEventListener('change', majNom);
+function persos(){ var l=[].slice.call(document.querySelectorAll('.pz:checked')).map(function(c){return c.value;}); return l.length>1 ? l.slice(0,-1).join(', ')+' et '+l[l.length-1] : (l[0]||''); }
+[].slice.call(document.querySelectorAll('.pz')).forEach(function(c){ c.addEventListener('change', majNom); });
 sel.addEventListener('change', majNom);
 document.getElementById('nomLibre').addEventListener('input', majNom);
 
@@ -276,9 +277,9 @@ btn.onclick=function(){
   var x=nomChoisi(), mail=document.getElementById('mail').value.trim();
   if(!x||!x.c){ dire('Choisis ton nom.','err'); return; }
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)){ dire('Indique une adresse mail valide.','err'); return; }
-  var adr=document.getElementById('adresse').value.trim(), perso=document.getElementById('perso').value;
+  var adr=document.getElementById('adresse').value.trim(), perso=persos();
   if(adr.length<8){ dire('Indique ton adresse postale.','err'); return; }
-  if(!perso){ dire('Choisis ton personnage.','err'); return; }
+  if(!perso){ dire('Coche ton ou tes personnages.','err'); return; }
   if(!document.getElementById('accord').checked){ dire('Coche la case « Lu et approuvé ».','err'); return; }
   if(vide){ dire('Signe dans le cadre.','err'); return; }
   btn.disabled=true; btn.textContent='Envoi en cours…'; dire('Envoi en cours, ne ferme pas la page…','att');
