@@ -329,11 +329,11 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 .tarif.star{font-size:1.1rem;border-color:var(--accent);background:#fdf1ef}
 .tarif.star b{color:var(--accent)}
 .tarif.sans{font-size:.8rem;color:var(--gris)}
-.privbox{border:2px solid #c8913a;background:#fffaf0;border-radius:3px;margin:10px 0 6px;padding:10px 12px}
-.privbox>.tarif{padding:0;margin:0 0 4px}.privbox .pv-t{color:#8a5d17;font-size:1rem}
+.privbox{border:2px solid #c8913a;background:#fffaf0;border-radius:3px;margin:8px 0 4px;padding:7px 12px}
+.privbox>.tarif{padding:0;margin:0}.privbox .pv-t{color:#8a5d17;font-size:1rem}
 .pv-court{list-style:none;font-size:.88rem;margin:2px 0 4px 28px}.pv-court li{margin:2px 0}
-.pv-voir{display:inline-block;margin-left:28px;font-size:.85rem;color:var(--accent)}
-.pv-detail{margin-top:8px}.pv-pack{display:block;width:100%;height:auto;margin:8px 0}
+.pv-voir{display:inline-block;margin-left:28px;font-size:.82rem;color:var(--accent)}
+.pv-detail{margin-top:6px}.pv-pack{display:block;width:100%;height:auto;margin:8px 0}
 .pv-liste{list-style:none;font-size:.88rem;line-height:1.5}.pv-liste li{margin:0 0 10px;padding-left:1.7rem;position:relative}
 .pv-pic{position:absolute;left:0;top:0}.pv-g{color:var(--gris)}
 .pv-livres{display:flex;gap:10px;margin:8px 0 4px}
@@ -614,7 +614,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
     <div id="f-resa" style="display:none">
       <div class="fgrid"><div class="field"><label for="f-places">Nombre de places</label><input id="f-places" type="number" min="1" value="1"><div id="f-places-min" style="display:none;color:#d62828;font-size:.85rem;margin-top:.4rem">Si vous prenez l'option entreprise pour pitcher sur scène, vous devez prendre au moins 10 billets. Si vous voulez juste venir en équipe, passez par les billets unitaires et mettez le nombre que vous souhaitez.</div></div></div>
       <div class="tarifs">
-        <label class="tarif star"><input type="radio" name="tarif" value="partenaire"><span id="t-norm-txt"><b>Tarif normal — 20&nbsp;€</b> · placement libre</span></label>
+        <label class="tarif star"><input type="radio" name="tarif" value="partenaire" checked><span id="t-norm-txt"><b>Tarif normal — 20&nbsp;€</b> · placement libre</span></label>
         <label class="tarif"><input type="radio" name="tarif" value="reduit"><span id="t-red-txt"><b>Tarif réduit — 15&nbsp;€</b> · placement libre (étudiants, demandeurs d'emploi…) · justificatif à présenter à l'entrée</span></label>
         <p id="red-accord" style="display:none;margin:.1rem 0 .6rem 1.8rem;color:#444;font-size:.78rem;line-height:1.4">✔ J’autorise que mes informations soient partagées avec des acteurs susceptibles d’accélérer mon retour à l’emploi.</p>
         <label class="tarif" id="t-ent" style="display:none"><input type="radio" name="tarif" value="entreprise"><span><b>Mon entreprise recrute — dès 10 places, 200&nbsp;€</b><span id="t-ent-txt"></span> <b id="t-ent-slots" style="color:var(--accent)"></b></span></label>
@@ -630,9 +630,9 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
         </div>
         <div class="privbox" id="t-priv">
           <label class="tarif"><input type="radio" name="tarif" value="privilege"><span><b class="pv-t">⭐ Offre Privilège — 50&nbsp;€ la place</b></span></label>
-          <ul class="pv-court"><li>👑 Votre place en Carré Or (dans l'un des 3 premiers rangs)</li><li>📕 Votre livre en édition papier, à choisir (prix de vente public 20&nbsp;€)</li><li>🎁 Votre pack souvenir de la pièce</li></ul>
           <a href="#" class="pv-voir" id="pv-voir">Voir le détail</a>
           <div class="pv-detail" id="pv-detail" hidden>
+          <ul class="pv-court"><li>👑 Votre place en Carré Or (dans l'un des 3 premiers rangs)</li><li>📕 Votre livre en édition papier, à choisir (prix de vente public 20&nbsp;€)</li><li>🎁 Votre pack souvenir de la pièce</li></ul>
             <ul class="pv-liste">
               <li><span class="pv-pic">👑</span><b>Votre place en Carré Or</b>, dans l'un des 3 premiers rangs, avec votre pack souvenir qui vous attend sur votre siège</li>
               <li><span class="pv-pic">📕</span><b>Votre livre en édition papier, à choisir</b> <span class="pv-g">(prix de vente public 20&nbsp;€)</span> :
