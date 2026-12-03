@@ -630,9 +630,9 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
         </div>
         <div class="privbox" id="t-priv">
           <label class="tarif"><input type="radio" name="tarif" value="privilege"><span><b class="pv-t">⭐ Offre Privilège — 50&nbsp;€ la place</b></span></label>
+          <ul class="pv-court" id="pv-court"><li>👑 Votre place en Carré Or (dans l'un des 3 premiers rangs)</li><li>📕 Votre livre en édition papier, à choisir (prix de vente public 20&nbsp;€)</li><li>🎁 Votre pack souvenir de la pièce</li></ul>
           <a href="#" class="pv-voir" id="pv-voir">Voir le détail</a>
           <div class="pv-detail" id="pv-detail" hidden>
-          <ul class="pv-court"><li>👑 Votre place en Carré Or (dans l'un des 3 premiers rangs)</li><li>📕 Votre livre en édition papier, à choisir (prix de vente public 20&nbsp;€)</li><li>🎁 Votre pack souvenir de la pièce</li></ul>
             <ul class="pv-liste">
               <li><span class="pv-pic">👑</span><b>Votre place en Carré Or</b>, dans l'un des 3 premiers rangs, avec votre pack souvenir qui vous attend sur votre siège</li>
               <li><span class="pv-pic">📕</span><b>Votre livre en édition papier, à choisir</b> <span class="pv-g">(prix de vente public 20&nbsp;€)</span> :
@@ -1427,7 +1427,7 @@ window.PROP_LIVE=true;
 </script>
 <script>
 (function(){var d=document.getElementById('pv-detail'),v=document.getElementById('pv-voir'),r=document.querySelector('input[name=tarif][value=privilege]');
-function ouvre(o){d.hidden=!o;v.textContent=o?'Masquer le détail':'Voir le détail';}
+function ouvre(o){d.hidden=!o;var c=document.getElementById('pv-court');if(c)c.hidden=!!o;v.textContent=o?'Masquer le détail':'Voir le détail';}
 v.addEventListener('click',function(e){e.preventDefault();ouvre(d.hidden);});
 document.querySelectorAll('input[name=tarif]').forEach(function(x){x.addEventListener('change',function(){ouvre(r.checked);});});
 document.getElementById('f-btn').addEventListener('click',function(e){if(r.checked&&!document.querySelector('input[name=livre]:checked')){e.stopImmediatePropagation();ouvre(true);var m=document.getElementById('f-msg');if(m){m.className='msg ko';m.textContent='Merci de choisir votre livre pour l\'Offre Privilège.';}document.querySelector('.pv-livres').scrollIntoView({block:'center'});}},true);
