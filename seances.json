@@ -15,19 +15,6 @@
    "confirmee": false
   },
   {
-   "code": "TLS-1203",
-   "ville": "Toulouse",
-   "date": "2026-12-02",
-   "jour": "Mercredi 2 décembre 2026",
-   "heure": "20h30",
-   "troupe": "",
-   "theatre": "Cabaret Le 9",
-   "adresse": "9 rue Lejeune, 31000 Toulouse",
-   "jauge": 150,
-   "precision": "dîner dès 19h, présentation des entreprises 20h",
-   "confirmee": true
-  },
-  {
    "code": "PAR-1209-19",
    "ville": "Paris",
    "date": "2026-12-09",
@@ -54,19 +41,6 @@
    "confirmee": true
   },
   {
-   "code": "BOR-1210-1830",
-   "ville": "Bordeaux",
-   "date": "2026-12-10",
-   "jour": "Jeudi 10 décembre 2026",
-   "heure": "18h30",
-   "troupe": "",
-   "theatre": "Théâtre Artisse",
-   "adresse": "29 rue Ausone, 33000 Bordeaux",
-   "jauge": 49,
-   "precision": "",
-   "confirmee": false
-  },
-  {
    "code": "BOR-1210-2030",
    "ville": "Bordeaux",
    "date": "2026-12-10",
@@ -76,8 +50,9 @@
    "theatre": "Théâtre Artisse",
    "adresse": "29 rue Ausone, 33000 Bordeaux",
    "jauge": 49,
-   "precision": "",
-   "confirmee": false
+   "precision": "TOUS CHÔMEURS ? — seul-en-scène de Thierry Bismuth",
+   "confirmee": false,
+   "spectacle": "TOUS CHÔMEURS ?"
   },
   {
    "code": "PAR-1212-2130",
@@ -115,32 +90,6 @@
    "theatre": "Le Croiseur",
    "adresse": "4 rue Croix-Barret, 69007 Lyon",
    "jauge": 80,
-   "precision": "",
-   "confirmee": false
-  },
-  {
-   "code": "BOR-1217-1830",
-   "ville": "Bordeaux",
-   "date": "2026-12-17",
-   "jour": "Jeudi 17 décembre 2026",
-   "heure": "18h30",
-   "troupe": "",
-   "theatre": "Théâtre Artisse",
-   "adresse": "29 rue Ausone, 33000 Bordeaux",
-   "jauge": 49,
-   "precision": "",
-   "confirmee": false
-  },
-  {
-   "code": "BOR-1217-2030",
-   "ville": "Bordeaux",
-   "date": "2026-12-17",
-   "jour": "Jeudi 17 décembre 2026",
-   "heure": "20h30",
-   "troupe": "",
-   "theatre": "Théâtre Artisse",
-   "adresse": "29 rue Ausone, 33000 Bordeaux",
-   "jauge": 49,
    "precision": "",
    "confirmee": false
   },

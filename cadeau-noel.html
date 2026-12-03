@@ -188,11 +188,11 @@ body.priv .piece{margin-top:3mm;}
     if(p('ref',120)){var r=document.createElement('div');r.className='ref';r.textContent=(/^OVR-/i.test(p('ref',120).trim())?(/ /.test(p('ref',120).trim())?'Billets n° ':'Billet n° '):'Référence : ')+p('ref',120)+' · ce document fait office de billet';b.appendChild(r);}
   }
   (function(){ var r=p('ref',30).toUpperCase(), tr=p('troupe',40).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(), f='';
-    var m={TLS:'bordeaux',BOR:'bordeaux',LYO:'lyon',REN:'rennes',NAN:'nantes',MTP:'montpellier',MON:'montpellier'}[r.slice(0,3)];
+    var m={LYO:'lyon',REN:'rennes',NAN:'nantes',MTP:'montpellier',MON:'montpellier'}[r.slice(0,3)];
     if(m) f=m; else if(r.slice(0,3)==='PAR'){ f=/esprit/.test(tr)?'paris-esprit-d-equipe':(/honn/.test(tr)?'paris-honnetete':(/engag/.test(tr)?'paris-engagement':'')); }
     var im=document.getElementById('v-photo');
     im.onload=function(){ if(im.naturalHeight>im.naturalWidth) im.parentNode.classList.add('port'); };
-    if(f) im.src='assets/troupes/troupe-'+f+'.jpg'; })();
+    if(f) im.src='assets/troupes/troupe-'+f+'.jpg'; else if(r.slice(0,3)==='BOR') im.src='https://thierrybismuth.com/videos/touschomeurs/tous-chomeurs-2036-affiche.jpg'; })();
   try{ new QRCode(document.getElementById('qr'),{text:url,width:256,height:256,correctLevel:QRCode.CorrectLevel.M}); }catch(e){}
 })();
 </script>

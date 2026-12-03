@@ -156,6 +156,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
   .vtbtn{display:inline-block;margin-top:10px;font:inherit;font-size:.76rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--marine);background:var(--blanc-pur);border:1px solid var(--marine);padding:7px 14px;cursor:pointer;border-radius:2px;}
   .vtbtn:hover{background:var(--marine);color:var(--blanc-pur);}
   .vtsolo{margin:0 0 12px;}
+  details[data-nt] .vtbtn,details[data-nt] .vtsolo{display:none!important;}
   .vbody.vtz .vcarte .vtbtn{display:none;}
   .vgrp.vtz:has(.vcarte) .vtsolo{display:none;}
   .vdates + .vtsolo{margin:-2px 0 14px;}
@@ -509,11 +510,9 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
       {src:"/assets/video/promo/v34-resolutions-2027.mp4", poster:"/assets/video/promo/v34-resolutions-2027.jpg", titre:"En 2027, vous changez de job ?", des:"2026-11-29T17:00:00+01:00"},
       {src:"/assets/video/promo/v33-netflix-lyon.mp4", poster:"/assets/video/promo/v33-netflix-lyon.jpg", titre:"Vous habitez Lyon ?", des:"2026-11-28T17:00:00+01:00"},
       {src:"/assets/video/promo/v32-netflix-paris.mp4", poster:"/assets/video/promo/v32-netflix-paris.jpg", titre:"Vous habitez Paris ?", des:"2026-11-27T17:00:00+01:00"},
-      {src:"/assets/video/promo/v31-netflix-bordeaux.mp4", poster:"/assets/video/promo/v31-netflix-bordeaux.jpg", titre:"Vous habitez Bordeaux ?", des:"2026-11-26T17:00:00+01:00"},
       {src:"/assets/video/promo/v30-vous-craquez.mp4", poster:"/assets/video/promo/v30-vous-craquez.jpg", titre:"Vous craquez pour elle (ou pour lui) ?", des:"2026-11-25T17:00:00+01:00"},
       {src:"/assets/video/promo/v29-netflix-rennes.mp4", poster:"/assets/video/promo/v29-netflix-rennes.jpg", titre:"Vous habitez Rennes ?", des:"2026-11-24T17:00:00+01:00"},
       {src:"/assets/video/promo/v28-secret-santa.mp4", poster:"/assets/video/promo/v28-secret-santa.jpg", titre:"Un Secret Santa ?", des:"2026-11-23T17:00:00+01:00"},
-      {src:"/assets/video/promo/v27-netflix-toulouse.mp4", poster:"/assets/video/promo/v27-netflix-toulouse.jpg", titre:"Vous habitez Toulouse ?", des:"2026-11-22T17:00:00+01:00"},
       {src:"/assets/video/promo/v26-cadeau-noel.mp4", poster:"/assets/video/promo/v26-cadeau-noel.jpg", titre:"Offrez un moment", des:"2026-11-21T17:00:00+01:00"},
       {src:"/assets/video/promo/v24-les-livres.mp4?v=20261108", poster:"/assets/video/promo/v24-les-livres.jpg?v=20261108", titre:"Les deux livres", des:"2026-11-30T08:30:00+01:00"},
       {src:"/assets/video/promo/v22-avec-qui-vous-venez.mp4?v=20261108", poster:"/assets/video/promo/v22-avec-qui-vous-venez.jpg", titre:"Avec qui vous venez ?", des:"2026-11-28T08:30:00+01:00"},
@@ -571,10 +570,10 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
     <div class="vlist">
       <h3 class="vbloc-t">Nos troupes résidentes</h3>
       <details class="vd" data-cvville="-"><summary>Paris<em>4 dates</em></summary><div class="vbody" id="vparis"><div class="vgrp" data-cvville="Paris" data-troupe="Engagement"><div class="vdates" data-ville="Paris" data-codes="tr:Engagement"></div><figure class="vtroupe"><img src="assets/troupes/troupe-paris-engagement.jpg?v=20261107" alt="La troupe Engagement, à Paris" loading="lazy"><figcaption>La troupe Engagement</figcaption></figure></div><!--/vgrp--><div class="vgrp" data-cvville="Paris" data-troupe="Honnêteté"><div class="vdates" data-ville="Paris" data-codes="tr:Honnêteté"></div><figure class="vtroupe"><img src="assets/troupes/troupe-paris-honnetete.jpg?v=20261115" alt="La troupe Honnêteté, à Paris" loading="lazy"><figcaption>La troupe Honnêteté</figcaption></figure></div><!--/vgrp--><div class="vgrp" data-cvville="Paris" data-troupe="Esprit d'équipe"><div class="vdates" data-ville="Paris" data-codes="tr:Esprit d'équipe"></div><figure class="vtroupe"><img src="assets/troupes/troupe-paris-esprit-d-equipe.jpg?v=1792436852950" alt="La troupe Esprit d'équipe, à Paris" loading="lazy"><figcaption>La troupe Esprit d'équipe</figcaption></figure></div><!--/vgrp--><a class="vprev" href="#prevenez-moi" data-ville="Paris">Être prévenu pour Paris &rarr;</a></div></details>
-      <details class="vd"><summary>Bordeaux<em>4 séances</em></summary><div class="vbody"><div class="vdates" data-ville="Bordeaux"></div><figure class="vtroupe"><img src="assets/troupes/troupe-bordeaux.jpg?v=3" alt="La troupe de Bordeaux" loading="lazy"><figcaption>La troupe de Bordeaux — la même troupe joue aussi à Toulouse</figcaption></figure><a class="vprev" href="#prevenez-moi" data-ville="Bordeaux">Être prévenu pour Bordeaux &rarr;</a></div></details>
+      <details class="vd" data-tc="1" data-nt="1" data-cvville="-"><summary>Bordeaux<em>TOUS CHÔMEURS ? · 10 décembre</em></summary><div class="vbody"><div class="tcfiche" style="background:#fff;border:2px solid #111;padding:16px;margin:0 0 14px"><p style="margin:0 0 6px;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:#666">Le 10 décembre à Bordeaux</p><p style="margin:0 0 10px;font-size:1.5rem;font-weight:800;letter-spacing:.02em">TOUS CHÔMEURS ?</p><a href="https://thierrybismuth.com/videos/touschomeurs/tous-chomeurs-2036.mp4" target="_blank" rel="noopener"><img src="https://thierrybismuth.com/videos/touschomeurs/tous-chomeurs-2036-affiche.jpg" alt="TOUS CHÔMEURS ? — voir la vidéo" loading="lazy" style="display:block;width:100%;height:auto;margin:0 0 10px"></a><p style="margin:0 0 8px">Un seul-en-scène écrit et joué par Thierry Bismuth, auteur d'<strong style="color:#c8102e">ON VOUS RAPPELLERA</strong>, joué au festival d'Avignon.</p><p style="margin:0 0 8px">Nous sommes en <strong>2036</strong>. Sept métiers se relaient sur scène pour vous raconter ce qui leur est arrivé au cours de la décennie précédente : comment ils ont subi ou profité des évolutions technologiques et des changements d'habitudes.</p><p style="margin:0 0 8px">Contre toute attente, ils n'ont pas disparu. Certains se sont adaptés, parfois pour le meilleur.</p><p style="margin:0 0 10px"><strong>TOUS CHÔMEURS ?</strong> est une comédie, mais c'est aussi une conférence jouée sur l'avenir des métiers.</p><p style="margin:0"><a href="https://thierrybismuth.com/videos/touschomeurs/tous-chomeurs-2036.mp4" target="_blank" rel="noopener">Découvrir <strong>TOUS CHÔMEURS ?</strong> en vidéo &rarr;</a></p></div><div class="vdates" data-ville="Bordeaux"></div><a class="vprev" href="#prevenez-moi" data-ville="Bordeaux">Être prévenu pour Bordeaux &rarr;</a></div></details>
       <details class="vd"><summary>Lyon<em>2 séances</em></summary><div class="vbody"><div class="vdates" data-ville="Lyon"></div><a class="vprev" href="#prevenez-moi" data-ville="Lyon">Être prévenu pour Lyon &rarr;</a></div></details>
       <details class="vd"><summary>Nantes<em>2 dates</em></summary><div class="vbody"><div class="vdates" data-ville="Nantes"></div><figure class="vtroupe" style="display:flex;flex-wrap:wrap;gap:6px"><img src="assets/troupes/troupe-nantes.jpg?v=1" alt="La troupe de Nantes" loading="lazy" data-ph="[&quot;assets/troupes/troupe-nantes.jpg?v=1&quot;,&quot;assets/troupes/troupe-nantes-2.jpg?v=1&quot;]" data-i="0" style="flex:1 1 45%;min-width:0"><img src="assets/troupes/troupe-nantes-2.jpg?v=1" alt="La troupe de Nantes" loading="lazy" data-ph="[&quot;assets/troupes/troupe-nantes.jpg?v=1&quot;,&quot;assets/troupes/troupe-nantes-2.jpg?v=1&quot;]" data-i="1" style="flex:1 1 45%;min-width:0"><figcaption style="flex-basis:100%">La troupe de Nantes</figcaption></figure><a class="vprev" href="#prevenez-moi" data-ville="Nantes">Être prévenu pour Nantes &rarr;</a></div></details>
-      <details class="vd"><summary>Toulouse<em>1 date</em></summary><div class="vbody"><div class="vdates" data-ville="Toulouse"></div><figure class="vtroupe"><img src="assets/troupes/troupe-bordeaux.jpg?v=3" alt="La troupe qui joue à Toulouse" loading="lazy"><figcaption>La troupe qui joue à Toulouse — la même troupe joue aussi à Bordeaux</figcaption></figure><a class="vprev" href="#prevenez-moi" data-ville="Toulouse">Être prévenu pour Toulouse &rarr;</a></div></details>
+      <details class="vd" data-nt="1" data-cvville="-"><summary>Toulouse<em>Dès janvier 2027</em></summary><div class="vbody"><p class="vavenir">Date à venir.</p><a class="vprev" href="#prevenez-moi" data-ville="Toulouse">Être prévenu pour Toulouse &rarr;</a></div></details>
       <details class="vd"><summary>Rennes<em>1 date</em></summary><div class="vbody"><div class="vdates" data-ville="Rennes"></div><figure class="vtroupe"><img src="assets/troupes/troupe-rennes.jpg?v=1791987028517" alt="La troupe de Rennes" loading="lazy"><figcaption>La troupe de Rennes</figcaption></figure><a class="vprev" href="#prevenez-moi" data-ville="Rennes">Être prévenu pour Rennes &rarr;</a></div></details>
       <details class="vd"><summary>Montpellier<em>Dès janvier 2027</em></summary><div class="vbody"><p class="vavenir">Date à venir.</p><figure class="vtroupe"><img src="assets/troupes/troupe-montpellier.jpg?v=1792701828929" alt="La troupe de Montpellier" loading="lazy"><figcaption>La troupe de Montpellier</figcaption></figure><a class="vprev" href="#prevenez-moi" data-ville="Montpellier">Être prévenu pour Montpellier &rarr;</a></div></details>
       <details class="vd"><summary>Marseille<em>Dès janvier 2027</em></summary><div class="vbody"><p class="vavenir">Date à venir.</p><a class="vprev" href="#prevenez-moi" data-ville="Marseille">Être prévenu pour Marseille &rarr;</a></div></details>
@@ -725,9 +724,8 @@ document.addEventListener('DOMContentLoaded',function(){
   document.addEventListener('keydown',function(e){ if(e.key==='Escape' && vbox.classList.contains('on')) fermerVideo(); });
   var DATES=window.DATES_PROP={
     "Paris":[{d:"2 décembre 2026 · 19h",t:"Séance de 19h",l:"T1",c:"PAR-1202-19",tr:"Engagement"},{d:"9 décembre 2026 · 19h",t:"Séance de 19h",l:"T1",c:"PAR-1209-19",tr:"Honnêteté"},{d:"12 décembre 2026 · 21h30",t:"Séance de 21h30",l:"T5",c:"PAR-1212-2130",tr:"Esprit d'équipe"},{d:"18 décembre 2026 · 19h30",t:"Séance de 19h30",l:"T5",c:"PAR-1218-1930",tr:"Esprit d'équipe"}],
-    "Toulouse":[{d:"2 décembre 2026 · 20h30",t:"Séance de 20h30 — dîner à la carte en option dès 19h",l:"T2",c:"TLS-1203"}],
     "Rennes":[{d:"9 décembre 2026 · 20h",t:"Séance de 20h",l:"T3",c:"REN-1209-20"}],
-    "Bordeaux":[{d:"10 décembre 2026 · 18h30",t:"Séance de 18h30",l:"T4",c:"BOR-1210-1830"},{d:"10 décembre 2026 · 20h30",t:"Séance de 20h30",l:"T4",c:"BOR-1210-2030"},{d:"17 décembre 2026 · 18h30",t:"Séance de 18h30",l:"T4",c:"BOR-1217-1830"},{d:"17 décembre 2026 · 20h30",t:"Séance de 20h30",l:"T4",c:"BOR-1217-2030"}],
+    "Bordeaux":[{d:"10 décembre 2026 · 20h30",t:"TOUS CHÔMEURS ? — seul-en-scène de Thierry Bismuth",l:"T4",c:"BOR-1210-2030"}],
     "Lyon":[{d:"16 décembre 2026 · 19h",t:"Séance de 19h",l:"T6",c:"LYO-1216-19"},{d:"16 décembre 2026 · 21h",t:"Séance de 21h",l:"T6",c:"LYO-1216-21"}],
     "Nantes":[{d:"10 janvier 2027 · horaire à venir",t:"Horaire à venir",l:"T7",c:"NAN-0110"},{d:"17 janvier 2027 · horaire à venir",t:"Horaire à venir",l:"T7",c:"NAN-0117"}]
   };
@@ -985,7 +983,7 @@ document.addEventListener('DOMContentLoaded',function(){
 (function(){
  var GAP=4, GAPI=2, CACHE={};
  /* Vidéos de répétition : une par ville, dans la galerie de chaque troupe (Paris : vidéo commune aux 3 troupes, placée dans la galerie du haut de page) */
- var REP={"Paris":1,"Lyon":1,"Bordeaux":1,"Nantes":1}, REPV={};
+ var REP={"Paris":1,"Lyon":1,"Nantes":1}, REPV={};
  /* Montages consacrés à une troupe (dossier Vidéos de promotion de Thierry) : clé « Ville|Troupe » pour Paris, « Ville » ailleurs */
  var TV={
  };
@@ -1009,7 +1007,7 @@ document.addEventListener('DOMContentLoaded',function(){
   document.querySelectorAll('details.vd, .vgrp').forEach(function(dt){
    var grp=dt.classList.contains('vgrp'); if(!grp && dt.querySelector('.vgrp')) return;
    var sm=grp?null:dt.querySelector('summary'); var v=grp?dt.dataset.cvville:(sm&&sm.firstChild&&sm.firstChild.nodeType===3?sm.firstChild.nodeValue.trim():'');
-   if(!v) return; var tr=grp?(dt.dataset.troupe||''):'';
+   if(!v || v==='Bordeaux' || v==='Toulouse') return; var tr=grp?(dt.dataset.troupe||''):'';
    var b=grp?dt:dt.querySelector('.vbody'); if(!b) return;
    var L=cv.filter(function(c){ return c.ville===v && (!tr || c.troupe===tr); });
    var T=[].slice.call(b.querySelectorAll('figure.vtroupe img')).map(function(i){return {src:i.getAttribute('src'),alt:i.alt};});
@@ -1233,10 +1231,7 @@ window.PROP_LIVE=true;
 /* Proposition : soirées avec présentation des entreprises qui recrutent (entreprises, associations, fédérations professionnelles) */
 (function(){
  var EMP={"PAR-1209-19":{ent:"18h30",piece:"19h",bar:"Un bar, juste à côté du théâtre, permet de prolonger les échanges."},
-  "TLS-1203":{carte:1,ent:"20h",diner:"19h",piece:"20h30",bar:"Le bar reste ouvert pour prolonger les échanges."},
   "REN-1209-20":{ent:"19h30",piece:"20h",bar:"Un bar est ouvert pour prolonger les échanges."},
-  "BOR-1210-1830":{ent:"18h",piece:"18h30",bar:"Un bar est ouvert pour prolonger les échanges."},
-  "BOR-1217-1830":{ent:"18h",piece:"18h30",bar:"Un bar est ouvert pour prolonger les échanges."},
   "LYO-1216-19":{ent:"18h30",piece:"19h",bar:"Un bar est ouvert pour prolonger les échanges."}};
  var PRIS={}; /* créneaux déjà pris par séance : à brancher sur les réservations */
  function g(i){return document.getElementById(i);}
@@ -1286,7 +1281,7 @@ window.PROP_LIVE=true;
 })();
 /* Un seul menu : Ville — date — heure — troupe — formule */
 (function menu(){ if(!window.DATES_PROP||!Object.keys(window.DATES_PROP).length){ return setTimeout(menu,100); }
- var EMPC=["TLS-1203","PAR-1209-19","REN-1209-20","BOR-1210-1830","BOR-1217-1830","LYO-1216-19"];
+ var EMPC=["PAR-1209-19","REN-1209-20","LYO-1216-19"];
  var JR=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'],MO={janvier:0,'février':1,mars:2,avril:3,mai:4,juin:5,juillet:6,'août':7,septembre:8,octobre:9,novembre:10,'décembre':11};
  function g(i){return document.getElementById(i);}
  var D=window.DATES_PROP||{}, sv=g('f-ville'), sd=g('f-date');
@@ -1302,7 +1297,7 @@ window.PROP_LIVE=true;
    var m=o.d.match(/^(\d+)\s+(\S+)\s+(\d{4})\s*·\s*(.+)$/), jour='', h='';
    if(m){ var dt=new Date(+m[3],MO[m[2]],+m[1]); jour=JR[dt.getDay()]+' '+m[1]+' '+m[2]; h=m[4]; } else jour=o.d;
    var tr=o.tr||'';
-   var emp=EMPC.indexOf(o.c)>=0, f=emp?'Pièce + présentation d’employeurs':'Pièce';
+   var emp=EMPC.indexOf(o.c)>=0, f=(o.c==='BOR-1210-2030')?'TOUS CHÔMEURS ?':(emp?'Pièce + présentation d’employeurs':'Pièce');
    var op=document.createElement('option'); op.value=v+'|'+o.d; op.textContent=(emp?'★ ':'')+v+' — '+jour+' — '+h+' — '+f; op.dataset.base=v+' · '+(m?JR[new Date(+m[3],MO[m[2]],+m[1]).getDay()].slice(0,3)+'. '+m[1]+' '+({janvier:'janv.','février':'févr.',septembre:'sept.',octobre:'oct.',novembre:'nov.','décembre':'déc.',juillet:'juil.'}[m[2]]||m[2]):jour)+' · '+h; op.dataset.emp=emp?'1':''; if(/^NAN-01(10|17)$/.test(o.c||'')){ op.disabled=true; op.textContent+=' — non réservable'; } if(emp){ op.className='opt-emp'; op.style.color='#c8102e'; op.style.fontWeight='700'; } ss.appendChild(op);
   });
  });
@@ -1390,7 +1385,7 @@ window.PROP_LIVE=true;
  var PARIS={"Engagement":["Arthur Pichon","Bruno Rodet","Nathalie Charade","Isabelle Ricard","Nolwenn Canal","Thomas Delaporte","Pauline de Leusse","Béatrice Laout","Fritz Sönnichsen"],
   "Honnêteté":["Clémentine Teixeira","Mélanie Cauvé","Anne Dupuy","Caroline de Laquintane","Fanny Cony","Clarence Pernot","Nathalie Codani"],
   "Esprit d'équipe":["Daniel Vandeberg","Alicia Bader","Marine Luc","Nicolas Sacroug","Adèle Bloch-Mazier","Frederique Gautier","Nadège Garnier"]};
- var AUSSI={"Toulouse":"Bordeaux"}; /* la troupe commune Toulouse–Bordeaux joue à Toulouse */
+ var AUSSI={}; var SANS={"Bordeaux":1,"Toulouse":1};
  var PETITS=['de','du','des','la','le','d'];
  function propre(n){ return String(n||'').trim().split(/\s+/).map(function(w,i){ var l=w.toLowerCase(); if(i>0 && PETITS.indexOf(l)>=0) return l; if(w===w.toUpperCase()||w===l) return l.split('-').map(function(x){return x.charAt(0).toUpperCase()+x.slice(1);}).join('-'); return w; }).join(' '); }
  var COM=null; fetch('https://thierrybismuth.com/ovr-comediens.json?x='+Date.now()).then(function(r){return r.json();}).then(function(d){ COM=(d&&d.comediens)||[]; maj(); }).catch(function(){ COM=[]; maj(); });
@@ -1399,7 +1394,7 @@ window.PROP_LIVE=true;
  function maj(){ var x=seance(), v=x.v, s=x.s, tr=(s&&s.tr)||''; var k=v+'|'+tr+'|'+(COM?COM.length:'-'); if(k===cle) return; cle=k;
   var noms=[];
   if(v==='Paris'){ if(PARIS[tr]) noms=PARIS[tr].slice(); else Object.keys(PARIS).forEach(function(t){ noms=noms.concat(PARIS[t]); }); }
-  else if(COM){ var vv=AUSSI[v]||v; COM.forEach(function(c){ if(c.v===vv) noms.push(propre(c.n)); }); }
+  else if(COM && !SANS[v]){ var vv=AUSSI[v]||v; COM.forEach(function(c){ if(c.v===vv) noms.push(propre(c.n)); }); }
   var vu={}; noms=noms.filter(function(n){ var z=n.toLowerCase(); if(vu[z]) return false; vu[z]=1; return true; }).sort(function(a,b){return a.localeCompare(b,'fr');});
   var avant=sel.value;
   sel.innerHTML='<option value="">— Choisissez (facultatif) —</option><option>Web, réseaux sociaux…</option>'+noms.map(function(n){ return '<option>'+n.replace(/</g,'&lt;')+'</option>'; }).join('')+'<option>Thierry Bismuth</option><option value="__autre">Autre (précisez)</option>';

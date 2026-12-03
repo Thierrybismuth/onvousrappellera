@@ -50,11 +50,9 @@ var LIEUX={
 };
 var DATES={
   "Paris":{l:"GAL",d:["Samedi 12 décembre 2026 · 21h30","Vendredi 18 décembre 2026 · 19h30"],p:"assets/troupes/troupe-paris-esprit-d-equipe.jpg"},
-  "Toulouse":{l:"LE9",d:["Mercredi 2 décembre 2026 · 20h30 (dîner à la carte en option dès 19h)"],p:"assets/troupes/troupe-bordeaux.jpg?v=3"},
   "Rennes":{l:"CDR",d:["Mercredi 9 décembre 2026 · 20h"],p:"assets/troupes/troupe-rennes.jpg"},
   "Nantes":{l:"SPH",d:["Janvier 2027 · dates à venir"],p:"assets/troupes/troupe-nantes.jpg"},
-  "Lyon":{l:"CRO",d:["Mercredi 16 décembre 2026 · 19h ou 21h"],p:"assets/troupes/troupe-lyon.jpg"},
-  "Bordeaux":{l:"MR",d:["Jeudi 10 décembre 2026 · 18h30 ou 20h30","Jeudi 17 décembre 2026 · 18h30 ou 20h30"],p:"assets/troupes/troupe-bordeaux.jpg"}
+  "Lyon":{l:"CRO",d:["Mercredi 16 décembre 2026 · 19h ou 21h"],p:"assets/troupes/troupe-lyon.jpg"}
 };
 function esc(x){return String(x==null?"":x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");}
 var q=new URLSearchParams(location.search), asso=(q.get("a")||"").trim(), code=(q.get("c")||"").trim().toUpperCase();

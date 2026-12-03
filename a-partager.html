@@ -21,16 +21,14 @@ a.dl{display:inline-block;margin-top:8px;color:var(--rouge);font-weight:600}
 <h1>Partage <b>ON VOUS RAPPELLERA</b> avec ton réseau</h1>
 <p class="intro">Choisis ta troupe : le message, le post, le visuel et la vidéo sont prêts, avec tes dates.</p>
 <label for="troupe">Ma troupe</label>
-<select id="troupe" onchange="voir(this.value)"><option value="">— Choisir —</option><option value="national">Contenu national — toutes les villes</option><option value="paris-esprit-d-equipe">Paris — troupe Esprit d&#x27;équipe</option><option value="toulouse">Toulouse</option><option value="rennes">Rennes</option><option value="bordeaux">Bordeaux</option><option value="lyon">Lyon</option><option value="nantes">Nantes</option></select>
+<select id="troupe" onchange="voir(this.value)"><option value="">— Choisir —</option><option value="national">Contenu national — toutes les villes</option><option value="paris-esprit-d-equipe">Paris — troupe Esprit d&#x27;équipe</option><option value="rennes">Rennes</option><option value="lyon">Lyon</option><option value="nantes">Nantes</option></select>
 <section class="kit" id="national" hidden>
 <h2>Contenu national — toutes les villes</h2>
 <h3>1. Le message <small>(mail, WhatsApp, SMS)</small></h3>
 <pre id="m-national">Ça y est, on lance les réservations pour ON VOUS RAPPELLERA !
 Les premières, ville par ville :
 • Paris : Mer. 2 déc. 19h · mer. 9 déc. 19h — Théâtre Clavel
-• Toulouse : Mer. 2 déc. 20h30 — Cabaret Le 9
 • Rennes : Mer. 9 déc. 20h — La Comédie de Rennes
-• Bordeaux : Jeu. 10 déc. 18h30 et 20h30 · jeu. 17 déc. 18h30 et 20h30 — Théâtre Artisse
 • Paris : Sam. 12 déc. 21h30 · ven. 18 déc. 19h30 — Théâtre Montmartre Galabru
 • Lyon : Mer. 16 déc. 19h et 21h — Le Croiseur
 
@@ -46,9 +44,7 @@ Réserve ta place : https://onvousrappellera.fr/</pre>
 <pre id="r-national">Ça y est, on lance les réservations pour ON VOUS RAPPELLERA !
 Les premières, ville par ville :
 • Paris : Mer. 2 déc. 19h · mer. 9 déc. 19h — Théâtre Clavel
-• Toulouse : Mer. 2 déc. 20h30 — Cabaret Le 9
 • Rennes : Mer. 9 déc. 20h — La Comédie de Rennes
-• Bordeaux : Jeu. 10 déc. 18h30 et 20h30 · jeu. 17 déc. 18h30 et 20h30 — Théâtre Artisse
 • Paris : Sam. 12 déc. 21h30 · ven. 18 déc. 19h30 — Théâtre Montmartre Galabru
 • Lyon : Mer. 16 déc. 19h et 21h — Le Croiseur
 
@@ -108,43 +104,6 @@ Réserve ta place : https://onvousrappellera.fr/
 <h3>4. La vidéo <small>(avec la musique de la pièce)</small></h3>
 <video src="assets/a-partager/video-paris-esprit-d-equipe.mp4?v=20261021n" controls playsinline preload="metadata"></video>
 <a class="dl" href="assets/a-partager/video-paris-esprit-d-equipe.mp4?v=20261021n" download>Télécharger la vidéo</a>
-</section><section class="kit" id="toulouse" hidden>
-<h2>Toulouse</h2>
-<h3>1. Le message <small>(mail, WhatsApp, SMS)</small></h3>
-<pre id="m-toulouse">Ça y est, on lance les réservations pour ON VOUS RAPPELLERA !
-Notre première à Toulouse : mercredi 2 décembre à 20h30, au 9 (cabaret, 9 rue Lejeune, Toulouse), dîner à la carte en option dès 19h.
-
-Tu es dans mon réseau ? 4 raisons de venir aux avant-premières :
-• Les premières, c&#x27;est toujours les plus drôles : trous de texte, boulettes, fous rires… Après 20 représentations la pièce est rodée ; pendant les 20 premières, on se marre.
-• Tu donnes de l&#x27;énergie à la troupe.
-• Aux avant-premières, on sera « entre nous » : les proches, les potes, les clients qu&#x27;on aime, pas ou peu d&#x27;inconnus. Comme une soirée d&#x27;anniversaire avec le premier cercle.
-• Un cadeau surprise t&#x27;attend pour te remercier.
-
-Réserve ta place : https://onvousrappellera.fr/</pre>
-<button onclick="copier('m-toulouse',this)">Copier le message</button>
-<h3>2. Le post réseaux sociaux <small>(Instagram, Facebook, LinkedIn)</small></h3>
-<pre id="r-toulouse">Ça y est, on lance les réservations pour ON VOUS RAPPELLERA !
-Notre première à Toulouse : mercredi 2 décembre à 20h30, au 9 (cabaret, 9 rue Lejeune, Toulouse), dîner à la carte en option dès 19h.
-
-Tu es dans mon réseau ? 4 raisons de venir aux avant-premières :
-• Les premières, c&#x27;est toujours les plus drôles : trous de texte, boulettes, fous rires… Après 20 représentations la pièce est rodée ; pendant les 20 premières, on se marre.
-• Tu donnes de l&#x27;énergie à la troupe.
-• Aux avant-premières, on sera « entre nous » : les proches, les potes, les clients qu&#x27;on aime, pas ou peu d&#x27;inconnus. Comme une soirée d&#x27;anniversaire avec le premier cercle.
-• Un cadeau surprise t&#x27;attend pour te remercier.
-
-Réserve ta place : https://onvousrappellera.fr/
-
-#onvousrappellera</pre>
-<button onclick="copier('r-toulouse',this)">Copier le texte du post</button>
-<p class="note">Sur Instagram, identifie le compte <b>onvousrappellera.fr</b>.</p>
-<h3>3. Le visuel</h3>
-<div class="visuels">
-<figure><img src="assets/a-partager/post-toulouse.jpg?v=20261021n" alt="Visuel Toulouse" loading="lazy"><a class="dl" href="assets/a-partager/post-toulouse.jpg?v=20261021n" download>Télécharger — format post</a></figure>
-<figure><img src="assets/a-partager/story-toulouse.jpg?v=20261021n" alt="Story Toulouse" loading="lazy"><a class="dl" href="assets/a-partager/story-toulouse.jpg?v=20261021n" download>Télécharger — format story</a></figure>
-</div>
-<h3>4. La vidéo <small>(avec la musique de la pièce)</small></h3>
-<video src="assets/a-partager/video-toulouse.mp4?v=20261021n" controls playsinline preload="metadata"></video>
-<a class="dl" href="assets/a-partager/video-toulouse.mp4?v=20261021n" download>Télécharger la vidéo</a>
 </section><section class="kit" id="rennes" hidden>
 <h2>Rennes</h2>
 <h3>1. Le message <small>(mail, WhatsApp, SMS)</small></h3>
@@ -182,43 +141,6 @@ Réserve ta place : https://onvousrappellera.fr/
 <h3>4. La vidéo <small>(avec la musique de la pièce)</small></h3>
 <video src="assets/a-partager/video-rennes.mp4?v=20261021n" controls playsinline preload="metadata"></video>
 <a class="dl" href="assets/a-partager/video-rennes.mp4?v=20261021n" download>Télécharger la vidéo</a>
-</section><section class="kit" id="bordeaux" hidden>
-<h2>Bordeaux</h2>
-<h3>1. Le message <small>(mail, WhatsApp, SMS)</small></h3>
-<pre id="m-bordeaux">Ça y est, on lance les réservations pour ON VOUS RAPPELLERA !
-Nos premières à Bordeaux : jeudi 10 et jeudi 17 décembre, à 18h30 et 20h30, au Théâtre Artisse.
-
-Tu es dans mon réseau ? 4 raisons de venir aux avant-premières :
-• Les premières, c&#x27;est toujours les plus drôles : trous de texte, boulettes, fous rires… Après 20 représentations la pièce est rodée ; pendant les 20 premières, on se marre.
-• Tu donnes de l&#x27;énergie à la troupe.
-• Aux avant-premières, on sera « entre nous » : les proches, les potes, les clients qu&#x27;on aime, pas ou peu d&#x27;inconnus. Comme une soirée d&#x27;anniversaire avec le premier cercle.
-• Un cadeau surprise t&#x27;attend pour te remercier.
-
-Réserve ta place : https://onvousrappellera.fr/</pre>
-<button onclick="copier('m-bordeaux',this)">Copier le message</button>
-<h3>2. Le post réseaux sociaux <small>(Instagram, Facebook, LinkedIn)</small></h3>
-<pre id="r-bordeaux">Ça y est, on lance les réservations pour ON VOUS RAPPELLERA !
-Nos premières à Bordeaux : jeudi 10 et jeudi 17 décembre, à 18h30 et 20h30, au Théâtre Artisse.
-
-Tu es dans mon réseau ? 4 raisons de venir aux avant-premières :
-• Les premières, c&#x27;est toujours les plus drôles : trous de texte, boulettes, fous rires… Après 20 représentations la pièce est rodée ; pendant les 20 premières, on se marre.
-• Tu donnes de l&#x27;énergie à la troupe.
-• Aux avant-premières, on sera « entre nous » : les proches, les potes, les clients qu&#x27;on aime, pas ou peu d&#x27;inconnus. Comme une soirée d&#x27;anniversaire avec le premier cercle.
-• Un cadeau surprise t&#x27;attend pour te remercier.
-
-Réserve ta place : https://onvousrappellera.fr/
-
-#onvousrappellera</pre>
-<button onclick="copier('r-bordeaux',this)">Copier le texte du post</button>
-<p class="note">Sur Instagram, identifie le compte <b>onvousrappellera.fr</b>.</p>
-<h3>3. Le visuel</h3>
-<div class="visuels">
-<figure><img src="assets/a-partager/post-bordeaux.jpg?v=20261021n" alt="Visuel Bordeaux" loading="lazy"><a class="dl" href="assets/a-partager/post-bordeaux.jpg?v=20261021n" download>Télécharger — format post</a></figure>
-<figure><img src="assets/a-partager/story-bordeaux.jpg?v=20261021n" alt="Story Bordeaux" loading="lazy"><a class="dl" href="assets/a-partager/story-bordeaux.jpg?v=20261021n" download>Télécharger — format story</a></figure>
-</div>
-<h3>4. La vidéo <small>(avec la musique de la pièce)</small></h3>
-<video src="assets/a-partager/video-bordeaux.mp4?v=20261021n" controls playsinline preload="metadata"></video>
-<a class="dl" href="assets/a-partager/video-bordeaux.mp4?v=20261021n" download>Télécharger la vidéo</a>
 </section><section class="kit" id="lyon" hidden>
 <h2>Lyon</h2>
 <h3>1. Le message <small>(mail, WhatsApp, SMS)</small></h3>
