@@ -672,7 +672,7 @@ var last=null;setInterval(function(){var v=document.getElementById('f-ville');va
         <label style="display:flex;gap:8px;align-items:flex-start;margin:0;text-transform:none;letter-spacing:normal;font-size:15px;font-weight:400;color:#111"><input style="width:18px;height:18px;flex:0 0 auto;margin:2px 0 0;accent-color:#d8281f" type="radio" name="tc_cadeau" value="Invitation ON VOUS RAPPELLERA avant-première février 2027"><span>Une invitation pour <b style="color:#d8281f">ON VOUS RAPPELLERA</b> lors de son avant-première en février</span></label>
       </div>
       <script>(function(){function g(i){return document.getElementById(i);}
-        function vis(){var c=g('f-code'),v=g('f-ville'),b=g('tc-cadeau');if(!b)return false;var on=!!(c&&c.value.trim()&&v&&v.value==='Bordeaux');b.hidden=!on;return on;}
+        function vis(){var c=g('f-code'),v=g('f-ville'),b=g('tc-cadeau');if(!b)return false;var on=!!(c&&['GL17DEC','CPM17DEC','CB10DEC','JP10DEC','BB10DEC'].indexOf(c.value.trim().toUpperCase())>=0&&v&&v.value==='Bordeaux');b.hidden=!on;return on;}
         setInterval(vis,800);
         document.addEventListener('click',function(e){if(!e.target||e.target.id!=='f-btn')return;if(!vis())return;var r=document.querySelector('input[name=tc_cadeau]:checked');
           if(!r){e.stopImmediatePropagation();e.preventDefault();var m=g('f-msg');if(m){m.className='msg ko';m.textContent='Merci de choisir votre cadeau.';}g('tc-cadeau').scrollIntoView({block:'center'});return;}
