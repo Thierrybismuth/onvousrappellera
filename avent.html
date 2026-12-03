@@ -225,6 +225,14 @@ function envoieGain(j,o){ // enregistre le gain (une fois par jour et par joueur
   try{var s=o.s?(o.s.date+' '+o.s.heure+' '+(o.s.theatre||'')):(o.open?'billet open':'');
     var d=new URLSearchParams({email:U.email,ville:U.ville,jour:j,titre:o.titre||'',code:o.code||'',seance:s});
     fetch('https://thierryb.app.n8n.cloud/webhook/avent-gain',{method:'POST',body:d,keepalive:true}).then(function(r){if(r.ok)LS.set(k,'1')}).catch(function(){})}catch(e){}}
+function trace(email,titre,k){ // visite ou identification : une ligne par jour et par appareil
+  var j=(jSim>=1&&jSim<=24)?jSim:0;if(!j)return;k='avt_tr_'+k+'_'+j;if(LS.get(k))return;
+  try{var d=new URLSearchParams({email:email,ville:(U&&U.ville)||PV||'',jour:j,titre:titre,code:'',seance:''});
+    fetch('https://thierryb.app.n8n.cloud/webhook/avent-gain',{method:'POST',body:d,keepalive:true}).then(function(r){if(r.ok)LS.set(k,'1')}).catch(function(){})}catch(e){}}
+var QS=new URLSearchParams(location.search),PR=(QS.get('r')||'').toLowerCase(),PV=QS.get('v')||'';
+if(!/^[0-9a-f]{10}$/.test(PR))PR='';if(VILLES.indexOf(PV)<0)PV='';
+if(PR){LS.set('avt_r',PR);if(!AP)trace(PR+'@visite.lien','VISITE (lien du mail)','v'+PR)}
+if(PV)$('ville').value=PV;
 function rattrape(){for(var j=1;j<=24;j++){var f=LS.get(cle(j));if(f)try{envoieGain(j,JSON.parse(f))}catch(e){}}}
 function dessine(){
   var g=$('grille');g.innerHTML='';if(!U)return;
@@ -269,7 +277,7 @@ $('go').onclick=function(){
   var m=$('email').value.trim().toLowerCase(),v=$('ville').value;
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m))return $('msg').textContent='Ton mail n\'a pas l\'air valide.';
   if(!v)return $('msg').textContent='Choisis ta ville.';
-  U={email:m,ville:v};dessine();rattrape()};
+  U={email:m,ville:v};dessine();rattrape();var rr=LS.get('avt_r');if(!AP)trace(m,'IDENTIFICATION'+(rr?' (lien du mail '+rr+')':''),'i'+m)};
 $('change').onclick=function(){U=null;$('grille').innerHTML='';$('villebloc').style.display='none';$('moi').style.display='none';$('ident').style.display='block'};
 
 (function(){var f=document.getElementById('flocons');for(var i=0;i<22;i++){var s=document.createElement('span');s.textContent='❄';s.style.left=(Math.random()*100)+'%';s.style.fontSize=(10+Math.random()*16)+'px';s.style.animationDuration=(7+Math.random()*9)+'s';s.style.animationDelay=(-Math.random()*12)+'s';f.appendChild(s)}})();
