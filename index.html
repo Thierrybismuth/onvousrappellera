@@ -615,7 +615,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
       <div class="fgrid"><div class="field"><label for="f-places">Nombre de places</label><input id="f-places" type="number" min="1" value="1"><div id="f-places-min" style="display:none;color:#d62828;font-size:.85rem;margin-top:.4rem">Si vous prenez l'option entreprise pour pitcher sur scène, vous devez prendre au moins 10 billets. Si vous voulez juste venir en équipe, passez par les billets unitaires et mettez le nombre que vous souhaitez.</div></div></div>
       <div class="tarifs">
         <label class="tarif star"><input type="radio" name="tarif" value="partenaire" checked><span id="t-norm-txt"><b>Tarif normal — 20&nbsp;€</b> · placement libre</span></label>
-        <label class="tarif"><input type="radio" name="tarif" value="reduit"><span id="t-red-txt"><b>Tarif réduit — 15&nbsp;€</b> · placement libre (étudiants, demandeurs d'emploi…) · justificatif à présenter à l'entrée</span></label>
+        <label class="tarif"><input type="radio" name="tarif" value="reduit"><span id="t-red-txt"><b>Tarif réduit — 15&nbsp;€</b> · placement libre (étudiants, demandeurs d'emploi…)</span></label>
         <p id="red-accord" style="display:none;margin:.1rem 0 .6rem 1.8rem;color:#444;font-size:.78rem;line-height:1.4">✔ J’autorise que mes informations soient partagées avec des acteurs susceptibles d’accélérer mon retour à l’emploi.</p>
         <label class="tarif" id="t-ent" style="display:none"><input type="radio" name="tarif" value="entreprise"><span><b>Mon entreprise recrute — dès 10 places, 200&nbsp;€</b><span id="t-ent-txt"></span> <b id="t-ent-slots" style="color:var(--accent)"></b></span></label>
         <div id="f-ent-wrap" class="fgrid" style="display:none;margin-top:.6rem">
@@ -831,7 +831,7 @@ document.addEventListener('DOMContentLoaded',function(){
     document.getElementById('f-btn').innerHTML=r?'Réserver mes places &rarr;':'Prévenez-moi &rarr;'; }
   function tarifChoisi(){ var x=document.querySelector('input[name=tarif]:checked'); return x?x.value:'partenaire'; }
   function majReduit(){ var red=tarifChoisi()==='reduit';
-    document.getElementById('f-red-wrap').style.display=red?'':'none';
+    document.getElementById('f-red-wrap').style.display='none';
     document.getElementById('f-ft-wrap').style.display=(red && document.getElementById('f-statut').value==="Demandeur d'emploi")?'':'none'; }
   document.querySelectorAll('input[name=tarif]').forEach(function(r){ r.addEventListener('change',majReduit); });
   document.getElementById('f-statut').addEventListener('change',majReduit);
@@ -1273,7 +1273,7 @@ window.PROP_LIVE=true;
   } else {
    if(g('f-diner')) g('f-diner').checked=false;
    g('t-norm-txt').innerHTML='<b>Tarif normal — 20&nbsp;€</b> · placement libre';
-   g('t-red-txt').innerHTML='<b>Tarif réduit — 15&nbsp;€</b> · placement libre (étudiants, demandeurs d’emploi…) · justificatif à présenter à l’entrée';
+   g('t-red-txt').innerHTML='<b>Tarif réduit — 15&nbsp;€</b> · placement libre (étudiants, demandeurs d’emploi…)';
    var x=document.querySelector('input[name=tarif][value=entreprise]'); if(x&&x.checked){ document.querySelector('input[name=tarif][value=partenaire]').checked=true; }
   }
   var t=(document.querySelector('input[name=tarif]:checked')||{}).value;
