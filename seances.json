@@ -1,5 +1,5 @@
 {
- "maj": "2026-11-29T17:22:59.625Z",
+ "maj": "2026-12-03T19:59:00.508Z",
  "seances": [
   {
    "code": "PAR-1202-19",
@@ -51,8 +51,7 @@
    "adresse": "29 rue Ausone, 33000 Bordeaux",
    "jauge": 49,
    "precision": "TOUS CHÔMEURS ? — seul-en-scène de Thierry Bismuth",
-   "confirmee": false,
-   "spectacle": "TOUS CHÔMEURS ?"
+   "confirmee": false
   },
   {
    "code": "PAR-1212-2130",
