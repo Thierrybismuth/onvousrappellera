@@ -334,7 +334,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 .privbox>.tarif{padding:0;margin:0}.privbox .pv-t{color:#8a5d17;font-size:1rem}
 .pv-court{list-style:none;font-size:.88rem;margin:2px 0 4px 28px}.pv-court li{margin:2px 0}
 .pv-voir{display:inline-block;margin-left:28px;font-size:.82rem;color:var(--accent)}
-.pv-detail{margin-top:6px}.pv-pack{display:block;width:100%;height:auto;margin:8px 0}
+.pv-detail{margin-top:6px}.pv-pack{display:block;width:100%;max-width:260px;height:auto;margin:8px auto}
 .pv-liste{list-style:none;font-size:.88rem;line-height:1.5}.pv-liste li{margin:0 0 10px;padding-left:1.7rem;position:relative}
 .pv-pic{position:absolute;left:0;top:0}.pv-g{color:var(--gris)}
 .pv-livres{display:flex;gap:10px;margin:8px 0 4px}
@@ -1429,7 +1429,7 @@ window.PROP_LIVE=true;
 (function(){var d=document.getElementById('pv-detail'),v=document.getElementById('pv-voir'),r=document.querySelector('input[name=tarif][value=privilege]');
 function ouvre(o){d.hidden=!o;var c=document.getElementById('pv-court');if(c)c.hidden=!!o;v.textContent=o?'Masquer le détail':'Voir le détail';}
 v.addEventListener('click',function(e){e.preventDefault();ouvre(d.hidden);});
-document.querySelectorAll('input[name=tarif]').forEach(function(x){x.addEventListener('change',function(){ouvre(r.checked);});});
+document.querySelectorAll('input[name=tarif]').forEach(function(x){x.addEventListener('change',function(){if(!r.checked)ouvre(false);});});
 document.getElementById('f-btn').addEventListener('click',function(e){if(r.checked&&!document.querySelector('input[name=livre]:checked')){e.stopImmediatePropagation();ouvre(true);var m=document.getElementById('f-msg');if(m){m.className='msg ko';m.textContent='Merci de choisir votre livre pour l\'Offre Privilège.';}document.querySelector('.pv-livres').scrollIntoView({block:'center'});}},true);
 })();
 </script>
