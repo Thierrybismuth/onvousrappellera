@@ -1281,7 +1281,7 @@ window.PROP_LIVE=true;
   var veille=g('f-accord').closest('label'); veille.style.display=e?'none':'';
   if(e) g('f-accord').checked=(t==='reduit');
   g('f-ent-wrap').style.display=t==='entreprise'?'':'none';
-  g('f-red-wrap').style.display=(t==='reduit'&&!e)?'':'none';
+  g('f-red-wrap').style.display='none';
   if(t==='reduit'&&e) g('f-statut').value="Demandeur d'emploi";
   var fc=g('fe-case'); if(fc){ var fw=fc.closest('label').parentNode; if(t==='entreprise'){ if(fw.parentNode!==g('f-ent-fact')) g('f-ent-fact').appendChild(fw); fc.checked=true; g('fe-bloc').style.display=''; } else { if(fw.parentNode!==g('fe-ancre').parentNode) g('fe-ancre').after(fw); fc.checked=false; g('fe-bloc').style.display='none'; } }
   var pl=g('f-places'); pl.disabled=false; if(t==='entreprise'){ pl.min=10; if(!pl.dataset.ent){ pl.dataset.ent='1'; pl.value=10; pl.dispatchEvent(new Event('input')); } } else { pl.min=1; if(pl.dataset.ent){ delete pl.dataset.ent; pl.value=1; pl.dispatchEvent(new Event('input')); } } pmin();
