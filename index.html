@@ -563,7 +563,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
       <h3>Vous recrutez&nbsp;?</h3>
       <p>Pendant les 30 minutes qui précèdent le lever de rideau, tous les employeurs qui le souhaitent se succèdent sur scène et présentent leur poste à pourvoir en 5 minutes, interviewés par l'un des comédiens.</p>
       <p class="fort">Quel que soit le poste, votre future recrue est peut-être dans la salle.</p>
-      <p>Cochez la case <b>« Je suis recruteur »</b> et donnez-vous une chance de recruter au théâtre.</p>
+      <p>Cochez l’option gratuite <b>« si vous recrutez »</b> en réservant votre place et donnez-vous une chance de recruter au théâtre.</p>
     </div>
   </div></div>
 </section>
@@ -629,7 +629,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
         <label class="tarif star"><input type="radio" name="tarif" value="partenaire" checked><span id="t-norm-txt"><b>Tarif normal — 20&nbsp;€</b> · placement libre</span></label>
         <label class="tarif"><input type="radio" name="tarif" value="reduit"><span id="t-red-txt"><b>Tarif réduit — 15&nbsp;€</b> · placement libre (étudiants, demandeurs d'emploi…)</span></label>
         <p id="red-accord" style="display:none;margin:.1rem 0 .6rem 1.8rem;color:#444;font-size:.78rem;line-height:1.4">✔ J’autorise que mes informations soient partagées avec des acteurs susceptibles d’accélérer mon retour à l’emploi.</p>
-        <label id="t-ent" style="display:block;margin:.1rem 0 .6rem 1.8rem;font-size:.85rem;line-height:1.4;color:#333;cursor:pointer;text-transform:none;letter-spacing:0;font-weight:400"><input type="checkbox" id="f-recruteur" style="display:inline-block;width:16px;height:16px;margin:0 6px 0 0;padding:0;vertical-align:-3px;accent-color:#d8281f"><span><b>Je suis recruteur</b> — j’ai un poste à pourvoir et j’aimerais monter sur scène 5 minutes avant le spectacle pour le présenter<span id="t-ent-txt" style="display:none"></span><b id="t-ent-slots" style="display:none"></b></span></label>
+        <label id="t-ent" style="display:block;margin:.1rem 0 .6rem 1.8rem;font-size:.85rem;line-height:1.4;color:#333;cursor:pointer;text-transform:none;letter-spacing:0;font-weight:400"><input type="checkbox" id="f-recruteur" style="display:inline-block;width:16px;height:16px;margin:0 6px 0 0;padding:0;vertical-align:-3px;accent-color:#d8281f"><span><b>Option gratuite si vous recrutez</b> — réservez l’un des 6 créneaux sur scène pour présenter votre offre d’emploi (5 minutes, avant le lever de rideau)<span id="t-ent-txt" style="display:none"></span><b id="t-ent-slots" style="display:none"></b></span></label>
         <div id="f-ent-wrap" class="fgrid" style="display:none;margin-top:.6rem">
           <div class="field" style="grid-column:1/-1"><label for="f-ent-nom">Entreprise</label><input id="f-ent-nom" type="text" autocomplete="organization"></div>
           <div class="field" style="grid-column:1/-1"><label for="f-poste">Poste à pourvoir</label><input id="f-poste" type="text" placeholder="ex. commercial terrain"></div>
@@ -1289,7 +1289,7 @@ window.PROP_LIVE=true;
   if(enR && sel.value==='entreprise' && (parseInt(g('f-places').value,10)||0)<10){ ev.stopImmediatePropagation(); ev.preventDefault(); pmin(); m.style.display='block'; m.className='msg ko'; m.innerHTML='Option entreprise : au moins 10 billets.'; g('f-places').scrollIntoView({block:'center'}); return; }
   if(enR && g('f-recruteur').checked){ /* case recruteur : 5 minutes sur scène, noté dans l'onglet « Pitch entreprises » */
    var s=seance(); var ent=(g('f-ent-nom').value||'').trim()||((g('fe-raison')&&g('fe-raison').value.trim())||''); var po=g('f-poste').value.trim(); var st='', li='';
-   if(!ent||!po){ ev.stopImmediatePropagation(); ev.preventDefault(); m.style.display='block'; m.className='msg ko'; m.innerHTML='Vous avez coché « Je suis recruteur » : merci d’indiquer votre entreprise et le poste à pourvoir.'; g('f-ent-wrap').scrollIntoView({block:'center'}); return; }
+   if(!ent||!po){ ev.stopImmediatePropagation(); ev.preventDefault(); m.style.display='block'; m.className='msg ko'; m.innerHTML='Vous avez coché l’option « si vous recrutez » : merci d’indiquer votre entreprise et le poste à pourvoir.'; g('f-ent-wrap').scrollIntoView({block:'center'}); return; }
    if(g('f-prenom').value.trim()&&g('f-tel').value.trim()) try{ fetch('https://thierryb.app.n8n.cloud/webhook/sheets-gateway',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'append',spreadsheetId:'1CqFrk0RgkO9xJuglSTPz3dgcd-tbU33VrYaM0lt_BJg',range:"'Pitch entreprises'!A1:K1",values:[[(s&&s.d)||'',g('f-ville').value,ent,(g('f-prenom').value+' '+g('f-nom').value).trim(),g('f-email').value.trim(),po,'réservation en cours (site) — case recruteur',new Date().toLocaleString('fr-FR'),'',st,li]]})}).catch(function(){}); }catch(e){}
   }
  },true);
