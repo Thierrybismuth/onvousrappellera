@@ -629,7 +629,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
         <label class="tarif star"><input type="radio" name="tarif" value="partenaire" checked><span id="t-norm-txt"><b>Tarif normal — 20&nbsp;€</b> · placement libre</span></label>
         <label class="tarif"><input type="radio" name="tarif" value="reduit"><span id="t-red-txt"><b>Tarif réduit — 15&nbsp;€</b> · placement libre (étudiants, demandeurs d'emploi…)</span></label>
         <p id="red-accord" style="display:none;margin:.1rem 0 .6rem 1.8rem;color:#444;font-size:.78rem;line-height:1.4">✔ J’autorise que mes informations soient partagées avec des acteurs susceptibles d’accélérer mon retour à l’emploi.</p>
-        <label class="tarif" id="t-ent" style="margin-top:.6rem"><input type="checkbox" id="f-recruteur"><span><b>Je suis recruteur</b> — j’ai un poste à pourvoir et j’aimerais monter sur scène 5 minutes avant le spectacle pour le présenter<span id="t-ent-txt" style="display:none"></span><b id="t-ent-slots" style="display:none"></b></span></label>
+        <label id="t-ent" style="display:block;margin:.1rem 0 .6rem 1.8rem;font-size:.85rem;line-height:1.4;color:#333;cursor:pointer;text-transform:none;letter-spacing:0;font-weight:400"><input type="checkbox" id="f-recruteur" style="display:inline-block;width:16px;height:16px;margin:0 6px 0 0;padding:0;vertical-align:-3px;accent-color:#d8281f"><span><b>Je suis recruteur</b> — j’ai un poste à pourvoir et j’aimerais monter sur scène 5 minutes avant le spectacle pour le présenter<span id="t-ent-txt" style="display:none"></span><b id="t-ent-slots" style="display:none"></b></span></label>
         <div id="f-ent-wrap" class="fgrid" style="display:none;margin-top:.6rem">
           <div class="field" style="grid-column:1/-1"><label for="f-ent-nom">Entreprise</label><input id="f-ent-nom" type="text" autocomplete="organization"></div>
           <div class="field" style="grid-column:1/-1"><label for="f-poste">Poste à pourvoir</label><input id="f-poste" type="text" placeholder="ex. commercial terrain"></div>
@@ -1258,7 +1258,7 @@ window.PROP_LIVE=true;
  function maj(){
   var s=seance(), e=s&&(EMP[s.c]||auto(s));
   g('soiree').style.display=e?'':'none';
-  g('t-ent').style.display='';
+  var tp=(document.querySelector('input[name=tarif]:checked')||{}).value; g('t-ent').style.display=(tp==='partenaire')?'':'none'; if(tp!=='partenaire') g('f-recruteur').checked=false;
   if(e){
    g('soiree-prog').innerHTML=(e.ent?'<p style="margin:.3rem 0"><b style="color:var(--accent)">'+e.ent+'</b> — Des entreprises, des associations ou des fédérations professionnelles viennent se présenter et présenter leurs opportunités d’emploi, 30 minutes avant le lever de rideau. Les spectateurs en recherche d’emploi viennent y assister.</p>':'')+(e.pres&&!e.ent?'<p style="margin:.3rem 0"><b style="color:var(--accent)">'+e.pres+' – '+e.piece+'</b> — plusieurs associations prennent la parole pour se présenter aux participants.</p>':'')+'<p style="margin:.3rem 0"><b style="color:var(--accent)">'+e.piece+'</b> — La pièce.</p>'+(e.diner?'<p style="margin:.3rem 0"><b style="color:var(--accent)">En option, dès '+e.diner+'</b> — pour ceux qui le souhaitent, '+(e.carte&&window.carte9?carte9('dîner à la carte'):'dîner')+' sur place avant la pièce.</p>':'')+(e.bar?'<p style="margin:.3rem 0"><b style="color:var(--accent)">Après</b> — '+e.bar+'</p>':'');
    var dw=g('f-diner-wrap'); if(dw){ dw.style.display=(e.carte&&e.diner)?'flex':'none'; if(!e.carte) g('f-diner').checked=false; g('f-diner-txt').innerHTML='En option : je viens aussi dîner à partir de '+e.diner+' ('+(window.carte9?carte9('voir la carte'):'à la carte')+'). <span style="color:#6b7280">Sans engagement, réglé sur place : c\'est juste pour prévenir le restaurant.</span>'; }
@@ -1276,7 +1276,7 @@ window.PROP_LIVE=true;
   g('red-accord').style.display=(t==='reduit'&&e&&e.ent)?'':'none';
   var veille=g('f-accord').closest('label'); veille.style.display=e?'none':'';
   if(e) g('f-accord').checked=(t==='reduit');
-  g('f-ent-wrap').style.display=g('f-recruteur').checked?'':'none';
+  g('f-ent-wrap').style.display=(g('f-recruteur').checked&&(document.querySelector('input[name=tarif]:checked')||{}).value==='partenaire')?'':'none';
   g('f-red-wrap').style.display='none';
   if(t==='reduit'&&e) g('f-statut').value="Demandeur d'emploi";
   var fc=g('fe-case'); if(fc){ var fw=fc.closest('label').parentNode; if(t==='entreprise'){ if(fw.parentNode!==g('f-ent-fact')) g('f-ent-fact').appendChild(fw); fc.checked=true; g('fe-bloc').style.display=''; } else { if(fw.parentNode!==g('fe-ancre').parentNode) g('fe-ancre').after(fw); fc.checked=false; g('fe-bloc').style.display='none'; } }
@@ -1293,7 +1293,7 @@ window.PROP_LIVE=true;
    if(g('f-prenom').value.trim()&&g('f-tel').value.trim()) try{ fetch('https://thierryb.app.n8n.cloud/webhook/sheets-gateway',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'append',spreadsheetId:'1CqFrk0RgkO9xJuglSTPz3dgcd-tbU33VrYaM0lt_BJg',range:"'Pitch entreprises'!A1:K1",values:[[(s&&s.d)||'',g('f-ville').value,ent,(g('f-prenom').value+' '+g('f-nom').value).trim(),g('f-email').value.trim(),po,'réservation en cours (site) — case recruteur',new Date().toLocaleString('fr-FR'),'',st,li]]})}).catch(function(){}); }catch(e){}
   }
  },true);
- (function(){ var r=g('f-red-wrap'); r.parentNode.insertBefore(g('red-accord'), r); r.after(g('t-ent')); g('t-ent').after(g('f-ent-wrap')); var cd=g('f-cadeau'); if(cd && !window.PROP_LIVE) cd.closest('label').style.display='none'; })();
+ (function(){ var r=g('f-red-wrap'); r.parentNode.insertBefore(g('red-accord'), r); var pn=document.querySelector('input[name=tarif][value=partenaire]'); (pn?pn.closest('label'):r).after(g('t-ent')); g('t-ent').after(g('f-ent-wrap')); var cd=g('f-cadeau'); if(cd && !window.PROP_LIVE) cd.closest('label').style.display='none'; })();
  maj();
 })();
 /* Un seul menu : Ville — date — heure — troupe — formule */
