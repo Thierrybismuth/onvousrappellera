@@ -629,26 +629,6 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
           <div class="field"><label for="f-statut">Je suis</label><select id="f-statut"><option value="Demandeur d'emploi">Demandeur d'emploi</option><option value="Étudiant">Étudiant</option><option value="Autre">Autre</option></select></div>
           <div class="field" id="f-ft-wrap"><p class="petit" style="margin:.4rem 0 0">Votre statut sera vérifié à l'entrée : pensez à apporter votre justificatif.</p><input id="f-ft" type="hidden" value=""></div>
         </div>
-        <div class="privbox" id="t-priv">
-          <label class="tarif"><input type="radio" name="tarif" value="privilege"><span><b class="pv-t">⭐ Offre Privilège — 50&nbsp;€ la place</b></span></label>
-          <ul class="pv-court" id="pv-court"><li>👑 Votre place en Carré Or (dans l'un des 3 premiers rangs)</li><li>📕 Votre livre en édition papier, à choisir (prix de vente public 20&nbsp;€)</li><li>🎁 Votre pack souvenir de la pièce</li></ul>
-          <a href="#" class="pv-voir" id="pv-voir">Voir le détail</a>
-          <div class="pv-detail" id="pv-detail" hidden>
-            <ul class="pv-liste">
-              <li><span class="pv-pic">👑</span><b>Votre place en Carré Or</b>, dans l'un des 3 premiers rangs, avec votre pack souvenir qui vous attend sur votre siège</li>
-              <li><span class="pv-pic">📕</span><b>Votre livre en édition papier, à choisir</b> <span class="pv-g">(prix de vente public 20&nbsp;€)</span> :
-                <div class="pv-livres">
-                  <label class="pv-livre"><img src="/images/livre/couverture-reuje.jpg" width="700" height="993" alt="Recruter est un jeu d'enfant"><input type="radio" name="livre" value="Recruter est un jeu d'enfant"><b>Recruter est un jeu d'enfant</b><span style="display:block;margin-top:4px;color:#d8281f;font-weight:600">Je recrute</span></label>
-                  <label class="pv-livre"><img src="/images/livre/couverture-tjej.jpg" width="700" height="993" alt="Trouver un job est un jeu d'enfant"><input type="radio" name="livre" value="Trouver un job est un jeu d'enfant"><b>Trouver un job est un jeu d'enfant</b><span style="display:block;margin-top:4px;color:#d8281f;font-weight:600">Je cherche un job</span></label>
-                </div></li>
-              <li><span class="pv-pic">🎁</span><b>Votre pack souvenir de la pièce</b>, dans le sac ODYSSÉE BUREAUTIQUE : le sous-main de Delphine, la gourde de Pascal, le stylo, le badge, les Post-it, le jeu de cartes des questions à poser en entretien d'embauche et l'affiche <span class="pv-g">(vendu 15&nbsp;€ sur place)</span>
-                <img class="pv-pack" src="/assets/ovr/pack-souvenir.jpg?v=2" width="1000" height="1777" alt="Le pack souvenir de la pièce : sac ODYSSÉE BUREAUTIQUE, sous-main, gourde, stylo, badge, Post-it, jeu de cartes, affiche et livre"></li>
-            </ul>
-          </div>
-        </div>
-        <script>(function(){var T=[];function sw(on){var pt=document.querySelector('#t-priv .pv-t');if(pt){if(!pt.dataset.o)pt.dataset.o=pt.innerHTML;pt.innerHTML=on?'⭐ Offre Privilège <b>TOUS CHÔMEURS ?</b> — 50&nbsp;€ la place':pt.dataset.o;}
-document.querySelectorAll('#t-priv li').forEach(function(li){if(!li.dataset.o)li.dataset.o=li.innerHTML;if(on){li.innerHTML=li.dataset.o.replace('Votre pack souvenir de la pièce','Votre pack souvenir ON VOUS RAPPELLERA');}else li.innerHTML=li.dataset.o;});}
-var last=null;setInterval(function(){var v=document.getElementById('f-ville');var on=!!(v&&v.value==='Bordeaux');if(on!==last){last=on;sw(on);}},700);})();</script>
 <hr class="tsep">
         <label class="refus"><input type="checkbox" id="f-accord"><span class="petit"><b>Option veille d'emploi</b> — Je suis à l'écoute d'une opportunité d'emploi, je souhaite que mes coordonnées soient transmises à des cabinets de recrutement et à des portails d'emploi.</span></label>
       </div>
@@ -1298,7 +1278,7 @@ window.PROP_LIVE=true;
    if(g('f-prenom').value.trim()&&g('f-tel').value.trim()) try{ fetch('https://thierryb.app.n8n.cloud/webhook/sheets-gateway',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'append',spreadsheetId:'1CqFrk0RgkO9xJuglSTPz3dgcd-tbU33VrYaM0lt_BJg',range:"'Pitch entreprises'!A1:K1",values:[[(s&&s.d)||'',g('f-ville').value,ent,(g('f-prenom').value+' '+g('f-nom').value).trim(),g('f-email').value.trim(),po,'réservation en cours (site) — case recruteur',new Date().toLocaleString('fr-FR'),'',st,li]]})}).catch(function(){}); }catch(e){}
   }
  },true);
- (function(){ var r=g('f-red-wrap'); r.parentNode.insertBefore(g('red-accord'), r); var pv=g('t-priv'); pv.after(g('t-ent')); g('t-ent').after(g('f-ent-wrap')); var cd=g('f-cadeau'); if(cd && !window.PROP_LIVE) cd.closest('label').style.display='none'; })();
+ (function(){ var r=g('f-red-wrap'); r.parentNode.insertBefore(g('red-accord'), r); r.after(g('t-ent')); g('t-ent').after(g('f-ent-wrap')); var cd=g('f-cadeau'); if(cd && !window.PROP_LIVE) cd.closest('label').style.display='none'; })();
  maj();
 })();
 /* Un seul menu : Ville — date — heure — troupe — formule */
@@ -1430,13 +1410,6 @@ window.PROP_LIVE=true;
  window.ovrReco=function(){ var w=g('f-reco-wrap'); if(!w||w.style.display==='none') return ''; var v=sel.value; if(!v) return ''; if(v==='__autre'){ var a=autre.value.trim(); return a?('Autre : '+a):'Autre'; } return v; };
 })();
 </script>
-<script>
-(function(){var d=document.getElementById('pv-detail'),v=document.getElementById('pv-voir'),r=document.querySelector('input[name=tarif][value=privilege]');
-function ouvre(o){d.hidden=!o;var c=document.getElementById('pv-court');if(c)c.hidden=!!o;v.textContent=o?'Masquer le détail':'Voir le détail';}
-v.addEventListener('click',function(e){e.preventDefault();ouvre(d.hidden);});
-document.querySelectorAll('input[name=tarif]').forEach(function(x){x.addEventListener('change',function(){if(!r.checked)ouvre(false);});});
-document.getElementById('f-btn').addEventListener('click',function(e){if(r.checked&&!document.querySelector('input[name=livre]:checked')){e.stopImmediatePropagation();ouvre(true);var m=document.getElementById('f-msg');if(m){m.className='msg ko';m.textContent='Merci de choisir votre livre pour l\'Offre Privilège.';}document.querySelector('.pv-livres').scrollIntoView({block:'center'});}},true);
-})();
-</script>
+
 </body>
 </html>
