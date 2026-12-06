@@ -44,20 +44,21 @@
   try{ var s=new URLSearchParams(location.search).get('d').replace(/-/g,'+').replace(/_/g,'/'); while(s.length%4) s+='='; d=JSON.parse(decodeURIComponent(escape(atob(s)))); }catch(e){}
   var P=document.getElementById('page');
   if(!d||!d.n){ P.innerHTML='<p class="erreur">Ce lien de facture est incomplet. Écrivez-nous à contact@onvousrappellera.fr.</p>'; return; }
-  document.title='Facture '+d.n+' — ON VOUS RAPPELLERA';
+  var AV=(d.t==='avoir'), LIB=AV?'Avoir':'Facture', SG=AV?-1:1;
+  document.title=LIB+' '+d.n+' — ON VOUS RAPPELLERA';
   var sir=String(d.s).replace(/(\d{3})(\d{3})(\d{3})/,'$1 $2 $3');
   P.innerHTML=
    '<div class="barre"><button class="btn" onclick="window.print()">Télécharger en PDF</button></div>'
-  +'<header><div><h1>Facture '+esc(d.n)+'</h1><div class="bloc">Date d\'émission : '+esc(d.dt)+'</div></div>'
+  +'<header><div><h1>'+LIB+' '+esc(d.n)+'</h1><div class="bloc">Date d\'émission : '+esc(d.dt)+(AV&&d.ref?'<br>Avoir sur la facture n° '+esc(d.ref)+(d.rdt?' du '+esc(d.rdt):''):'')+'</div></div>'
   +'<div class="bloc"><span class="titre">ON VOUS RAPPELLERA</span><br>onvousrappellera.fr</div></header>'
   +'<div class="parties">'
   +'<div class="bloc"><span class="k">Émetteur</span><b>SAS ODYSKILLS</b> — capital de 1 000 €<br>22 boulevard de Stalingrad<br>92320 Châtillon<br>SIREN 902 770 627<br>TVA intracommunautaire FR16902770627<br>contact@onvousrappellera.fr</div>'
   +'<div class="bloc"><span class="k">Client</span><b>'+esc(d.c)+'</b><br>'+esc(d.ad)+'<br>SIREN '+esc(sir)+'</div></div>'
   +'<table><thead><tr><th>Désignation</th><th class="n">Qté</th><th class="n">PU HT</th><th class="n">Total HT</th></tr></thead><tbody>'
-  +'<tr><td>'+esc(d.o)+'<br><span style="font-size:12px;color:#666">Prestation de services — billetterie de spectacle vivant</span></td><td class="n">'+esc(d.q)+'</td><td class="n">'+fr(d.pu/1.055)+'</td><td class="n">'+fr(d.ht)+'</td></tr>'
+  +'<tr><td>'+esc(d.o)+'<br><span style="font-size:12px;color:#666">Prestation de services — billetterie de spectacle vivant</span></td><td class="n">'+esc(d.q)+'</td><td class="n">'+fr(SG*d.pu/1.055)+'</td><td class="n">'+fr(SG*d.ht)+'</td></tr>'
   +'</tbody></table>'
-  +'<div class="tot"><div><span>Total HT</span><span>'+fr(d.ht)+'</span></div><div><span>TVA 5,5 %</span><span>'+fr(d.tva)+'</span></div><div class="g"><span>Total TTC</span><span>'+fr(d.ttc)+'</span></div></div>'
-  +'<div class="acq">Facture acquittée — réglée le '+esc(d.dt)+' par carte bancaire.</div>'
+  +'<div class="tot"><div><span>Total HT</span><span>'+fr(SG*d.ht)+'</span></div><div><span>TVA 5,5 %</span><span>'+fr(SG*d.tva)+'</span></div><div class="g"><span>Total TTC'+(AV?' remboursé':'')+'</span><span>'+fr(SG*d.ttc)+'</span></div></div>'
+  +'<div class="acq">'+(AV?'Avoir soldé — remboursé le '+esc(d.dt)+' sur la carte bancaire ayant servi au paiement.':'Facture acquittée — réglée le '+esc(d.dt)+' par carte bancaire.')+'</div>'
   +'<div class="mentions">TVA sur les encaissements. En cas de retard de paiement : pénalités au taux de trois fois le taux d\'intérêt légal et indemnité forfaitaire pour frais de recouvrement de 40 € (art. L441-10 du Code de commerce). Pas d\'escompte pour paiement anticipé.</div>';
 })();
 </script>
