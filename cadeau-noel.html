@@ -55,6 +55,24 @@ body{background:#fff;color:var(--noir);font-family:'Outfit',sans-serif;font-weig
 .mot .z{flex:1;background:repeating-linear-gradient(transparent 0 8.6mm,#d9d1c1 8.6mm 8.9mm);margin-top:2mm;}
 .bas{margin-top:4mm;display:flex;justify-content:space-between;align-items:center;font-size:9pt;color:var(--gris);}
 body.priv .mot{min-height:20mm;}
+body.neutre .sapin{width:32mm;}
+body.neutre .lignes{margin-top:2mm;}
+body.neutre .lignes div{margin-top:1.5mm;}
+body.neutre .offre{margin-top:2mm;}
+body.neutre .offre h1{font-size:26pt;}
+body.neutre .billet{margin-top:3mm;padding:3mm 6mm;}
+body.neutre .piece{margin-top:3mm;}
+body.neutre .piece{flex-direction:column;gap:3mm;} body.neutre .piece .ph{width:76%;margin:0 auto;} body.neutre .piece .txt{font-size:10.5pt;} body.neutre .offre h1,body.neutre .offre .base{display:none;} body.neutre .piece .txt .soiree{margin-top:0;} body.neutre .piece .ph span{display:none;}
+body.neutre .piece .txt{font-size:9.3pt;}
+body.neutre .piece .txt p{margin-bottom:1.4mm;}
+body.neutre .soiree{margin-top:0;padding:3mm 5mm;font-size:10.5pt;}
+body.neutre .mot{min-height:18mm;margin-top:3mm;}
+body.neutre .bas{margin-top:2mm;}
+body.neutre .joyeux{font-family:'Outfit',sans-serif;font-style:normal;font-size:23pt;line-height:1.12;color:var(--rouge);}
+body.neutre .accroche{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:700;font-size:15pt;line-height:1.2;margin-top:2mm;color:var(--noir);}
+.soiree{margin-top:4mm;border-left:1.2mm solid var(--rouge);background:#fbf6ec;padding:3mm 5mm;font-size:10pt;}
+.soiree .t{font-weight:700;font-size:11pt;color:var(--rouge);letter-spacing:.06em;text-transform:uppercase;margin-bottom:1.2mm;}
+.soiree p{margin:1mm 0;}
 body.priv .piece .ph{width:54mm;}
 body.priv .piece .ph.port{width:40mm;}
 body.priv .piece{margin-top:3mm;}
@@ -102,6 +120,7 @@ body.priv .piece{margin-top:3mm;}
       </svg></div>
       <div class="voeux">
         <div class="joyeux" id="v-titre">Joyeux Noël</div>
+        <div class="accroche" id="v-acc" hidden>C'est moins chaud qu'une écharpe.<br>Mais celle-ci peut changer votre vie.</div>
         <div class="lignes">
           <div><span class="l">Pour</span><span class="v" id="v-pour"></span></div>
           <div><span class="l">De la part de</span><span class="v" id="v-de"></span></div>
@@ -135,6 +154,12 @@ body.priv .piece{margin-top:3mm;}
         <li>Votre place en Carré Or, dans l'un des 3 premiers rangs</li>
         <li>Votre livre en édition papier et votre pack souvenir de la pièce, qui vous attendent sur votre siège</li>
       </ul>
+    </div>
+    <div class="soiree" id="soiree" hidden>
+      <div class="t">Comment se passe la soirée ?</div>
+      <p><b>Avant le spectacle :</b> pendant une demi-heure, des entreprises de la ville montent sur scène pour présenter leurs offres d'emploi. Elles recrutent.</p>
+      <p><b>Le spectacle :</b> ON VOUS RAPPELLERA, une comédie sur le recrutement écrite par un recruteur. On rit, et on repart avec des idées pour trouver un job ou réussir ses entretiens.</p>
+      <p><b>Après le spectacle :</b> on se retrouve au bar. Employeurs et professionnels à l'écoute d'une opportunité échangent autour d'un verre.</p>
     </div>
     <p class="replique" id="rep">« L'entreprise, c'est un théâtre. Ce n'est pas parce que tout n'est pas vrai, que tout est faux. »</p>
 
@@ -170,6 +195,9 @@ body.priv .piece{margin-top:3mm;}
     document.getElementById('v-titre').style.color='var(--rouge)';
     document.querySelector('.flocons').innerHTML=document.querySelector('.flocons').innerHTML.replace(/href="#f"/g,'href="#e"');}
   var deVal=p('de',50)||cfg.de; t('v-de',deVal);
+  if(p('code',20)){ document.body.classList.add('neutre'); t('v-titre','On vient de vous offrir une soirée théâtre.'); document.getElementById('v-acc').hidden=false; var so=document.getElementById('soiree'); so.hidden=false; var tx=document.querySelector('.piece .txt'); tx.innerHTML=''; tx.appendChild(so); document.getElementById('rep').hidden=true; window.NEUTRE=1;
+    document.getElementById('deco').innerHTML='<svg class="sapin" viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(-12 50 50)"><path d="M8 30h84v12a8 8 0 0 0 0 16v12H8V58a8 8 0 0 0 0-16Z" fill="#d8281f"/><path d="M70 30v40" stroke="#fff" stroke-width="1.4" stroke-dasharray="3 3"/><text x="39" y="54" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="700" font-size="11" fill="#fff">BILLET</text><text x="39" y="65" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="600" font-size="7" fill="#fff">THÉÂTRE</text><path d="M81 44l2 4 4.4.6-3.2 3 .8 4.4-4-2.1-4 2.1.8-4.4-3.2-3 4.4-.6Z" fill="#c8913a"/></g></svg>';
+    document.querySelector('.flocons').innerHTML=document.querySelector('.flocons').innerHTML.replace(/href="#f"/g,'href="#e"'); }
   if(q.get('privilege')==='1') {document.getElementById('prem').hidden=false; document.getElementById('rep').hidden=true; document.body.classList.add('priv');}
   var n=parseInt(q.get('n'),10); if(!(n>=1&&n<=20)) n=1;
   var pl=n>1?(n+' places'):'1 place';
@@ -177,7 +205,7 @@ body.priv .piece{margin-top:3mm;}
   var b=document.getElementById('v-billet'), url='https://onvousrappellera.fr/';
   if(code){
     url+='?code='+encodeURIComponent(code)+'#prevenez-moi';
-    b.innerHTML='<div class="gros">'+pl+' · à la date et dans la ville de votre choix</div><div class="code"></div><div>Partout en France, jusqu\'au 31 décembre 2027. Pour réserver : scannez le QR code ou allez sur onvousrappellera.fr et saisissez ce code.</div>';
+    b.innerHTML='<div class="gros">'+pl+' · à la date et dans la ville de votre choix</div><div class="code"></div><div>Partout en France, jusqu\'au 31 décembre 2027, dans la limite des places disponibles au moment de la réservation. Pour réserver : scannez le QR code ou allez sur onvousrappellera.fr et saisissez ce code.</div>';
     b.querySelector('.code').textContent=code;
   }else{
     var ville=p('ville',40), jour=p('jour',60), heure=p('heure',10), th=p('theatre',60), ad=p('adresse',100);
@@ -190,7 +218,7 @@ body.priv .piece{margin-top:3mm;}
   (function(){ var r=p('ref',30).toUpperCase(), tr=p('troupe',40).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(), f='';
     var m={LYO:'lyon',REN:'rennes',NAN:'nantes',MTP:'montpellier',MON:'montpellier'}[r.slice(0,3)];
     if(m) f=m; else if(r.slice(0,3)==='PAR'){ f=/esprit/.test(tr)?'paris-esprit-d-equipe':(/honn/.test(tr)?'paris-honnetete':(/engag/.test(tr)?'paris-engagement':'')); }
-    var im=document.getElementById('v-photo');
+    var im=document.getElementById('v-photo'); if(window.NEUTRE){ im.src='assets/ovr/cadeau-personnages.jpg'; im.alt='Les personnages de ON VOUS RAPPELLERA'; return; }
     im.onload=function(){ if(im.naturalHeight>im.naturalWidth) im.parentNode.classList.add('port'); };
     if(f) im.src='assets/troupes/troupe-'+f+'.jpg'; else if(r.slice(0,3)==='BOR') im.src='https://thierrybismuth.com/videos/touschomeurs/tous-chomeurs-2036-affiche.jpg'; })();
   try{ new QRCode(document.getElementById('qr'),{text:url,width:256,height:256,correctLevel:QRCode.CorrectLevel.M}); }catch(e){}
