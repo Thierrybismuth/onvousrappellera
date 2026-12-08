@@ -1303,7 +1303,23 @@ window.PROP_LIVE=true;
    if(g('f-prenom').value.trim()&&g('f-tel').value.trim()) try{ fetch('https://thierryb.app.n8n.cloud/webhook/sheets-gateway',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'append',spreadsheetId:'1CqFrk0RgkO9xJuglSTPz3dgcd-tbU33VrYaM0lt_BJg',range:"'Pitch entreprises'!A1:K1",values:[[(s&&s.d)||'',g('f-ville').value,ent,(g('f-prenom').value+' '+g('f-nom').value).trim(),g('f-email').value.trim(),po,'réservation en cours (site) — case recruteur',new Date().toLocaleString('fr-FR'),'',st,li]]})}).catch(function(){}); }catch(e){}
   }
  },true);
- (function(){ var r=g('f-red-wrap'); r.parentNode.insertBefore(g('red-accord'), r); var tb=document.querySelector('#f-resa .tarifs'); if(tb){ tb.after(g('t-ent')); g('t-ent').after(g('f-ent-wrap'));  var cn=document.createElement('p'); cn.id='code-note'; cn.style.cssText='display:none;margin:0 0 .6rem;padding:8px 12px;background:#eef7ee;border-left:4px solid #2e7d32;font-size:.85rem;line-height:1.4'; cn.innerHTML='🎟️ <b>Vous avez un code d’invitation ?</b> Vos places vous seront offertes à la validation, quel que soit le tarif ci-dessous : vous n’avez rien à payer.'; tb.insertBefore(cn,tb.firstChild); tb.insertBefore(g('f-code-wrap'),cn); tb.insertBefore(g('f-code-lien'),g('f-code-wrap')); var cf=function(){ cn.style.display=g('f-code').value.trim()?'':'none'; }; g('f-code').addEventListener('input',cf); setTimeout(cf,500); } var cd=g('f-cadeau'); if(cd && !window.PROP_LIVE) cd.closest('label').style.display='none'; })();
+ (function(){ var r=g('f-red-wrap'); r.parentNode.insertBefore(g('red-accord'), r); var tb=document.querySelector('#f-resa .tarifs'); if(tb){ tb.after(g('t-ent')); g('t-ent').after(g('f-ent-wrap'));  var cn=document.createElement('p'); cn.id='code-note'; cn.style.cssText='display:none;margin:0 0 .6rem;padding:8px 12px;background:#eef7ee;border-left:4px solid #2e7d32;font-size:.85rem;line-height:1.4'; tb.insertBefore(cn,tb.firstChild); tb.insertBefore(g('f-code-wrap'),cn); tb.insertBefore(g('f-code-lien'),g('f-code-wrap'));
+  /* 08/12/2026 (Thierry) : le code est vérifié auprès de la billetterie (majuscules ou minuscules indifférentes) ; encadré vert seulement pour un code d'invitation gratuit, « Code non reconnu » sinon */
+  var CN={ok:'background:#eef7ee;border-left:4px solid #2e7d32',ko:'background:#fdecea;border-left:4px solid #c62828',neutre:'background:#f4f4f4;border-left:4px solid #999'}, CC={}, ct=null, cq=0;
+  var cnShow=function(st,html){ cn.style.cssText='margin:0 0 .6rem;padding:8px 12px;font-size:.85rem;line-height:1.4;'+CN[st]; cn.innerHTML=html; };
+  var cnRendu=function(t){ if(t==='gratuit') cnShow('ok','🎟️ <b>Code d’invitation reconnu.</b> Vos places vous seront offertes à la validation, quel que soit le tarif ci-dessous : vous n’avez rien à payer.');
+    else if(t==='payant') cnShow('neutre','✓ <b>Code reconnu.</b>');
+    else if(t==='utilise') cnShow('ko','❌ <b>Ce code a déjà été utilisé.</b> Pour toute question, appelez le 06 10 70 30 90.');
+    else if(t==='inconnu') cnShow('ko','❌ <b>Code non reconnu.</b> Vérifiez-le (majuscules ou minuscules, peu importe), ou appelez le 06 10 70 30 90.');
+    else cn.style.display='none'; };
+  var cnVerif=function(){ var k=g('f-code').value.toUpperCase().replace(/[^A-Z0-9]/g,''); if(!k){ cn.style.display='none'; return; }
+    if(CC[k]){ cnRendu(CC[k]); return; } var me=++cq; cnShow('neutre','Vérification du code…');
+    fetch('https://thierryb.app.n8n.cloud/webhook/billetterie-paiement',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({seance:'',tarif:'',qty:1,code:k})})
+     .then(function(r){return r.json();}).then(function(d){ var m=String((d&&d.message)||''), t;
+       if(/Code (invitation )?inconnu/.test(m)) t='inconnu'; else if(/déjà été (utilisé|réservées)|plus valable/.test(m)) t='utilise'; else if(/Tarif inconnu/.test(m)||k==='JUST75') t='payant'; else t='gratuit';
+       CC[k]=t; if(me===cq) cnRendu(t); }).catch(function(){ if(me===cq) cn.style.display='none'; }); };
+  var cf=function(){ clearTimeout(ct); var k=g('f-code').value.trim(); if(!k){ cn.style.display='none'; return; } ct=setTimeout(cnVerif,1200); };
+  g('f-code').style.textTransform='uppercase'; g('f-code').addEventListener('input',cf); g('f-code').addEventListener('change',function(){ clearTimeout(ct); cnVerif(); }); setTimeout(function(){ if(g('f-code').value.trim()) cnVerif(); },500); } var cd=g('f-cadeau'); if(cd && !window.PROP_LIVE) cd.closest('label').style.display='none'; })();
  maj();
 })();
 /* Un seul menu : Ville — date — heure — troupe — formule */
