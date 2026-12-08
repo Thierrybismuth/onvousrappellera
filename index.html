@@ -1254,13 +1254,14 @@ values:[[new Date().toLocaleString('fr-FR',{timeZone:'Europe/Paris'}),String(ema
 window.PROP_LIVE=true;
 /* Proposition : soirées avec présentation des entreprises qui recrutent (entreprises, associations, fédérations professionnelles) */
 (function(){
- var EMP={"PAR-1209-19":{ent:"18h30",piece:"19h",bar:"Un bar, juste à côté du théâtre, permet de prolonger les échanges."},
-  "REN-1209-20":{ent:"19h30",piece:"20h",bar:"Un bar est ouvert pour prolonger les échanges."},
+ var SANS_EMP={"PAR-1202-19":1,"PAR-1209-19":1}; /* 08/12/2026 (Thierry) : pas de présentation d'employeurs au Clavel */
+ var EMP={"REN-1209-20":{ent:"19h30",piece:"20h",bar:"Un bar est ouvert pour prolonger les échanges."},
   "LYO-1216-19":{ent:"18h30",piece:"19h",bar:"Un bar est ouvert pour prolonger les échanges."}};
  var PRIS={}; /* créneaux déjà pris par séance : à brancher sur les réservations */
  function g(i){return document.getElementById(i);}
  function seance(){ var v=g('f-ville').value, d=g('f-date').value; return ((window.DATES_PROP||{})[v]||[]).filter(function(o){return o.d===d;})[0]; }
  function auto(s){ /* présentation d'employeurs sur toutes les séances, 30 min avant le lever de rideau */
+  if(SANS_EMP[s.c]) return null;
   var m=/^[A-Z]+-\d{4}-(\d{1,2})(\d{2})?$/.exec(s.c||''); if(!m) return null;
   var h=+m[1], mi=+(m[2]||0), f=function(x){var hh=Math.floor(x/60), mm=x%60; return hh+'h'+(mm?(mm<10?'0':'')+mm:'');};
   return {ent:f(h*60+mi-30),piece:f(h*60+mi),bar:''};
@@ -1329,7 +1330,7 @@ window.PROP_LIVE=true;
 })();
 /* Un seul menu : Ville — date — heure — troupe — formule */
 (function menu(){ if(!window.DATES_PROP||!Object.keys(window.DATES_PROP).length){ return setTimeout(menu,100); }
- var EMPC=["PAR-1209-19","REN-1209-20","LYO-1216-19"];
+ var EMPC=["REN-1209-20","LYO-1216-19"];
  var JR=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'],MO={janvier:0,'février':1,mars:2,avril:3,mai:4,juin:5,juillet:6,'août':7,septembre:8,octobre:9,novembre:10,'décembre':11};
  function g(i){return document.getElementById(i);}
  var D=window.DATES_PROP||{}, sv=g('f-ville'), sd=g('f-date');
