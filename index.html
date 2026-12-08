@@ -1311,15 +1311,20 @@ window.PROP_LIVE=true;
     else if(t==='payant') cnShow('neutre','✓ <b>Code reconnu.</b>');
     else if(t==='utilise') cnShow('ko','❌ <b>Ce code a déjà été utilisé.</b> Pour toute question, appelez le 06 10 70 30 90.');
     else if(t==='inconnu') cnShow('ko','❌ <b>Code non reconnu.</b> Vérifiez-le (majuscules ou minuscules, peu importe), ou appelez le 06 10 70 30 90.');
+    else if(t && t.indexOf('date:')===0) cnShow('ko','⚠️ '+esc2(t.slice(5)));
     else cn.style.display='none'; };
+  var esc2=function(x){ return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;'); };
+  /* 08/12/2026 (Thierry) : code réservé à une autre représentation → message affiché dès la saisie */
+  var seanceChoisie=function(){ try{ var v=g('f-ville').value, d=g('f-date').value, o=((window.DATES_PROP||window.DATES||{})[v]||[]).filter(function(x){return x.d===d;})[0]; return (o&&o.c)||''; }catch(e){ return ''; } };
+  var msgDate=function(m){ var i=m.search(/(Le|Ce|Votre) code[^.]*(réservé|valable que la veille)/); if(i<0) return ''; var pr=m.slice(i).split(/\.\s(?=[A-ZÉ])/), out=[pr[0]]; for(var j=1;j<pr.length && /^(Choisissez|Vérifiez|Pour réserver)/.test(pr[j]);j++) out.push(pr[j]); return out.join('. ').replace(/\.?$/,'.'); };
   var cnVerif=function(){ var k=g('f-code').value.toUpperCase().replace(/[^A-Z0-9]/g,''); if(!k){ cn.style.display='none'; return; }
-    if(CC[k]){ cnRendu(CC[k]); return; } var me=++cq; cnShow('neutre','Vérification du code…');
-    fetch('https://thierryb.app.n8n.cloud/webhook/billetterie-paiement',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({seance:'',tarif:'',qty:1,code:k})})
+    var sc=seanceChoisie(), ck=k+'|'+sc; if(CC[ck]){ cnRendu(CC[ck]); return; } var me=++cq; cnShow('neutre','Vérification du code…');
+    fetch('https://thierryb.app.n8n.cloud/webhook/billetterie-paiement',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({seance:sc,tarif:'',qty:1,code:k})})
      .then(function(r){return r.json();}).then(function(d){ var m=String((d&&d.message)||''), t;
-       if(/Code (invitation )?inconnu/.test(m)) t='inconnu'; else if(/déjà été (utilisé|réservées)|plus valable/.test(m)) t='utilise'; else if(/Tarif inconnu/.test(m)||k==='JUST75') t='payant'; else t='gratuit';
-       CC[k]=t; if(me===cq) cnRendu(t); }).catch(function(){ if(me===cq) cn.style.display='none'; }); };
+       if(/Code (invitation )?inconnu/.test(m)) t='inconnu'; else if(/déjà été (utilisé|réservées)|plus valable/.test(m)) t='utilise'; else if(sc && msgDate(m)) t='date:'+msgDate(m); else if(/Tarif inconnu/.test(m)||k==='JUST75') t='payant'; else t='gratuit';
+       CC[ck]=t; if(me===cq) cnRendu(t); }).catch(function(){ if(me===cq) cn.style.display='none'; }); };
   var cf=function(){ clearTimeout(ct); var k=g('f-code').value.trim(); if(!k){ cn.style.display='none'; return; } ct=setTimeout(cnVerif,1200); };
-  g('f-code').style.textTransform='uppercase'; g('f-code').addEventListener('input',cf); g('f-code').addEventListener('change',function(){ clearTimeout(ct); cnVerif(); }); setTimeout(function(){ if(g('f-code').value.trim()) cnVerif(); },500); } var cd=g('f-cadeau'); if(cd && !window.PROP_LIVE) cd.closest('label').style.display='none'; })();
+  g('f-code').style.textTransform='uppercase'; g('f-code').addEventListener('input',cf); g('f-code').addEventListener('change',function(){ clearTimeout(ct); cnVerif(); }); ['f-ville','f-date'].forEach(function(x){ var e=g(x); if(e) e.addEventListener('change',function(){ if(g('f-code').value.trim()) setTimeout(cnVerif,50); }); }); setTimeout(function(){ if(g('f-code').value.trim()) cnVerif(); },500); } var cd=g('f-cadeau'); if(cd && !window.PROP_LIVE) cd.closest('label').style.display='none'; })();
  maj();
 })();
 /* Un seul menu : Ville — date — heure — troupe — formule */
