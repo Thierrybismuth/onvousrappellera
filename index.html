@@ -473,6 +473,50 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
     <h1>ON VOUS RAPPELLERA</h1>
     <div class="baseline">Ils ont mis le recrutement en pièce</div>
     <div class="cta-row" style="margin-top:1.2rem"><a href="#prevenez-moi">Réserver mes places</a></div>
+    <!-- 09/12/2026 : avis des spectateurs (onglet « Avis spectateurs », rempli par /avis.html) — affiché dès 3 avis ; seuls les avis à 3 et plus défilent, tous comptent dans la moyenne -->
+    <div id="avis-bloc" hidden>
+      <div class="av-t">Ce qu'ils en disent</div>
+      <div class="av-moy"><span id="av-moy"></span><span class="av-sur">/ 5</span></div>
+      <div class="av-nb" id="av-nb"></div>
+      <div class="av-diapo" id="av-diapo" aria-live="polite"></div>
+    </div>
+    <style>
+    #avis-bloc{margin:1.6rem auto .4rem;max-width:620px;border:1px solid var(--gris-clair);background:#fff;padding:18px 18px 16px;text-align:center}
+    #avis-bloc[hidden]{display:none}
+    #avis-bloc .av-t{font-size:.72rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--accent)}
+    #avis-bloc .av-moy{font-family:'Cormorant Garamond',serif;font-weight:700;color:var(--marine);line-height:1;margin-top:.4rem}
+    #avis-bloc .av-moy #av-moy{font-size:3.6rem}
+    #avis-bloc .av-sur{font-size:1.6rem;margin-left:.2rem;color:var(--gris)}
+    #avis-bloc .av-nb{font-size:.82rem;color:var(--gris);margin-top:.2rem}
+    #avis-bloc .av-diapo{min-height:7.5em;margin-top:.9rem;transition:opacity .5s}
+    #avis-bloc .av-q{font-style:italic;font-size:1.02rem;line-height:1.55;color:var(--texte)}
+    #avis-bloc .av-a{margin-top:.5rem;font-size:.82rem;color:var(--gris)}
+    #avis-bloc .av-a b{font-weight:600}
+    </style>
+    <script>
+    (function(){
+      var NOTES={3:['C\'est OK','#f08a00'],4:['Bien','#2e8b3a'],5:['Foncez !','#c8913a']}, CLE='ovr-avis-cache-v1';
+      function esc(x){return String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+      function afficher(rows){
+        var der={}; (rows||[]).forEach(function(r,i){ r=r||[]; var n=parseInt(r[4],10); if(!(n>=1&&n<=5)) return; der[r[6]||('l'+i)]={v:r[2]||'',p:r[3]||'',n:n,t:String(r[5]||'').trim()}; });
+        var L=Object.keys(der).map(function(k){return der[k];}); if(L.length<3) return;
+        var moy=L.reduce(function(s,a){return s+a.n;},0)/L.length;
+        var T=L.filter(function(a){return a.n>=3 && a.t.length>=3;}).reverse();
+        document.getElementById('av-moy').textContent=moy.toFixed(1).replace('.',',');
+        document.getElementById('av-nb').textContent='Note moyenne donnée par '+L.length+' spectateurs';
+        var d=document.getElementById('av-diapo'), i=0;
+        function un(){ if(!T.length){ d.style.display='none'; return; } var a=T[i%T.length], c=NOTES[a.n];
+          d.style.opacity=0; setTimeout(function(){ d.innerHTML='<div class="av-q">« '+esc(a.t)+' »</div><div class="av-a"><b>'+esc(a.p)+'</b> · '+esc(a.v)+' · <span style="color:'+c[1]+';font-weight:600">'+a.n+'/5 — '+esc(c[0])+'</span></div>'; d.style.opacity=1; },300); i++; }
+        un(); if(T.length>1) setInterval(un,6000);
+        document.getElementById('avis-bloc').hidden=false;
+      }
+      try{ var c=JSON.parse(localStorage.getItem(CLE)||'null'); if(c && Date.now()-c.t<3600000){ afficher(c.r); return; } }catch(e){}
+      fetch('https://thierryb.app.n8n.cloud/webhook/sheets-gateway',{method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({action:'read',spreadsheetId:'1CqFrk0RgkO9xJuglSTPz3dgcd-tbU33VrYaM0lt_BJg',range:"'Avis spectateurs'!A2:G3000"})})
+        .then(function(r){return r.json();}).then(function(j){ var r=(j&&j.values)||[]; try{localStorage.setItem(CLE,JSON.stringify({t:Date.now(),r:r}));}catch(e){} afficher(r); })
+        .catch(function(){});
+    })();
+    </script>
     <div class="recit">
       <p class="annonce"><em><span><b>ODYSSÉE BUREAUTIQUE</b> recrute commercial terrain. Vous êtes bac&nbsp;+5, pas trop jeune, pas trop vieux&nbsp;?</span><span>Venez vendre nos ramettes, stylos et imprimantes. (Ah&nbsp;oui… le patron préférerait une fille.)</span></em></p>
       <p>Bienvenue chez <b>ODYSSÉE BUREAUTIQUE</b>&nbsp;:</p>
