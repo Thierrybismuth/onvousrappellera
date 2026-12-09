@@ -112,9 +112,8 @@
 
   <div class="ligne base">
     <div><div class="nom">La pièce</div><div class="desc">1h15 de spectacle, 10 minutes de débrief, toute une troupe</div></div>
-    <div class="prix" id="prix-piece"><s style="color:#9a9a9a;font-weight:400;text-decoration-color:#e1251b;">4 000 €</s> 2 000 €</div>
+    <div class="prix" id="prix-piece">3 000 €</div>
   </div>
-  <p class="aide" id="cond-piece" style="margin:-.3rem 0 1rem;color:var(--accent);">Pour toute représentation commandée avant le 31 décembre 2026, quelle que soit sa date.</p>
 
   <div class="ligne">
     <label class="opt-lbl"><input type="checkbox" id="o-formation">
@@ -149,7 +148,7 @@
 
   <div class="total-box">
     <div class="lab">Total estimé</div>
-    <div class="val" id="total">2 000 € HT</div>
+    <div class="val" id="total">3 000 € HT</div>
     <div class="det" id="detail">Hors recherche de salle, refacturée à prix coûtant.</div>
   </div>
 
@@ -209,12 +208,10 @@
   var f=function(n){return n.toLocaleString('fr-FR');};
   var g=function(id){return document.getElementById(id);};
 
-  var LANCEMENT=Date.now()<Date.parse('2027-01-01T00:00:00+01:00');
-  var PIECE=LANCEMENT?2000:4000;
-  if(!LANCEMENT){ g('prix-piece').textContent='4 000 €'; g('cond-piece').style.display='none'; }
+  var PIECE=3000;
   function nbSpec(){ return parseInt(g('spec').value||0,10); }
   function calc(){
-    var t=PIECE, d=[LANCEMENT?'Pièce 2 000 € (au lieu de 4 000 €)':'Pièce 4 000 €'];
+    var t=PIECE, d=['Pièce 3 000 €'];
     if(g('o-formation').checked){ t+=1000; d.push('Conférence-débat 1 000 €'); }
     if(g('o-atelier').checked){ t+=1000; d.push('Atelier 1 000 €'); }
     var n=nbSpec();
@@ -281,7 +278,7 @@
     var recap='Ville : '+g('ville').value+'\nDates : '+g('dates').value+'\nHoraires : '+(g('horaires').value||'à préciser')
       +'\nSpectateurs : '+g('spec').options[g('spec').selectedIndex].text
       +'\nOptions : '+(opts.length?opts.join(', '):'aucune')
-      +'\nTarif de la pièce : '+(LANCEMENT?'2 000 € HT au lieu de 4 000 € (commande passée avant le 31/12/2026)':'4 000 € HT');
+      +'\nTarif de la pièce : '+'3 000 € HT';
     var d=new Date();
     var dateStr=('0'+d.getDate()).slice(-2)+'/'+('0'+(d.getMonth()+1)).slice(-2)+'/'+d.getFullYear();
     var ech=new Date(d.getTime()+15*86400000);
