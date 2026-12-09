@@ -158,11 +158,20 @@
     var pseudo=g('pseudo').value.trim()||'Un spectateur', note=parseInt(g('note').value,10), aime=g('aime').value.trim();
     envoye=true; g('go').disabled=true; g('go').textContent='Envoi en cours…';
     var horo=new Date().toLocaleString('fr-FR',{timeZone:'Europe/Paris'});
-    var mailOk=false;
-    var pMail = P.m ? post(MAIL,{to:P.m,subject:'Merci pour votre avis — votre place offerte',body:corpsCode()},2)
-        .then(function(j){ mailOk=!!(j&&j.success); }).catch(function(){ mailOk=false; }) : Promise.resolve();
+    var mailOk=false, codeOk=false;
+    var LIB={'TLS-1203':'Toulouse 2 décembre (Le 9)','PAR-1209-19':'Paris 9 décembre (Théâtre Clavel)','REN-1209-20':'Rennes 9 décembre (La Comédie de Rennes)'};
+    /* 1) le code n'est créé qu'une fois l'avis donné : 1 place, ligne de l'onglet « Billets cadeaux » lue par la billetterie */
+    var ligneCode=[horo,P.c,'1',P.p||'',(P.n||'').toUpperCase(),P.m||'','','0','Merci pour l\'avis — spectateur OVR '+(LIB[P.s]||P.v)+' — 1 place offerte pour TOUS CHÔMEURS ?'];
+    var pCode = post(GW,{action:'append',spreadsheetId:SHEET,range:"'Billets cadeaux'!A:I",valueInputOption:'RAW',values:[ligneCode]},4)
+      .then(function(j){ if(!(j&&(j.updates||j.tableRange))) throw new Error('code'); codeOk=true; })
+      .catch(function(){
+        return post(MAIL,{to:'bismuththierry@gmail.com',subject:'URGENT — code avis à créer : '+P.c,
+          body:'<p>Le tableau n\'a pas répondu : le code <b>'+esc(P.c)+'</b> (1 place) n\'est PAS créé dans « Billets cadeaux ». Ligne à ajouter :</p><p>'+ligneCode.map(esc).join(' | ')+'</p>'},3).catch(function(){});
+      });
+    var pMail = pCode.then(function(){ return P.m ? post(MAIL,{to:P.m,subject:'Merci pour votre avis — votre place offerte',body:corpsCode()},2)
+        .then(function(j){ mailOk=!!(j&&j.success); }).catch(function(){ mailOk=false; }) : null; });
     pMail.then(function(){
-      var ligne=[horo,'ON VOUS RAPPELLERA',P.v,pseudo,String(note),aime,H,P.s,((P.p||'')+' '+(P.n||'')).trim(),P.m||'',P.c,P.m?(mailOk?'envoyé':'ÉCHEC — à renvoyer'):'pas d\'adresse'];
+      var ligne=[horo,'ON VOUS RAPPELLERA',P.v,pseudo,String(note),aime,H,P.s,((P.p||'')+' '+(P.n||'')).trim(),P.m||'',P.c,(P.m?(mailOk?'envoyé':'ÉCHEC — à renvoyer'):'pas d\'adresse')+(codeOk?'':' — CODE NON CRÉÉ (alerte envoyée)')];
       return post(GW,{action:'append',spreadsheetId:SHEET,range:"'Avis spectateurs'!A:L",valueInputOption:'RAW',values:[ligne]},3)
         .then(function(j){ if(!(j&&(j.updates||j.tableRange))) throw new Error('append'); })
         .catch(function(){
