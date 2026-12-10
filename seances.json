@@ -104,6 +104,19 @@
    "jauge": 90,
    "precision": "",
    "confirmee": false
+  },
+  {
+   "code": "REN-0119-2030",
+   "ville": "Rennes",
+   "date": "2027-01-19",
+   "jour": "Mardi 19 janvier 2027",
+   "heure": "20h30",
+   "troupe": "",
+   "theatre": "La Comédie de Rennes",
+   "adresse": "31 rue Xavier Grall, 35700 Rennes",
+   "jauge": 140,
+   "precision": "TOUS CHÔMEURS ? — seul-en-scène de Thierry Bismuth",
+   "confirmee": true
   }
  ]
 }
