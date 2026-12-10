@@ -24,6 +24,12 @@
   details.inv{margin-top:40px;font-size:13px;color:#777}
   details.inv summary{cursor:pointer;color:#777;text-decoration:underline}
   details.inv[open]{font-size:15px;color:#161616}
+  .sc{border:2px solid #161616;border-radius:10px;padding:14px;margin:14px 0}
+  .sc-t{font-weight:800;font-size:17px;margin:0}
+  .sc-l{font-size:14px;color:#555;margin:2px 0 10px}
+  .bt{display:block;text-align:center;background:#d51e29;color:#fff!important;text-decoration:none;font-weight:700;padding:12px;border-radius:8px;margin-top:8px}
+  .bt2{background:#161616}
+  .bt small{display:block;font-weight:400;font-size:12.5px;opacity:.85}
   .petit{font-size:13px;color:#666}
   a{color:#d51e29}
 </style>
@@ -33,12 +39,15 @@
   <p><a href="/">&larr; Retour au site</a></p>
   <h1>Réservez vos places — <b>ON VOUS RAPPELLERA</b></h1>
   <div id="merci" class="ok" style="display:none"><b>Paiement reçu, merci !</b><br>Vos billets vous seront envoyés par mail. En attendant, le reçu de paiement que vous venez de recevoir fait foi. Une question : <a href="mailto:contact@onvousrappellera.fr">contact@onvousrappellera.fr</a></div>
-  <p class="info">Notre billetterie habituelle est momentanément perturbée. Vous pouvez réserver ici, en toute sécurité : vous choisirez votre séance et le nombre de places sur la page de paiement, et vos billets vous seront envoyés par mail.</p>
+  <p class="info">Notre billetterie habituelle est momentanément perturbée. Vous pouvez réserver ici, en toute sécurité : vos billets vous seront envoyés par mail.</p>
 
-  <h2>Je réserve mes places</h2>
-  <a class="tarif" href="https://buy.stripe.com/5kQ5kF9g92IugfF6nJ6J205"><b>Tarif normal — 20&nbsp;€</b><span>Placement libre</span><em>Réserver au tarif normal &rarr;</em></a>
-  <a class="tarif" href="https://buy.stripe.com/3cIaEZ1NH96S1kL5jF6J206"><b>Tarif réduit — 15&nbsp;€</b><span>Étudiants, demandeurs d'emploi…</span><em>Réserver au tarif réduit &rarr;</em></a>
-  <p class="petit">Séances proposées : Bordeaux (jeudi 10 décembre, 20h30, TOUS CHÔMEURS ?), Paris (samedi 12 décembre, 21h30, et vendredi 18 décembre, 19h30, Théâtre Montmartre Galabru), Lyon (mercredi 16 décembre, 19h et 21h, Le Croiseur).</p>
+  <h2>1. Choisissez votre séance et votre tarif</h2>
+  <div class="sc"><p class="sc-t">Bordeaux — Jeudi 10 décembre · 20h30</p><p class="sc-l"><b>TOUS CHÔMEURS ?</b> · Théâtre Artisse, 29 rue Ausone</p><a class="bt" href="https://buy.stripe.com/6oU14p8c5dn81kLh2n6J207">Tarif normal · 20&nbsp;€</a><a class="bt bt2" href="https://buy.stripe.com/cNi8wR1NHfvggfF9zV6J208">Tarif réduit · 15&nbsp;€<small>étudiants, demandeurs d'emploi…</small></a></div>
+  <div class="sc"><p class="sc-t">Paris — Samedi 12 décembre · 21h30</p><p class="sc-l">Théâtre Montmartre Galabru, 4 rue de l'Armée d'Orient (18e)</p><a class="bt" href="https://buy.stripe.com/fZu7sN9g9dn85B127t6J209">Tarif normal · 20&nbsp;€</a><a class="bt bt2" href="https://buy.stripe.com/6oU4gBfEx4QC4wX5jF6J20a">Tarif réduit · 15&nbsp;€<small>étudiants, demandeurs d'emploi…</small></a></div>
+  <div class="sc"><p class="sc-t">Lyon — Mercredi 16 décembre · 19h</p><p class="sc-l">Le Croiseur, 4 rue Croix-Barret (7e)</p><a class="bt" href="https://buy.stripe.com/5kQ3cx63X3My9Rh9zV6J20b">Tarif normal · 20&nbsp;€</a><a class="bt bt2" href="https://buy.stripe.com/8x214p3VP3My3sT27t6J20c">Tarif réduit · 15&nbsp;€<small>étudiants, demandeurs d'emploi…</small></a></div>
+  <div class="sc"><p class="sc-t">Lyon — Mercredi 16 décembre · 21h</p><p class="sc-l">Le Croiseur, 4 rue Croix-Barret (7e)</p><a class="bt" href="https://buy.stripe.com/3cI00l8c596S2oP13p6J20d">Tarif normal · 20&nbsp;€</a><a class="bt bt2" href="https://buy.stripe.com/dRm28t4ZT96S7J97rN6J20e">Tarif réduit · 15&nbsp;€<small>étudiants, demandeurs d'emploi…</small></a></div>
+  <div class="sc"><p class="sc-t">Paris — Vendredi 18 décembre · 19h30</p><p class="sc-l">Théâtre Montmartre Galabru, 4 rue de l'Armée d'Orient (18e)</p><a class="bt" href="https://buy.stripe.com/5kQ9AV63Xgzk8Nd5jF6J20f">Tarif normal · 20&nbsp;€</a><a class="bt bt2" href="https://buy.stripe.com/8x2bJ3dwpercbZp9zV6J20g">Tarif réduit · 15&nbsp;€<small>étudiants, demandeurs d'emploi…</small></a></div>
+  <p class="petit">Vous choisirez ensuite le nombre de places sur la page de paiement sécurisé.</p>
 
   <details class="inv"><summary>J'ai une invitation</summary>
   <form id="inv" novalidate>
