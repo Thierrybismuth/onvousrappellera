@@ -38,8 +38,9 @@
 <div class="wrap">
   <p><a href="/">&larr; Retour au site</a></p>
   <h1>Réservez vos places — <b>ON VOUS RAPPELLERA</b></h1>
-  <div id="merci" class="ok" style="display:none"><b>Paiement reçu, merci !</b><br>Vos billets vous seront envoyés par mail. En attendant, le reçu de paiement que vous venez de recevoir fait foi. Une question : <a href="mailto:contact@onvousrappellera.fr">contact@onvousrappellera.fr</a></div>
-  <p class="info">Notre billetterie habituelle est momentanément perturbée. Vous pouvez réserver ici, en toute sécurité : vos billets vous seront envoyés par mail.</p>
+  <div id="merci" class="ok" style="display:none"><b style="font-size:19px">Paiement reçu, merci !</b><p id="m-s" style="margin:10px 0 0"></p><p style="margin:10px 0 0">Votre nom est sur notre <b>liste d'accueil</b> : pas de billet à imprimer ni à attendre. <b>Présentez-vous directement au théâtre</b> et donnez simplement votre nom à l'entrée.</p><p class="petit" style="margin:10px 0 0">Une question : <a href="mailto:contact@onvousrappellera.fr">contact@onvousrappellera.fr</a></p></div>
+  <div id="resa">
+  <p class="info">Notre billetterie habituelle est momentanément perturbée. Vous pouvez réserver ici, en toute sécurité. Votre nom sera inscrit sur la liste d'accueil : présentez-vous directement au théâtre le soir de la séance.</p>
 
   <h2>1. Choisissez votre séance et votre tarif</h2>
   <div class="sc"><p class="sc-t">Bordeaux — Jeudi 10 décembre · 20h30</p><p class="sc-l"><b>TOUS CHÔMEURS ?</b> · Théâtre Artisse, 29 rue Ausone</p><a class="bt" href="https://buy.stripe.com/6oU14p8c5dn81kLh2n6J207">Tarif normal · 20&nbsp;€</a><a class="bt bt2" href="https://buy.stripe.com/cNi8wR1NHfvggfF9zV6J208">Tarif réduit · 15&nbsp;€<small>étudiants, demandeurs d'emploi…</small></a></div>
@@ -47,7 +48,7 @@
   <div class="sc"><p class="sc-t">Lyon — Mercredi 16 décembre · 19h</p><p class="sc-l">Le Croiseur, 4 rue Croix-Barret (7e)</p><a class="bt" href="https://buy.stripe.com/5kQ3cx63X3My9Rh9zV6J20b">Tarif normal · 20&nbsp;€</a><a class="bt bt2" href="https://buy.stripe.com/8x214p3VP3My3sT27t6J20c">Tarif réduit · 15&nbsp;€<small>étudiants, demandeurs d'emploi…</small></a></div>
   <div class="sc"><p class="sc-t">Lyon — Mercredi 16 décembre · 21h</p><p class="sc-l">Le Croiseur, 4 rue Croix-Barret (7e)</p><a class="bt" href="https://buy.stripe.com/3cI00l8c596S2oP13p6J20d">Tarif normal · 20&nbsp;€</a><a class="bt bt2" href="https://buy.stripe.com/dRm28t4ZT96S7J97rN6J20e">Tarif réduit · 15&nbsp;€<small>étudiants, demandeurs d'emploi…</small></a></div>
   <div class="sc"><p class="sc-t">Paris — Vendredi 18 décembre · 19h30</p><p class="sc-l">Théâtre Montmartre Galabru, 4 rue de l'Armée d'Orient (18e)</p><a class="bt" href="https://buy.stripe.com/5kQ9AV63Xgzk8Nd5jF6J20f">Tarif normal · 20&nbsp;€</a><a class="bt bt2" href="https://buy.stripe.com/8x2bJ3dwpercbZp9zV6J20g">Tarif réduit · 15&nbsp;€<small>étudiants, demandeurs d'emploi…</small></a></div>
-  <p class="petit">Vous choisirez ensuite le nombre de places sur la page de paiement sécurisé.</p>
+  <p class="petit">Sur la page de paiement sécurisé, vous indiquerez vos nom et prénom et le nombre de places.</p>
 
   <details class="inv"><summary>J'ai une invitation</summary>
   <form id="inv" novalidate>
@@ -72,10 +73,23 @@
   </form>
   <p class="petit">Votre messagerie s'ouvre avec votre demande déjà rédigée : il vous suffit de l'envoyer. Si rien ne s'ouvre, écrivez-nous à <a href="mailto:contact@onvousrappellera.fr">contact@onvousrappellera.fr</a> avec ces informations.</p>
   </details>
+  </div>
 </div>
 <script>
 (function(){
-  if(new URLSearchParams(location.search).get('merci')){ var m=document.getElementById('merci'); m.style.display='block'; }
+  var S={
+    'BOR-1210-2030':['Jeudi 10 décembre','Théâtre Artisse','29 rue Ausone, Bordeaux','20h','20h30','TOUS CHÔMEURS ?'],
+    'PAR-1212-2130':['Samedi 12 décembre','Théâtre Montmartre Galabru','4 rue de l\'Armée d\'Orient, Paris 18e','21h','21h30'],
+    'LYO-1216-19':['Mercredi 16 décembre','Le Croiseur','4 rue Croix-Barret, Lyon 7e','18h30','19h'],
+    'LYO-1216-21':['Mercredi 16 décembre','Le Croiseur','4 rue Croix-Barret, Lyon 7e','20h30','21h'],
+    'PAR-1218-1930':['Vendredi 18 décembre','Théâtre Montmartre Galabru','4 rue de l\'Armée d\'Orient, Paris 18e','19h','19h30']};
+  var q=new URLSearchParams(location.search).get('merci');
+  if(q){
+    document.getElementById('merci').style.display='block';
+    document.getElementById('resa').style.display='none';
+    var s=S[q];
+    if(s){ document.getElementById('m-s').innerHTML='<b>'+(s[5]||'ON VOUS RAPPELLERA')+'</b><br><b>'+s[0]+'</b><br>'+s[1]+'<br>'+s[2]+'<br>Accueil à partir de <b>'+s[3]+'</b> · lever de rideau à <b>'+s[4]+'</b>'; }
+  }
   var f=document.getElementById('inv');
   f.addEventListener('submit',function(e){
     e.preventDefault();
