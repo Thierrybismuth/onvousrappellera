@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Réserver vos places — ON VOUS RAPPELLERA</title>
+<style>
+  body{margin:0;background:#fff;color:#161616;font:16px/1.5 -apple-system,Segoe UI,Roboto,sans-serif}
+  .wrap{max-width:620px;margin:0 auto;padding:24px 18px 60px}
+  h1{font-size:26px;margin:8px 0 4px}
+  h1 b{color:#d51e29}
+  h2{font-size:19px;margin:34px 0 8px}
+  .info{background:#fff4e5;border:1px solid #f2b45c;border-radius:8px;padding:12px 14px;font-size:14.5px}
+  .tarif{display:block;border:2px solid #161616;border-radius:10px;padding:16px;margin:12px 0;text-decoration:none;color:#161616}
+  .tarif b{font-size:18px}
+  .tarif span{display:block;font-size:14px;color:#555}
+  .tarif em{display:inline-block;margin-top:8px;font-style:normal;font-weight:700;color:#d51e29}
+  label{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}
+  input,select{width:100%;box-sizing:border-box;padding:11px;border:1px solid #bbb;border-radius:6px;font-size:16px}
+  button{margin-top:16px;width:100%;padding:14px;border:0;border-radius:8px;background:#161616;color:#fff;font-size:16px;font-weight:700}
+  .ok{background:#e9f7ee;border:1px solid #6bbf85;border-radius:8px;padding:14px;margin:16px 0}
+  .ko{color:#c00;font-size:14px;margin-top:8px}
+  .petit{font-size:13px;color:#666}
+  a{color:#d51e29}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p><a href="/">&larr; Retour au site</a></p>
+  <h1>Réservez vos places — <b>ON VOUS RAPPELLERA</b></h1>
+  <div id="merci" class="ok" style="display:none"><b>Paiement reçu, merci !</b><br>Vos billets vous seront envoyés par mail. En attendant, le reçu de paiement que vous venez de recevoir fait foi. Une question : <a href="mailto:contact@onvousrappellera.fr">contact@onvousrappellera.fr</a></div>
+  <p class="info">Notre billetterie habituelle est momentanément perturbée. Vous pouvez réserver ici, en toute sécurité : vous choisirez votre séance et le nombre de places sur la page de paiement, et vos billets vous seront envoyés par mail.</p>
+
+  <h2>1. Je paie mes places</h2>
+  <a class="tarif" href="https://buy.stripe.com/5kQ5kF9g92IugfF6nJ6J205"><b>Tarif normal — 20&nbsp;€</b><span>Placement libre</span><em>Réserver au tarif normal &rarr;</em></a>
+  <a class="tarif" href="https://buy.stripe.com/3cIaEZ1NH96S1kL5jF6J206"><b>Tarif réduit — 15&nbsp;€</b><span>Étudiants, demandeurs d'emploi…</span><em>Réserver au tarif réduit &rarr;</em></a>
+  <p class="petit">Séances proposées : Bordeaux (jeudi 10 décembre, 20h30, TOUS CHÔMEURS ?), Paris (samedi 12 décembre, 21h30, et vendredi 18 décembre, 19h30, Théâtre Montmartre Galabru), Lyon (mercredi 16 décembre, 19h et 21h, Le Croiseur).</p>
+
+  <h2>2. J'ai une invitation</h2>
+  <p>Vous avez reçu une invitation ou un code de gratuité ? Indiquez vos coordonnées, nous enregistrons vos places.</p>
+  <form id="inv" novalidate>
+    <label for="i-seance">Votre séance</label>
+    <select id="i-seance" required>
+      <option value="">Choisissez…</option>
+      <option>Bordeaux · jeudi 10 décembre 20h30 · TOUS CHÔMEURS ? · Théâtre Artisse</option>
+      <option>Paris · samedi 12 décembre 21h30 · Théâtre Montmartre Galabru</option>
+      <option>Lyon · mercredi 16 décembre 19h · Le Croiseur</option>
+      <option>Lyon · mercredi 16 décembre 21h · Le Croiseur</option>
+      <option>Paris · vendredi 18 décembre 19h30 · Théâtre Montmartre Galabru</option>
+    </select>
+    <label for="i-prenom">Prénom</label><input id="i-prenom" autocomplete="given-name" required>
+    <label for="i-nom">Nom</label><input id="i-nom" autocomplete="family-name" required>
+    <label for="i-email">E-mail</label><input id="i-email" type="email" autocomplete="email" required>
+    <label for="i-tel">Portable</label><input id="i-tel" type="tel" autocomplete="tel" required>
+    <label for="i-places">Nombre de places</label><input id="i-places" type="number" min="1" value="1" required>
+    <label for="i-code">Votre code d'invitation (si vous en avez un)</label><input id="i-code">
+    <label for="i-qui">Qui vous a invité ? (facultatif)</label><input id="i-qui">
+    <button type="submit">Envoyer ma demande &rarr;</button>
+    <div id="i-msg"></div>
+  </form>
+  <p class="petit">Votre messagerie s'ouvre avec votre demande déjà rédigée : il vous suffit de l'envoyer. Si rien ne s'ouvre, écrivez-nous à <a href="mailto:contact@onvousrappellera.fr">contact@onvousrappellera.fr</a> avec ces informations.</p>
+</div>
+<script>
+(function(){
+  if(new URLSearchParams(location.search).get('merci')){ var m=document.getElementById('merci'); m.style.display='block'; }
+  var f=document.getElementById('inv');
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var g=function(i){return document.getElementById(i).value.trim();};
+    var msg=document.getElementById('i-msg');
+    if(!g('i-seance')||!g('i-prenom')||!g('i-nom')||!g('i-email')||!g('i-tel')||!g('i-places')){ msg.className='ko'; msg.textContent='Merci de remplir la séance, vos nom, prénom, e-mail, portable et le nombre de places.'; return; }
+    var corps='Séance : '+g('i-seance')+'\nPrénom : '+g('i-prenom')+'\nNom : '+g('i-nom')+'\nE-mail : '+g('i-email')+'\nPortable : '+g('i-tel')+'\nNombre de places : '+g('i-places')+'\nCode d\'invitation : '+(g('i-code')||'—')+'\nInvité par : '+(g('i-qui')||'—');
+    location.href='mailto:contact@onvousrappellera.fr?subject='+encodeURIComponent('INVITATION — '+g('i-seance')+' — '+g('i-prenom')+' '+g('i-nom'))+'&body='+encodeURIComponent(corps);
+    msg.className='ok'; msg.innerHTML='Votre messagerie va s\'ouvrir avec votre demande : <b>pensez à l\'envoyer</b>. Vous recevrez la confirmation de vos places par mail.';
+  });
+})();
+</script>
+</body>
+</html>
