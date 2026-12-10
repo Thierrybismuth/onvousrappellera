@@ -21,6 +21,9 @@
   button{margin-top:16px;width:100%;padding:14px;border:0;border-radius:8px;background:#161616;color:#fff;font-size:16px;font-weight:700}
   .ok{background:#e9f7ee;border:1px solid #6bbf85;border-radius:8px;padding:14px;margin:16px 0}
   .ko{color:#c00;font-size:14px;margin-top:8px}
+  details.inv{margin-top:40px;font-size:13px;color:#777}
+  details.inv summary{cursor:pointer;color:#777;text-decoration:underline}
+  details.inv[open]{font-size:15px;color:#161616}
   .petit{font-size:13px;color:#666}
   a{color:#d51e29}
 </style>
@@ -32,13 +35,12 @@
   <div id="merci" class="ok" style="display:none"><b>Paiement reçu, merci !</b><br>Vos billets vous seront envoyés par mail. En attendant, le reçu de paiement que vous venez de recevoir fait foi. Une question : <a href="mailto:contact@onvousrappellera.fr">contact@onvousrappellera.fr</a></div>
   <p class="info">Notre billetterie habituelle est momentanément perturbée. Vous pouvez réserver ici, en toute sécurité : vous choisirez votre séance et le nombre de places sur la page de paiement, et vos billets vous seront envoyés par mail.</p>
 
-  <h2>1. Je paie mes places</h2>
+  <h2>Je réserve mes places</h2>
   <a class="tarif" href="https://buy.stripe.com/5kQ5kF9g92IugfF6nJ6J205"><b>Tarif normal — 20&nbsp;€</b><span>Placement libre</span><em>Réserver au tarif normal &rarr;</em></a>
   <a class="tarif" href="https://buy.stripe.com/3cIaEZ1NH96S1kL5jF6J206"><b>Tarif réduit — 15&nbsp;€</b><span>Étudiants, demandeurs d'emploi…</span><em>Réserver au tarif réduit &rarr;</em></a>
   <p class="petit">Séances proposées : Bordeaux (jeudi 10 décembre, 20h30, TOUS CHÔMEURS ?), Paris (samedi 12 décembre, 21h30, et vendredi 18 décembre, 19h30, Théâtre Montmartre Galabru), Lyon (mercredi 16 décembre, 19h et 21h, Le Croiseur).</p>
 
-  <h2>2. J'ai une invitation</h2>
-  <p>Vous avez reçu une invitation ou un code de gratuité ? Indiquez vos coordonnées, nous enregistrons vos places.</p>
+  <details class="inv"><summary>J'ai une invitation</summary>
   <form id="inv" novalidate>
     <label for="i-seance">Votre séance</label>
     <select id="i-seance" required>
@@ -60,6 +62,7 @@
     <div id="i-msg"></div>
   </form>
   <p class="petit">Votre messagerie s'ouvre avec votre demande déjà rédigée : il vous suffit de l'envoyer. Si rien ne s'ouvre, écrivez-nous à <a href="mailto:contact@onvousrappellera.fr">contact@onvousrappellera.fr</a> avec ces informations.</p>
+  </details>
 </div>
 <script>
 (function(){
