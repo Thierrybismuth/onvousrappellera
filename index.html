@@ -499,7 +499,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
       var NOTES={3:['C\'est OK','#f08a00'],4:['Bien','#2e8b3a'],5:['Foncez !','#c8913a']}, CLE='ovr-avis-cache-v1';
       function esc(x){return String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
       function afficher(rows){
-        var der={}; (rows||[]).forEach(function(r,i){ r=r||[]; var n=parseInt(r[4],10); if(!(n>=1&&n<=5)) return; der[r[6]||('l'+i)]={v:r[2]||'',p:r[3]||'',n:n,t:String(r[5]||'').trim()}; });
+        var der={}; (rows||[]).forEach(function(r,i){ r=r||[]; if(r[1]&&r[1]!=='ON VOUS RAPPELLERA') return; var n=parseInt(r[4],10); if(!(n>=1&&n<=5)) return; der[r[6]||('l'+i)]={v:r[2]||'',p:r[3]||'',n:n,t:String(r[5]||'').trim()}; });
         var L=Object.keys(der).map(function(k){return der[k];}); if(L.length<3) return;
         var moy=L.reduce(function(s,a){return s+a.n;},0)/L.length;
         var T=L.filter(function(a){return a.n>=3 && a.t.length>=3;}).reverse();
