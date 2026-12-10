@@ -1314,7 +1314,7 @@ window.PROP_LIVE=true;
  }
  function maj(){
   var s=seance(), e=s&&(EMP[s.c]||auto(s));
-  g('soiree').style.display=e?'':'none';
+  g('soiree').style.display=(e&&!/TOUS CHÔMEURS/.test(s.t||''))?'':'none'; /* TOUS CHÔMEURS ? : pas de bloc « Une soirée pas comme les autres » (parle d'OVR) */
   var tp=(document.querySelector('input[name=tarif]:checked')||{}).value; g('t-ent').style.display=e?'block':'none'; if(!e) g('f-recruteur').checked=false;
   if(e){
    g('soiree-prog').innerHTML=(e.ent?'<p style="margin:.3rem 0"><b style="color:var(--accent)">'+e.ent+'</b> — Des entreprises, des associations ou des fédérations professionnelles viennent se présenter et présenter leurs opportunités d’emploi, 30 minutes avant le lever de rideau. Les spectateurs en recherche d’emploi viennent y assister.</p>':'')+(e.pres&&!e.ent?'<p style="margin:.3rem 0"><b style="color:var(--accent)">'+e.pres+' – '+e.piece+'</b> — plusieurs associations prennent la parole pour se présenter aux participants.</p>':'')+'<p style="margin:.3rem 0"><b style="color:var(--accent)">'+e.piece+'</b> — La pièce.</p>'+(e.diner?'<p style="margin:.3rem 0"><b style="color:var(--accent)">En option, dès '+e.diner+'</b> — pour ceux qui le souhaitent, '+(e.carte&&window.carte9?carte9('dîner à la carte'):'dîner')+' sur place avant la pièce.</p>':'')+(e.bar?'<p style="margin:.3rem 0"><b style="color:var(--accent)">Après</b> — '+e.bar+'</p>':'');
