@@ -35,6 +35,15 @@
   .code{display:inline-block;font:700 2rem/1 'Outfit',Arial,sans-serif;letter-spacing:.12em;border:2px dashed #d8281f;color:#d8281f;padding:14px 22px;margin:14px 0;border-radius:6px}
   .petit{font-size:.88rem;color:#6b7280}
   .hidden{display:none}
+  .bloc{border:1px solid #e7e2d8;border-radius:8px;padding:18px 16px;margin-top:22px;text-align:left}
+  .bloc h3{font-family:'Cormorant Garamond',serif;font-size:1.45rem;line-height:1.2;margin-bottom:8px;color:#161616}
+  .bloc .code{font-size:1.6rem;display:block;text-align:center;margin:12px auto}
+  .envoi{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+  .envoi a{flex:1 1 30%;min-width:92px;text-align:center;border:1px solid #161616;border-radius:4px;padding:11px 6px;color:#161616;text-decoration:none;font-weight:500}
+  .envoi a.sms{border-color:#d8281f;color:#d8281f}
+  .qui{font-weight:600;margin-top:16px}
+  .apercu{margin-top:40px;border-top:3px dashed #cfc9bd;padding-top:18px}
+  .apercu .boite{border:1px solid #e7e2d8;border-radius:6px;padding:14px;margin-top:10px;text-align:left}
 </style>
 </head>
 <body>
@@ -70,18 +79,38 @@
   <div id="merci" class="merci hidden">
     <h2>Merci <span id="m-prenom"></span> !</h2>
     <p>Votre avis est bien enregistré.</p>
-    <p style="margin-top:14px">Comme promis, voici votre code :</p>
+    <p style="margin-top:14px" id="m-promis">Comme promis, voici votre code :</p>
     <div class="code" id="m-code"></div>
-    <p id="m-offre">1 place offerte pour mon autre spectacle, <b>TOUS CHÔMEURS ?</b>, dès qu'il passera à <span id="m-ville"></span>.</p>
+    <p id="m-offre">1 place offerte pour mon autre spectacle, <a href="https://thierrybismuth.com/tous-chomeurs-grand-public.html" style="color:#161616;font-weight:700">TOUS CHÔMEURS ?</a>, dès qu'il passera à <span id="m-ville"></span>.</p>
     <p class="petit" style="margin-top:12px" id="m-mail"></p>
-    <p class="petit" style="margin-top:4px">Valable jusqu'au 31 décembre 2027, à saisir au moment de réserver sur onvousrappellera.fr.</p>
-    <p style="margin-top:22px">Thierry Bismuth<br><span class="petit" id="m-sign">Auteur de la pièce <b style="color:#d8281f">ON VOUS RAPPELLERA</b></span></p>
+    <p class="petit" style="margin-top:4px" id="m-valable">Valable jusqu'au 31 décembre 2027, à saisir au moment de réserver sur onvousrappellera.fr.</p>
+    <div id="m-reco" class="hidden">
+      <div class="bloc">
+        <h3>🎁 Vous voulez faire découvrir la pièce à un proche ?</h3>
+        <p>Je vous offre un billet à lui donner : <b>1 place, la ville et la date de son choix</b> (dans la limite des places disponibles).</p>
+        <div class="code" id="r-code"></div>
+        <p class="qui">Je lui envoie :</p>
+        <div class="envoi"><a class="sms" id="p-sms" href="#">SMS</a><a id="p-wa" href="#">WhatsApp</a><a id="p-mail" href="#">Mail</a></div>
+        <p class="petit" style="margin-top:10px">Le lien réserve avec le code déjà saisi : <a id="p-lien" href="#" style="color:#d8281f"></a></p>
+      </div>
+      <div class="bloc">
+        <h3>🏢 Je veux en parler dans mon entreprise</h3>
+        <p>La pièce se joue aussi en entreprise : conventions, séminaires, soirées d'équipe. Votre patron, votre DRH, ou quelqu'un qui recrute autour de vous, reçoit une présentation de la pièce et <b>une place offerte pour venir la voir</b>.</p>
+        <p class="qui">À mon patron ou à ma DRH :</p>
+        <div class="envoi"><a class="sms" id="e1-sms" href="#">SMS</a><a id="e1-wa" href="#">WhatsApp</a><a id="e1-mail" href="#">Mail</a></div>
+        <p class="qui">À quelqu'un qui travaille en entreprise :</p>
+        <div class="envoi"><a class="sms" id="e2-sms" href="#">SMS</a><a id="e2-wa" href="#">WhatsApp</a><a id="e2-mail" href="#">Mail</a></div>
+      </div>
+    </div>
+    <p style="margin-top:22px">Thierry Bismuth<br><span class="petit" id="m-sign">Auteur de la pièce <a href="https://onvousrappellera.fr/" style="color:#d8281f;font-weight:700">ON VOUS RAPPELLERA</a> et de la conférence-spectacle <a href="https://thierrybismuth.com/tous-chomeurs-grand-public.html" style="color:#161616;font-weight:700">TOUS CHÔMEURS ?</a></span></p>
   </div>
+  <div id="apercu" class="apercu hidden"><p><b>Aperçu du mail reçu par le spectateur</b> <span class="petit">(version de test)</span></p><div class="boite" id="apercu-mail"></div></div>
 </div>
 
 <script src="/assets/avis-t.js?v=5"></script>
 <script>
 (function(){
+  var L_OVR='<a href="https://onvousrappellera.fr/" style="color:#d8281f;font-weight:bold">ON VOUS RAPPELLERA</a>', L_TC='<a href="https://thierrybismuth.com/tous-chomeurs-grand-public.html" style="color:#161616;font-weight:bold">TOUS CHÔMEURS ?</a>', SIG='Thierry Bismuth<br>Auteur de la pièce '+L_OVR+' et de la conférence-spectacle '+L_TC;
   var TC=false, SPEC='ON VOUS RAPPELLERA';
   var GW='https://thierryb.app.n8n.cloud/webhook/sheets-gateway', MAIL='https://thierryb.app.n8n.cloud/webhook/send-email-unitaire', SHEET='1CqFrk0RgkO9xJuglSTPz3dgcd-tbU33VrYaM0lt_BJg';
   var NOTES={1:{t:'Scandale',c:'#161616'},2:{t:'N\'y allez pas',c:'#d8281f'},3:{t:'C\'est OK',c:'#f08a00'},4:{t:'Bien',c:'#2e8b3a'},5:{t:'Foncez !',c:'#c8913a'}};
@@ -102,7 +131,15 @@
   }
   function ko(){ g('ko').classList.remove('hidden'); }
 
-  var t=(new URLSearchParams(location.search).get('t')||'').trim().toLowerCase().replace(/[^a-z0-9]/g,'');
+  var QS=new URLSearchParams(location.search), DEMO=parseInt(QS.get('demo')||'',10);
+  var SITE='https://onvousrappellera.fr';
+  if(DEMO>=1 && DEMO<=5){
+    /* MODE TEST : aucun envoi, aucun code créé — on montre la page de remerciement et le mail pour une note donnée */
+    P={p:'Claire',n:'Dupont',c:'DUPON42',v:'Paris',m:'',s:'PAR-1209-19',sp:'OVR'}; H='demo';
+    setTimeout(function(){ merci(false,DEMO); g('apercu-mail').innerHTML=corpsCode(DEMO); g('apercu').classList.remove('hidden'); },0);
+    return;
+  }
+  var t=(QS.get('t')||'').trim().toLowerCase().replace(/[^a-z0-9]/g,'');
   if(!t || !window.crypto || !crypto.subtle || !window.AVIS_T){ ko(); return; }
 
   var P=null, H='';
@@ -116,7 +153,7 @@
     P=JSON.parse(new TextDecoder().decode(plain));
     TC=(P.sp==='TC'); SPEC=TC?'TOUS CHÔMEURS ?':'ON VOUS RAPPELLERA';
     traiterFile();
-    if(lsGet('ovr-avis-'+H)){ merci(lsGet('ovr-avis-mail-'+H)==='1'); return; }
+    if(lsGet('ovr-avis-'+H)){ merci(lsGet('ovr-avis-mail-'+H)==='1',parseInt(lsGet('ovr-avis-note-'+H)||'0',10)); return; }
     if(TC){ g('affiche').src='/images/tous-chomeurs-affiche-2036.jpg'; g('affiche').alt='Affiche de TOUS CHÔMEURS ?'; document.title='Votre avis — TOUS CHÔMEURS ?'; }
     g('sous-titre').innerHTML='Vous avez vu <span class="titre">'+SPEC+'</span> à '+esc(P.v)+'.<br>Qu\'en avez-vous pensé ?';
     g('pseudo').value=(P.p?P.p+(P.n?' '+P.n.charAt(0).toUpperCase()+'.':''):'');
@@ -132,25 +169,60 @@
   }
   ['input','change','pointerdown','touchstart'].forEach(function(ev){ g('note').addEventListener(ev,function(){ touche=true; majNote(); g('err').textContent=''; },{passive:true}); });
 
-  function merci(mailOk){
+  function liens(note){
+    var cRH=P.c+'RH', lP=SITE+'/?code='+P.c, lE=SITE+'/entreprises.html?reco='+cRH+'&de='+encodeURIComponent(P.p||'')+'&n='+note;
+    var tP='Je t\'offre une place pour aller voir ON VOUS RAPPELLERA, que j\'ai vue au théâtre. Ce lien te permet de retirer une place gratuite de ma part : '+lP+' (code : '+P.c+')';
+    var tE1='Bonjour,\n\nJ\'ai vu la pièce ON VOUS RAPPELLERA au théâtre. Je pense que cette pièce mériterait d\'être envisagée pour être jouée dans notre entreprise.\n\nTout est expliqué ici, avec une place offerte pour aller la voir : '+lE;
+    var tE2='J\'ai vu la pièce ON VOUS RAPPELLERA au théâtre. Je pense qu\'elle mériterait d\'être envisagée pour être jouée dans ton entreprise.\n\nTout est expliqué ici, avec une place offerte pour aller la voir : '+lE;
+    function x(txt,suj){ var e=encodeURIComponent(txt); return {sms:'sms:?&body='+e, wa:'https://wa.me/?text='+e, mail:'mailto:?subject='+encodeURIComponent(suj)+'&body='+e}; }
+    return {lP:lP, lE:lE, p:x(tP,'Je t\'offre une place pour ON VOUS RAPPELLERA'), e1:x(tE1,'Une pièce à envisager pour notre entreprise'), e2:x(tE2,'Une pièce à envisager pour ton entreprise')};
+  }
+  function merci(mailOk,note){
     g('form').classList.add('hidden');
+    if(note>=4 && !TC){
+      var L=liens(note);
+      g('r-code').textContent=P.c;
+      ['p','e1','e2'].forEach(function(k){ g(k+'-sms').href=L[k].sms; g(k+'-wa').href=L[k].wa; g(k+'-mail').href=L[k].mail; });
+      g('p-lien').href=L.lP; g('p-lien').textContent=L.lP.replace('https://','');
+      ['m-code','m-promis','m-valable'].forEach(function(i){ g(i).classList.add('hidden'); });
+      g('m-offre').innerHTML='Ce même code peut aussi vous servir à vous : 1 place pour mon autre spectacle, '+L_TC+', dès qu\'il passera à '+esc(P.v)+'. Il est valable pour une place, à vous de choisir à qui elle ira : pour vous, un ami… ou le patron 😀 Valable jusqu\'au 31 décembre 2027.';
+      g('m-offre').className='petit'; g('m-offre').style.marginTop='18px';
+      g('m-reco').classList.remove('hidden');
+      g('m-offre').parentNode.insertBefore(g('m-offre'),g('m-reco').nextSibling);
+    }
     g('m-prenom').textContent=P.p||'';
     g('m-code').textContent=P.c;
-    g('m-ville').textContent=P.v;
-    if(TC){ g('m-offre').innerHTML='1 place offerte pour la pièce <b style="color:#d8281f">ON VOUS RAPPELLERA</b> à '+esc(P.v)+' : dès que la date sera fixée, je vous préviens et je renouvelle mon invitation.'; g('m-sign').innerHTML='Auteur et interprète de <b>TOUS CHÔMEURS ?</b>'; }
+    if(g('m-ville')) g('m-ville').textContent=P.v;
+    if(TC){ g('m-offre').innerHTML='1 place offerte pour la pièce '+L_OVR+' à '+esc(P.v)+' : dès que la date sera fixée, je vous préviens et je renouvelle mon invitation.';  }
     g('m-mail').textContent=(P.m && mailOk)?('Je vous l\'envoie aussi par mail, à '+P.m+'.'):'Notez-le bien, ou faites une capture d\'écran.';
     g('merci').classList.remove('hidden');
     window.scrollTo({top:0,behavior:'smooth'});
   }
 
-  function corpsCode(){
+  function corpsCode(note){
+    if(note>=4 && !TC){
+      var L=liens(note), A='style="color:#d8281f;font-weight:bold"';
+      return '<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.6;color:#161616">'
+        +'<p>Bonjour'+(P.p?' '+esc(P.p):'')+',</p>'
+        +'<p>Merci d\'avoir pris une minute pour donner votre avis sur '+L_OVR+'.</p>'
+        +'<p style="font-size:17px"><b>🎁 Vous voulez faire découvrir la pièce à un proche ?</b></p>'
+        +'<p>Je vous offre un billet à lui donner : 1 place, la ville et la date de son choix (dans la limite des places disponibles).<br>Le code : <b style="font-size:18px;letter-spacing:2px">'+esc(P.c)+'</b></p>'
+        +'<p>Je lui envoie : <a '+A+' href="'+L.p.wa+'">par WhatsApp</a> · <a '+A+' href="'+L.p.mail+'">par mail</a><br>Ou je lui transmets ce lien, qui réserve avec le code déjà saisi : <a href="'+L.lP+'">'+L.lP.replace('https://','')+'</a></p>'
+        +'<p style="font-size:17px;margin-top:22px"><b>🏢 Je veux en parler dans mon entreprise</b></p>'
+        +'<p>La pièce se joue aussi en entreprise : conventions, séminaires, soirées d\'équipe. Votre patron, votre DRH, ou quelqu\'un qui recrute autour de vous, reçoit une présentation de la pièce et une place offerte pour venir la voir.</p>'
+        +'<p>À mon patron ou à ma DRH : <a '+A+' href="'+L.e1.wa+'">par WhatsApp</a> · <a '+A+' href="'+L.e1.mail+'">par mail</a><br>'
+        +'À quelqu\'un qui travaille en entreprise : <a '+A+' href="'+L.e2.wa+'">par WhatsApp</a> · <a '+A+' href="'+L.e2.mail+'">par mail</a></p>'
+        +'<p style="margin-top:22px;color:#555;font-size:14px">Ce code '+esc(P.c)+' peut aussi vous servir à vous : 1 place pour mon autre spectacle, '+L_TC+', dès qu\'il passera à '+esc(P.v)+'. Il est valable pour une place, à vous de choisir à qui elle ira : pour vous, un ami… ou le patron 😀 Valable jusqu\'au 31 décembre 2027.</p>'
+        +'<p>Encore merci, et à bientôt !</p>'
+        +'<p>'+SIG+'</p></div>';
+    }
     return '<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.6;color:#161616">'
       +'<p>Bonjour'+(P.p?' '+esc(P.p):'')+',</p>'
-      +'<p>Merci d\'avoir pris une minute pour donner votre avis sur '+(TC?'<b>TOUS CHÔMEURS ?</b>':'<b style="color:#d8281f">ON VOUS RAPPELLERA</b>')+'.</p>'
+      +'<p>Merci d\'avoir pris une minute pour donner votre avis sur '+(TC?L_TC:L_OVR)+'.</p>'
       +'<p>Comme promis, voici votre code : <b style="font-size:18px;letter-spacing:2px">'+esc(P.c)+'</b></p>'
-      +(TC?'<p>Il vous offre 1 place pour la pièce <b style="color:#d8281f">ON VOUS RAPPELLERA</b> à '+esc(P.v)+'. Dès que la date sera fixée, je vous préviens et je renouvelle mon invitation. Pour réserver, il suffira de saisir ce code sur onvousrappellera.fr. Il est valable jusqu\'au 31 décembre 2027.</p>':'<p>Il vous offre 1 place pour mon autre spectacle, <b>TOUS CHÔMEURS ?</b>, une conférence-spectacle sur l\'avenir des métiers, dès qu\'il passera à '+esc(P.v)+'. Pour réserver, il suffira de saisir ce code sur onvousrappellera.fr. Il est valable jusqu\'au 31 décembre 2027.</p>')
+      +(TC?'<p>Il vous offre 1 place pour la pièce '+L_OVR+' à '+esc(P.v)+'. Dès que la date sera fixée, je vous préviens et je renouvelle mon invitation. Pour réserver, il suffira de saisir ce code sur onvousrappellera.fr. Il est valable jusqu\'au 31 décembre 2027.</p>':'<p>Il vous offre 1 place pour mon autre spectacle, '+L_TC+', une conférence-spectacle sur l\'avenir des métiers, dès qu\'il passera à '+esc(P.v)+'. Pour réserver, il suffira de saisir ce code sur onvousrappellera.fr. Il est valable jusqu\'au 31 décembre 2027.</p>')
       +'<p>Encore merci, et à bientôt !</p>'
-      +'<p>Thierry Bismuth<br>'+(TC?'Auteur et interprète de <b>TOUS CHÔMEURS ?</b>':'Auteur de la pièce <b style="color:#d8281f">ON VOUS RAPPELLERA</b>')+'</p></div>';
+      +'<p>'+SIG+'</p></div>';
   }
 
   /* SAUVEGARDE (09/12) : tout ce que le spectateur écrit est gardé sur son téléphone dès la frappe ;
@@ -172,7 +244,9 @@
     var copie='<p>Sauvegarde de l\'avis (horodaté '+esc(f.ligne[0])+') :</p><p>'+f.ligne.map(esc).join('<br>')+'</p>';
     return etape(f,'code',function(){ return post(GW,{action:'append',spreadsheetId:SHEET,range:"'Billets cadeaux'!A:I",valueInputOption:'RAW',values:[f.ligneCode]},3).then(okAppend); })
       .catch(function(){})
-      .then(function(){ return etape(f,'mailCode',function(){ return f.mail ? post(MAIL,{to:f.mail,subject:'Merci pour votre avis — votre place offerte',body:f.corps},2).then(okMail) : Promise.resolve(); }); })
+      .then(function(){ return etape(f,'codeRH',function(){ return f.ligneRH ? post(GW,{action:'append',spreadsheetId:SHEET,range:"'Billets cadeaux'!A:I",valueInputOption:'RAW',values:[f.ligneRH]},3).then(okAppend) : Promise.resolve(); }); })
+      .catch(function(){})
+      .then(function(){ return etape(f,'mailCode',function(){ return f.mail ? post(MAIL,{to:f.mail,subject:f.sujet||'Merci pour votre avis — votre place offerte',body:f.corps},2).then(okMail) : Promise.resolve(); }); })
       .catch(function(){})
       .then(function(){ return etape(f,'avis',function(){ return post(GW,{action:'append',spreadsheetId:SHEET,range:"'Avis spectateurs'!A:L",valueInputOption:'RAW',values:[f.ligne]},3).then(okAppend); }); })
       .catch(function(){})
@@ -180,7 +254,7 @@
       .catch(function(){})
       .then(function(){
         enCours=false;
-        if(f.fait.code&&f.fait.mailCode&&f.fait.avis&&f.fait.copie){ try{ localStorage.removeItem('ovr-avis-file-'+H); localStorage.removeItem('ovr-avis-brouillon-'+H); }catch(e){} if(minuterie){ clearInterval(minuterie); minuterie=null; } }
+        if(f.fait.code&&(f.fait.codeRH||!f.ligneRH)&&f.fait.mailCode&&f.fait.avis&&f.fait.copie){ try{ localStorage.removeItem('ovr-avis-file-'+H); localStorage.removeItem('ovr-avis-brouillon-'+H); }catch(e){} if(minuterie){ clearInterval(minuterie); minuterie=null; } }
         else if(!minuterie){ minuterie=setInterval(traiterFile,60000); }
         return f;
       });
@@ -197,15 +271,17 @@
     var LIB={'TLS-1203':'Toulouse 2 décembre (Le 9)','PAR-1209-19':'Paris 9 décembre (Théâtre Clavel)','REN-1209-20':'Rennes 9 décembre (La Comédie de Rennes)','BOR-1210-2030':'Bordeaux 10 décembre (Théâtre Artisse)'};
     var f={ fait:{},
       /* le code n'est créé qu'une fois l'avis donné : 1 place, ligne de l'onglet « Billets cadeaux » lue par la billetterie */
-      ligneCode:[horo,P.c,'1',P.p||'',(P.n||'').toUpperCase(),P.m||'','','0',(TC?'Merci pour l\'avis — spectateur TOUS CHÔMEURS ? '+(LIB[P.s]||P.v)+' — 1 place offerte pour ON VOUS RAPPELLERA':'Merci pour l\'avis — spectateur OVR '+(LIB[P.s]||P.v)+' — 1 place offerte pour TOUS CHÔMEURS ?')],
+      ligneCode:[horo,P.c,'1',P.p||'',(P.n||'').toUpperCase(),P.m||'','','0',(TC?'Merci pour l\'avis — spectateur TOUS CHÔMEURS ? '+(LIB[P.s]||P.v)+' — 1 place offerte pour ON VOUS RAPPELLERA':'Merci pour l\'avis — spectateur OVR '+(LIB[P.s]||P.v)+(note>=4?' — 1 place : TOUS CHÔMEURS ? pour lui, ou ON VOUS RAPPELLERA à offrir':' — 1 place offerte pour TOUS CHÔMEURS ?'))],
       ligne:[horo,SPEC,P.v,pseudo,String(note),aime,H,P.s,((P.p||'')+' '+(P.n||'')).trim(),P.m||'',P.c,P.m?'envoyé':'pas d\'adresse'],
-      mail:P.m||'', corps:corpsCode() };
+      ligneRH:(note>=4&&!TC)?[horo,P.c+'RH','1',P.p||'',(P.n||'').toUpperCase(),P.m||'','','0','Recommandation entreprise — spectateur OVR '+(LIB[P.s]||P.v)+' ('+note+'/5) — 1 place pour son patron, sa DRH ou une relation']:null,
+      sujet:(note>=4&&!TC)?'Merci pour votre avis — une place à offrir':'',
+      mail:P.m||'', corps:corpsCode(note) };
     ecrireFile(f);   /* l'avis est sauvegardé sur le téléphone AVANT tout envoi */
-    lsSet('ovr-avis-'+H,'1');
+    lsSet('ovr-avis-'+H,'1'); lsSet('ovr-avis-note-'+H,String(note));
     traiterFile().then(function(r){
       var tout = !lireFile();
       lsSet('ovr-avis-mail-'+H,(r&&r.fait.mailCode&&P.m)?'1':'0');
-      merci(!!(r&&r.fait.mailCode&&P.m));
+      merci(!!(r&&r.fait.mailCode&&P.m),note);
       if(!tout){
         var corpsMailto='Mon avis sur '+SPEC+' ('+P.v+') : '+note+'/5 — '+pseudo+(aime?' — '+aime:'')+' — code '+P.c;
         g('m-mail').innerHTML='La connexion est mauvaise : votre avis est gardé sur votre téléphone et partira tout seul dès qu\'elle reviendra (laissez cette page ouverte un instant).<br>Pour être sûr, vous pouvez aussi <a href="mailto:contact@onvousrappellera.fr?subject='+encodeURIComponent('Mon avis — ON VOUS RAPPELLERA')+'&body='+encodeURIComponent(corpsMailto)+'">me l\'envoyer par mail</a>.';
