@@ -151,7 +151,7 @@
       .then(function(key){ return crypto.subtle.decrypt({name:'AES-GCM',iv:raw.slice(0,12)},key,raw.slice(12)); });
   }).then(function(plain){
     P=JSON.parse(new TextDecoder().decode(plain));
-    TC=(P.sp==='TC'); SPEC=TC?'TOUS CHÔMEURS ?':'ON VOUS RAPPELLERA';
+    TC=(P.sp==='TC'||P.s==='TLS-1203'); SPEC=TC?'TOUS CHÔMEURS ?':'ON VOUS RAPPELLERA';
     traiterFile();
     if(lsGet('ovr-avis-'+H)){ merci(lsGet('ovr-avis-mail-'+H)==='1',parseInt(lsGet('ovr-avis-note-'+H)||'0',10)); return; }
     if(TC){ g('affiche').src='/images/tous-chomeurs-affiche-2036.jpg'; g('affiche').alt='Affiche de TOUS CHÔMEURS ?'; document.title='Votre avis — TOUS CHÔMEURS ?'; }
