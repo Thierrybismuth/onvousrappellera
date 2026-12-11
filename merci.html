@@ -63,12 +63,12 @@
   var cu=q.get('cadeau')||''; if(/^https:\/\/onvousrappellera\.fr\/cadeau-noel\.html\?/.test(cu)){ document.getElementById('cadeau-lien').href=cu; document.getElementById('cadeau-ok').style.display='block'; }
   if(q.get('test')) document.getElementById('test').style.display='block';
   if(window.FE && FE.auRetour){ try{ FE.auRetour(document.getElementById('fe-retour')); }catch(e){} }
-  var TC=(s==='BOR-1210-2030'); /* 10/12 (Thierry) : TOUS CHÔMEURS ? — rien sur ON VOUS RAPPELLERA */
+  var TC=(s==='BOR-1210-2030'||s==='REN-0119-2030'); /* 10/12 (Thierry) : TOUS CHÔMEURS ? — rien sur ON VOUS RAPPELLERA */
   if(TC){ document.title='Merci ! — TOUS CHÔMEURS ?'; var tp=document.querySelector('.top'); tp.innerHTML='<h1>TOUS CHÔMEURS ?</h1><p>Un seul-en-scène de Thierry Bismuth</p>'; var bo=document.getElementById('bar-ovr'); if(bo) bo.style.display='none'; document.getElementById('sh-intro').textContent='Vous connaissez des personnes que l\'avenir des métiers intéresse ? Envoyez-leur le spectacle :'; document.getElementById('sh-btn').textContent='Partager le spectacle'; }
   var BDR=(q.get('src')==='bdr'), BDRURL='https://onvousrappellera.fr/bdr-toulouse-434fac46.html';
   var ville='', lien=BDR?BDRURL:'https://onvousrappellera.fr/';
   function majPartage(){
-    var txt=TC?'TOUS CHÔMEURS ?, une comédie qui est aussi une conférence jouée sur l\'avenir des métiers, ce soir à Bordeaux. J\'ai pris mes places, venez !':BDR?'Soirée du #BDR le 2 décembre au Cabaret Le 9 : ON VOUS RAPPELLERA, la comédie qui a mis le recrutement en pièce. Membres du BDR : 20 €, en Carré Or. J\'ai pris ma place, venez !':'Une comédie sur le recrutement qui fait rire et réfléchir : ON VOUS RAPPELLERA'+(ville?', à '+ville:'')+'. J\'ai pris mes places, venez !';
+    var txt=TC?'TOUS CHÔMEURS ?, une comédie qui est aussi une conférence jouée sur l\'avenir des métiers'+(s==='REN-0119-2030'?', le 19 janvier à Rennes':', ce soir à Bordeaux')+'. J\'ai pris mes places, venez !':BDR?'Soirée du #BDR le 2 décembre au Cabaret Le 9 : ON VOUS RAPPELLERA, la comédie qui a mis le recrutement en pièce. Membres du BDR : 20 €, en Carré Or. J\'ai pris ma place, venez !':'Une comédie sur le recrutement qui fait rire et réfléchir : ON VOUS RAPPELLERA'+(ville?', à '+ville:'')+'. J\'ai pris mes places, venez !';
     var u=encodeURIComponent(lien), t=encodeURIComponent(txt);
     document.getElementById('sh-wa').href='https://wa.me/?text='+t+'%20'+u;
     document.getElementById('sh-li').href='https://www.linkedin.com/sharing/share-offsite/?url='+u;
@@ -87,7 +87,7 @@
     var e=document.getElementById('seance');
     e.innerHTML='<b>'+x.ville+'</b> — '+x.jour+' · '+x.heure+(x.precision?' ('+x.precision+')':'')+'<br>'+(x.theatre==='Le 9'?'Cabaret Le 9':x.theatre)+', '+x.adresse;
     e.style.display='block';
-    ville=x.ville; lien=TC?'https://onvousrappellera.fr/?seance=BOR-1210-2030':BDR?BDRURL:'https://onvousrappellera.fr/?ville='+encodeURIComponent(x.ville); majPartage();
+    ville=x.ville; lien=TC?(s==='REN-0119-2030'?'https://thierrybismuth.com/tous-chomeurs-grand-public.html':'https://onvousrappellera.fr/?seance=BOR-1210-2030'):BDR?BDRURL:'https://onvousrappellera.fr/?ville='+encodeURIComponent(x.ville); majPartage();
     if(/d[iî]ner|restaurant/i.test(x.precision||'')){ var dn=document.getElementById('diner'); dn.innerHTML='<b>Envie de dîner sur place ?</b> Le restaurant vous accueille dès 19h pour l\'apéro et le '+(/Le 9/.test(x.theatre||'')&&window.carte9?carte9('dîner à la carte'):'dîner')+', avant le lever de rideau à '+x.heure+'.'; dn.style.display='block'; }
   }).catch(function(){});
 })();
