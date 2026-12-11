@@ -496,10 +496,12 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
     </style>
     <script>
     (function(){
-      var NOTES={3:['C\'est OK','#f08a00'],4:['Bien','#2e8b3a'],5:['Foncez !','#c8913a']}, CLE='ovr-avis-cache-v1';
+      var NOTES={3:['C\'est OK','#f08a00'],4:['Bien','#2e8b3a'],5:['Foncez !','#c8913a']}, CLE='ovr-avis-cache-v2';
+      var MOIS=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'], DATE_FIXE={'TLS-1203':'2 décembre 2026'};
+      function dateSeance(code,horo){ if(DATE_FIXE[code]) return DATE_FIXE[code]; var m=/-(\d\d)(\d\d)/.exec(code||''); if(!m) return ''; var mo=+m[1], j=+m[2], h=/(\d\d)\/(\d\d)\/(\d{4})/.exec(horo||''), an=h?+h[3]:new Date().getFullYear(); if(h && mo>+h[2]) an--; return (mo>=1&&mo<=12&&j>=1&&j<=31)? (j===1?'1er':j)+' '+MOIS[mo-1]+' '+an : ''; }
       function esc(x){return String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
       function afficher(rows){
-        var der={}; (rows||[]).forEach(function(r,i){ r=r||[]; if(r[1]&&r[1]!=='ON VOUS RAPPELLERA') return; var n=parseInt(r[4],10); if(!(n>=1&&n<=5)) return; der[r[6]||('l'+i)]={v:r[2]||'',p:r[3]||'',n:n,t:String(r[5]||'').trim()}; });
+        var der={}; (rows||[]).forEach(function(r,i){ r=r||[]; if(r[1]&&r[1]!=='ON VOUS RAPPELLERA') return; var n=parseInt(r[4],10); if(!(n>=1&&n<=5)) return; der[r[6]||('l'+i)]={v:r[2]||'',p:r[3]||'',d:dateSeance(r[7],r[0]),n:n,t:String(r[5]||'').trim()}; });
         var L=Object.keys(der).map(function(k){return der[k];}); if(L.length<3) return;
         var moy=L.reduce(function(s,a){return s+a.n;},0)/L.length;
         var T=L.filter(function(a){return a.n>=3 && a.t.length>=3;}).reverse();
@@ -507,13 +509,13 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
         document.getElementById('av-nb').textContent='Note moyenne donnée par '+L.length+' spectateurs';
         var d=document.getElementById('av-diapo'), i=0;
         function un(){ if(!T.length){ d.style.display='none'; return; } var a=T[i%T.length], c=NOTES[a.n];
-          d.style.opacity=0; setTimeout(function(){ d.innerHTML='<div class="av-q">« '+esc(a.t)+' »</div><div class="av-a"><b>'+esc(a.p)+'</b> · '+esc(a.v)+' · <span style="color:'+c[1]+';font-weight:600">'+a.n+'/5 — '+esc(c[0])+'</span></div>'; d.style.opacity=1; },300); i++; }
+          d.style.opacity=0; setTimeout(function(){ d.innerHTML='<div class="av-q">« '+esc(a.t)+' »</div><div class="av-a"><b>'+esc(a.p)+'</b> · '+esc(a.v)+(a.d?' · le '+esc(a.d):'')+' · <span style="color:'+c[1]+';font-weight:600">'+a.n+'/5 — '+esc(c[0])+'</span></div>'; d.style.opacity=1; },300); i++; }
         un(); if(T.length>1) setInterval(un,6000);
         document.getElementById('avis-bloc').hidden=false;
       }
       try{ var c=JSON.parse(localStorage.getItem(CLE)||'null'); if(c && Date.now()-c.t<3600000){ afficher(c.r); return; } }catch(e){}
       fetch('https://thierryb.app.n8n.cloud/webhook/sheets-gateway',{method:'POST',headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({action:'read',spreadsheetId:'1CqFrk0RgkO9xJuglSTPz3dgcd-tbU33VrYaM0lt_BJg',range:"'Avis spectateurs'!A2:G3000"})})
+        body:JSON.stringify({action:'read',spreadsheetId:'1CqFrk0RgkO9xJuglSTPz3dgcd-tbU33VrYaM0lt_BJg',range:"'Avis spectateurs'!A2:H3000"})})
         .then(function(r){return r.json();}).then(function(j){ var r=(j&&j.values)||[]; try{localStorage.setItem(CLE,JSON.stringify({t:Date.now(),r:r}));}catch(e){} afficher(r); })
         .catch(function(){});
     })();
