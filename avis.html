@@ -177,12 +177,22 @@
     function x(txt,suj){ var e=encodeURIComponent(txt); return {sms:'sms:?&body='+e, wa:'https://wa.me/?text='+e, mail:'mailto:?subject='+encodeURIComponent(suj)+'&body='+e}; }
     return {lP:lP, lE:lE, p:x(tP,'Je t\'offre une place pour ON VOUS RAPPELLERA'), e1:x(tE1,'Une pièce à envisager pour notre entreprise'), e2:x(tE2,'Une pièce à envisager pour ton entreprise')};
   }
+  function petitMot(){
+    var lui = TC ? 'le spectacle' : 'la pièce';
+    return 'J\'imagine que vous n\'aurez peut-être pas envie de recommander '+lui+', compte tenu de votre note. Mais si vous voulez faire passer une soirée « pas ouf » à quelqu\'un, n\'hésitez pas à lui offrir ce code : il lui permettra de venir voir '+lui+' 😀'
+      +'<br><br>1 place pour '+(TC?L_TC:L_OVR)+' à '+esc(P.v)+', à la date de son choix (dans la limite des places disponibles).'
+      +'<br><br>Et si vous venez voir '+(TC?L_OVR:'mon autre spectacle, '+L_TC)+', saisissez ce même code en réservant : un cadeau surprise vous sera réservé à l\'entrée.';
+  }
   function merci(mailOk,note){
     g('form').classList.add('hidden');
-    /* 11/12/2026 (Thierry) : note de 1 à 3 = un simple merci, sans billet */
+    /* 11/12/2026 18h28 (Thierry) : note de 1 à 3 = même avantage que tout le monde (place à offrir pour le même spectacle + cadeau sur l'autre), avec un petit mot */
     if(note>=1 && note<=3){
-      ['m-promis','m-code','m-offre','m-valable','m-mail'].forEach(function(i){ var e=g(i); if(e) e.classList.add('hidden'); });
+      g('m-promis').classList.add('hidden');
       g('m-prenom').textContent=P.p||'';
+      g('m-code').textContent=P.c;
+      g('m-offre').innerHTML=petitMot();
+      g('m-mail').textContent=(P.m && mailOk)?('Je vous l\'envoie aussi par mail, à '+P.m+'.'):'Notez-le bien, ou faites une capture d\'écran.';
+      if(TC) g('m-valable').innerHTML='Valable jusqu\'au 31 décembre 2027, à saisir dans le champ « Code » de la <a href="https://thierrybismuth.com/tous-chomeurs-grand-public.html">page de réservation de TOUS CHÔMEURS ?</a>.';
       g('merci').classList.remove('hidden'); window.scrollTo({top:0,behavior:'smooth'}); return;
     }
     if(note>=4 && !TC){
@@ -225,6 +235,9 @@
     if(note>=1 && note<=3) return '<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.6;color:#161616">'
       +'<p>Bonjour'+(P.p?' '+esc(P.p):'')+',</p>'
       +'<p>Merci d\'avoir pris une minute pour donner votre avis sur '+(TC?L_TC:L_OVR)+'.</p>'
+      +'<p>Votre code : <b style="font-size:18px;letter-spacing:2px">'+esc(P.c)+'</b></p>'
+      +'<p>'+petitMot()+'</p>'
+      +'<p>'+(TC?'Pour réserver TOUS CHÔMEURS ?, saisissez le code dans le champ « Code » de la page <a href="https://thierrybismuth.com/tous-chomeurs-grand-public.html">thierrybismuth.com/tous-chomeurs-grand-public.html</a>.':'Pour réserver, ce lien intègre déjà le code : <a href="'+SITE+'/?code='+esc(P.c)+'">onvousrappellera.fr/?code='+esc(P.c)+'</a>.')+' Valable jusqu\'au 31 décembre 2027.</p>'
       +'<p>Encore merci, et à bientôt !</p>'
       +'<p>'+SIG+'</p></div>';
     return '<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.6;color:#161616">'
@@ -282,10 +295,10 @@
     var LIB={'TLS-1203':'Toulouse 2 décembre (Le 9)','PAR-1209-19':'Paris 9 décembre (Théâtre Clavel)','REN-1209-20':'Rennes 9 décembre (La Comédie de Rennes)','BOR-1210-2030':'Bordeaux 10 décembre (Théâtre Artisse)'};
     var f={ fait:{},
       /* le code n'est créé qu'une fois l'avis donné : 1 place, ligne de l'onglet « Billets cadeaux » lue par la billetterie */
-      ligneCode:(note<=3)?null:[horo,P.c,'1',P.p||'',(P.n||'').toUpperCase(),P.m||'','','0',(TC?'Merci pour l\'avis — spectateur TOUS CHÔMEURS ? '+(LIB[P.s]||P.v)+' — 1 place TOUS CHÔMEURS ? (pour revenir ou à offrir), pas valable pour ON VOUS RAPPELLERA':'Merci pour l\'avis — spectateur OVR '+(LIB[P.s]||P.v)+' — 1 place ON VOUS RAPPELLERA (pour revenir ou à offrir), pas valable pour TOUS CHÔMEURS ?')],
-      ligne:[horo,SPEC,P.v,pseudo,String(note),aime,H,P.s,((P.p||'')+' '+(P.n||'')).trim(),P.m||'',(note<=3?'':P.c),P.m?'envoyé':'pas d\'adresse'],
+      ligneCode:[horo,P.c,'1',P.p||'',(P.n||'').toUpperCase(),P.m||'','','0',(TC?'Merci pour l\'avis — spectateur TOUS CHÔMEURS ? '+(LIB[P.s]||P.v)+' — 1 place TOUS CHÔMEURS ? (pour revenir ou à offrir), pas valable pour ON VOUS RAPPELLERA':'Merci pour l\'avis — spectateur OVR '+(LIB[P.s]||P.v)+' — 1 place ON VOUS RAPPELLERA (pour revenir ou à offrir), pas valable pour TOUS CHÔMEURS ?')],
+      ligne:[horo,SPEC,P.v,pseudo,String(note),aime,H,P.s,((P.p||'')+' '+(P.n||'')).trim(),P.m||'',P.c,P.m?'envoyé':'pas d\'adresse'],
       ligneRH:(note>=4&&!TC)?[horo,P.c+'RH','1',P.p||'',(P.n||'').toUpperCase(),P.m||'','','0','Recommandation entreprise — spectateur OVR '+(LIB[P.s]||P.v)+' ('+note+'/5) — 1 place pour son patron, sa DRH ou une relation']:null,
-      sujet:(note>=4&&!TC)?'Merci pour votre avis — une place à offrir':(note<=3?'Merci pour votre avis':''),
+      sujet:(note>=4&&!TC)?'Merci pour votre avis — une place à offrir':(note<=3?'Merci pour votre avis — un code à offrir':''),
       mail:P.m||'', corps:corpsCode(note) };
     ecrireFile(f);   /* l'avis est sauvegardé sur le téléphone AVANT tout envoi */
     lsSet('ovr-avis-'+H,'1'); lsSet('ovr-avis-note-'+H,String(note));
@@ -294,7 +307,7 @@
       lsSet('ovr-avis-mail-'+H,(r&&r.fait.mailCode&&P.m)?'1':'0');
       merci(!!(r&&r.fait.mailCode&&P.m),note);
       if(!tout){
-        var corpsMailto='Mon avis sur '+SPEC+' ('+P.v+') : '+note+'/5 — '+pseudo+(aime?' — '+aime:'')+(note<=3?'':' — code '+P.c);
+        var corpsMailto='Mon avis sur '+SPEC+' ('+P.v+') : '+note+'/5 — '+pseudo+(aime?' — '+aime:'')+' — code '+P.c;
         g('m-mail').innerHTML='La connexion est mauvaise : votre avis est gardé sur votre téléphone et partira tout seul dès qu\'elle reviendra (laissez cette page ouverte un instant).<br>Pour être sûr, vous pouvez aussi <a href="mailto:contact@onvousrappellera.fr?subject='+encodeURIComponent('Mon avis — ON VOUS RAPPELLERA')+'&body='+encodeURIComponent(corpsMailto)+'">me l\'envoyer par mail</a>.';
       }
     });
