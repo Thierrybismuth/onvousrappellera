@@ -184,7 +184,7 @@
       ['p','e1','e2'].forEach(function(k){ g(k+'-sms').href=L[k].sms; g(k+'-wa').href=L[k].wa; g(k+'-mail').href=L[k].mail; });
       g('p-lien').href=L.lP; g('p-lien').textContent=L.lP.replace('https://','');
       ['m-code','m-promis','m-valable'].forEach(function(i){ g(i).classList.add('hidden'); });
-      g('m-offre').innerHTML='Ce même code peut aussi vous servir à vous : 1 place pour mon autre spectacle, <b>TOUS CHÔMEURS ?</b>, dès qu\'il passera à '+esc(P.v)+'. Il ne vaut qu\'une place : à vous de choisir. Valable jusqu\'au 31 décembre 2027.';
+      g('m-offre').innerHTML='Ce même code peut aussi vous servir à vous : 1 place pour mon autre spectacle, <b>TOUS CHÔMEURS ?</b>, dès qu\'il passera à '+esc(P.v)+'. Il est valable pour une place, à vous de choisir à qui elle ira : pour vous, un ami… ou le patron 😀 Valable jusqu\'au 31 décembre 2027.';
       g('m-offre').className='petit'; g('m-offre').style.marginTop='18px';
       g('m-reco').classList.remove('hidden');
       g('m-offre').parentNode.insertBefore(g('m-offre'),g('m-reco').nextSibling);
@@ -211,7 +211,7 @@
         +'<p>La pièce se joue aussi en entreprise : conventions, séminaires, soirées d\'équipe. Votre patron, votre DRH, ou quelqu\'un qui recrute autour de vous, reçoit une présentation de la pièce et une place offerte pour venir la voir.</p>'
         +'<p>À mon patron ou à ma DRH : <a '+A+' href="'+L.e1.wa+'">par WhatsApp</a> · <a '+A+' href="'+L.e1.mail+'">par mail</a><br>'
         +'À quelqu\'un qui travaille en entreprise : <a '+A+' href="'+L.e2.wa+'">par WhatsApp</a> · <a '+A+' href="'+L.e2.mail+'">par mail</a></p>'
-        +'<p style="margin-top:22px;color:#555;font-size:14px">Ce code '+esc(P.c)+' peut aussi vous servir à vous : 1 place pour mon autre spectacle, <b>TOUS CHÔMEURS ?</b>, dès qu\'il passera à '+esc(P.v)+'. Il ne vaut qu\'une place : à vous de choisir. Valable jusqu\'au 31 décembre 2027.</p>'
+        +'<p style="margin-top:22px;color:#555;font-size:14px">Ce code '+esc(P.c)+' peut aussi vous servir à vous : 1 place pour mon autre spectacle, <b>TOUS CHÔMEURS ?</b>, dès qu\'il passera à '+esc(P.v)+'. Il est valable pour une place, à vous de choisir à qui elle ira : pour vous, un ami… ou le patron 😀 Valable jusqu\'au 31 décembre 2027.</p>'
         +'<p>Encore merci, et à bientôt !</p>'
         +'<p>Thierry Bismuth<br>Auteur de la pièce <b style="color:#d8281f">ON VOUS RAPPELLERA</b></p></div>';
     }
