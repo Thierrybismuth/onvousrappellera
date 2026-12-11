@@ -492,11 +492,18 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
     #avis-bloc .av-diapo{min-height:7.5em;margin-top:.9rem;transition:opacity .5s}
     #avis-bloc .av-q{font-style:italic;font-size:1.02rem;line-height:1.55;color:var(--texte)}
     #avis-bloc .av-a{margin-top:.5rem;font-size:.82rem;color:var(--gris)}
-    #avis-bloc .av-a b{font-weight:600}
+    #avis-bloc .av-note{display:inline-block;font-weight:700;margin-bottom:.55rem;line-height:1.2}
+#avis-bloc .av-note.n4{font-size:1.15rem;color:#2e8b3a}
+#avis-bloc .av-note.n5{font-size:1.45rem;color:#fff;background:#1d6b2c;padding:.3rem .8rem;border-radius:999px}
+#avis-bloc .av-note .av-et{color:#f5b800;letter-spacing:.05em}
+#avis-bloc .av-note.n4 .av-et{font-size:.95em}
+#avis-bloc .av-note.n5 .av-et{color:#ffd23f}
+#avis-bloc .av-vide{color:#d9d9d9}
+#avis-bloc .av-a b{font-weight:600}
     </style>
     <script>
     (function(){
-      var NOTES={3:['C\'est OK','#f08a00'],4:['Bien','#2e8b3a'],5:['Foncez !','#c8913a']}, CLE='ovr-avis-cache-v3';
+      var NOTES={3:['C\'est OK','#f08a00'],4:['Bien','#2e8b3a'],5:['Foncez !','#1d6b2c']}, CLE='ovr-avis-cache-v4';
       var MOIS=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'], DATE_FIXE={'TLS-1203':'2 décembre 2026'};
       function dateSeance(code,horo){ if(DATE_FIXE[code]) return DATE_FIXE[code]; var m=/-(\d\d)(\d\d)/.exec(code||''); if(!m) return ''; var mo=+m[1], j=+m[2], h=/(\d\d)\/(\d\d)\/(\d{4})/.exec(horo||''), an=h?+h[3]:new Date().getFullYear(); if(h && mo>+h[2]) an--; return (mo>=1&&mo<=12&&j>=1&&j<=31)? (j===1?'1er':j)+' '+MOIS[mo-1]+' '+an : ''; }
       function esc(x){return String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
@@ -509,7 +516,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
         document.getElementById('av-nb').textContent='Note moyenne donnée par '+L.length+' spectateurs';
         var d=document.getElementById('av-diapo'), i=0;
         function un(){ if(!T.length){ d.style.display='none'; return; } var a=T[i%T.length], c=NOTES[a.n];
-          d.style.opacity=0; setTimeout(function(){ d.innerHTML='<div class="av-q">« '+esc(a.t)+' »</div><div class="av-a"><b>'+esc(a.p)+'</b> · '+esc(a.v)+(a.d?' · le '+esc(a.d):'')+' · <span style="color:'+c[1]+';font-weight:600">'+a.n+'/5 — '+esc(c[0])+'</span></div>'; d.style.opacity=1; },300); i++; }
+          d.style.opacity=0; setTimeout(function(){ d.innerHTML='<div class="av-note n'+a.n+'"><span class="av-et">'+(a.n===5?'★★★★★':'★★★★<span class="av-vide">★</span>')+'</span> '+a.n+'/5 — '+esc(c[0])+'</div><div class="av-q">« '+esc(a.t)+' »</div><div class="av-a"><b>'+esc(a.p)+'</b> · '+esc(a.v)+(a.d?' · le '+esc(a.d):'')+'</div>'; d.style.opacity=1; },300); i++; }
         un(); if(T.length>1) setInterval(un,6000);
         document.getElementById('avis-bloc').hidden=false;
       }
