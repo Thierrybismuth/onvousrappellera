@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>ON VOUS RAPPELLERA — La comédie du recrutement, jouée chez vous</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --blanc:#f7f4ee; --blanc-pur:#ffffff; --marine:#161616; --accent:#f26b1d; --or:#c8913a; --gris:#6b7280; --gris-clair:#e7e2d8; --texte:#1c1c1c; }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+  body{background:var(--blanc);color:var(--texte);font-family:'Outfit',sans-serif;font-weight:300;line-height:1.7;}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(22px);}to{opacity:1;transform:translateY(0);}}
+  .wrap{max-width:960px;margin:0 auto;padding:0 6%;}
+
+  .hero{padding:56px 0 50px;text-align:center;border-bottom:1px solid var(--gris-clair);}
+  .hero-eyebrow{display:inline-flex;align-items:center;gap:.8rem;font-size:.7rem;font-weight:500;letter-spacing:.25em;text-transform:uppercase;color:var(--accent);margin-bottom:1.6rem;opacity:0;animation:fadeUp .6s .1s forwards;}
+  .hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(2.4rem,6vw,4.4rem);font-weight:700;line-height:1.05;letter-spacing:.02em;color:var(--marine);opacity:0;animation:fadeUp .6s .2s forwards;}
+  .hero h1 em{font-style:italic;color:var(--accent);}
+  .hero .sub{margin:1.8rem auto 0;font-size:1rem;color:var(--gris);max-width:640px;opacity:0;animation:fadeUp .6s .45s forwards;}
+  .badges{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:1.8rem;opacity:0;animation:fadeUp .6s .55s forwards;}
+  .badge{font-size:.72rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--marine);border:1px solid var(--gris-clair);background:var(--blanc-pur);padding:8px 16px;border-radius:2px;}
+
+  .video-box{margin:2.2rem auto 0;position:relative;width:100%;max-width:760px;aspect-ratio:16/9;background:#000;border:1px solid var(--gris-clair);box-shadow:0 14px 40px rgba(22,22,22,.14);opacity:0;animation:fadeUp .6s .35s forwards;}
+  .video-box iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
+
+  section{padding:56px 0;border-bottom:1px solid var(--gris-clair);}
+  .sec-tag{font-size:.68rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--or);margin-bottom:1.2rem;display:block;}
+  h2{font-family:'Cormorant Garamond',serif;font-size:clamp(1.6rem,3vw,2.4rem);font-weight:700;line-height:1.15;margin-bottom:1.4rem;color:var(--marine);}
+  p.lead{color:var(--gris);font-size:.97rem;max-width:680px;margin-bottom:1rem;}
+  p.lead strong{color:var(--texte);font-weight:500;}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:2px;background:var(--gris-clair);margin-top:2rem;}
+  .card{background:var(--blanc-pur);padding:1.8rem;border-top:2px solid transparent;transition:border-color .3s;}
+  .card:hover{border-color:var(--accent);}
+  .card .num{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:700;font-style:italic;color:var(--accent);line-height:1;margin-bottom:.6rem;}
+  .card h3{font-size:.95rem;font-weight:600;margin-bottom:.5rem;color:var(--marine);}
+  .card p{font-size:.86rem;color:var(--gris);line-height:1.7;}
+
+  .quoteband{background:var(--marine);color:#fff;text-align:center;padding:64px 0;border-bottom:none;}
+  .quoteband blockquote{font-family:'Cormorant Garamond',serif;font-size:clamp(1.5rem,3.4vw,2.5rem);font-weight:600;font-style:italic;line-height:1.3;max-width:760px;margin:0 auto;}
+  .quoteband .who{margin-top:1.2rem;font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--or);}
+
+  .galerie{display:grid;align-items:start;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:2rem;}
+  .galerie a{display:block;overflow:hidden;border:1px solid var(--gris-clair);background:var(--blanc-pur);}
+  .galerie img{display:block;width:100%;height:auto;transition:transform .35s ease;}
+  .galerie a:hover img{transform:scale(1.04);}
+  @media(max-width:640px){.galerie{grid-template-columns:1fr;}.galerie img{height:auto;}}
+
+  .perso-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:2rem;}
+  .perso{background:var(--blanc-pur);border:1px solid var(--gris-clair);}
+  .perso img{display:block;width:100%;height:auto;}
+  .perso .pbody{padding:1.4rem 1.5rem 1.6rem;}
+  .perso h3{font-family:'Cormorant Garamond',serif;font-size:1.35rem;font-weight:700;color:var(--marine);margin-bottom:.3rem;}
+  .perso .ptag{font-size:.68rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:.7rem;display:block;}
+  .perso p{font-size:.86rem;color:var(--gris);line-height:1.7;}
+
+  .punchlines{display:grid;grid-auto-flow:column;grid-template-rows:auto;grid-auto-columns:240px;gap:14px;margin-top:1rem;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;-webkit-overflow-scrolling:touch;align-items:start;}
+  .punchlines .punch{scroll-snap-align:start;}
+  /* une seule rangée en diaporama, sur tous les écrans */
+  .punch-nav{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin-top:1.4rem;font-size:.8rem;color:var(--gris);}
+  .punch-nav button{border:1px solid #ccc;background:#fff;width:38px;height:38px;border-radius:50%;font-size:1.1rem;cursor:pointer;color:#161616;}
+  .punch{background:var(--blanc-pur);border-left:3px solid var(--accent);padding:1.5rem 1.6rem;}
+  .punch p{font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-weight:600;font-style:italic;color:var(--marine);line-height:1.35;}
+
+  .reflogos{display:flex;flex-wrap:wrap;gap:14px;margin-top:.8rem;}
+  .reflogo{background:#fff;border:1px solid var(--gris-clair);border-radius:2px;padding:12px 16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:180px;min-height:100px;box-sizing:border-box;}
+  @media(max-width:600px){.reflogo{width:calc(50% - 7px);}}
+  .reflogo img{max-height:46px;max-width:100%;width:auto;height:auto;display:block;}
+  .reflogo span{font-size:.7rem;color:var(--gris);letter-spacing:.04em;text-align:center;}
+  .refs{display:flex;flex-wrap:wrap;gap:10px;margin-top:.7rem;}
+  .reftitre{margin-top:1.6rem;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--gris);}
+  .ref{font-size:.78rem;font-weight:500;letter-spacing:.08em;color:var(--marine);border:1px solid var(--gris-clair);background:var(--blanc-pur);padding:9px 18px;border-radius:2px;}
+
+  .formule{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--gris-clair);margin-top:2rem;}
+  .fcell{background:var(--blanc-pur);padding:2rem;}
+  .fcell .fnum{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:700;font-style:italic;color:var(--accent);line-height:1;margin-bottom:.7rem;}
+  .fcell h3{font-size:1rem;font-weight:600;color:var(--marine);margin-bottom:.6rem;}
+  .fcell p{font-size:.88rem;color:var(--gris);line-height:1.7;}
+  @media(max-width:640px){.formule{grid-template-columns:1fr;}}
+
+  .form-sec{background:var(--blanc-pur);border-bottom:none;}
+  .fgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:720px;margin-top:1.6rem;}
+  .field{display:flex;flex-direction:column;gap:6px;}
+  .field.full{grid-column:1/-1;}
+  label{font-size:.72rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--gris);}
+  input,textarea{background:var(--blanc);border:1px solid var(--gris-clair);color:var(--texte);font-family:'Outfit',sans-serif;font-size:.92rem;font-weight:300;padding:12px 14px;border-radius:2px;outline:none;transition:border-color .25s;width:100%;}
+  input:focus,textarea:focus{border-color:var(--accent);}
+  textarea{min-height:110px;resize:vertical;}
+  .btn{display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:#fff;font-size:.8rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:15px 30px;border:none;border-radius:2px;cursor:pointer;margin-top:1.8rem;transition:background .25s;text-decoration:none;}
+  .btn:hover{background:#d95a10;}
+  .note{font-size:.8rem;color:var(--gris);margin-top:1rem;font-style:italic;}
+
+  .contact-final{padding:50px 0 70px;text-align:center;border-bottom:none;}
+  .contact-final p{color:var(--gris);font-size:.9rem;}
+  .contact-final a{color:var(--texte);text-decoration:none;border-bottom:1px solid var(--accent);}
+  .cta-row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:1.4rem;}
+  .cta-row a{display:inline-flex;align-items:center;gap:8px;background:var(--marine);color:#fff;font-size:.78rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:13px 24px;text-decoration:none;border-radius:2px;border-bottom:none;}
+
+  @media(max-width:640px){.fgrid{grid-template-columns:1fr;}.hero{padding:50px 0 44px;}}
+  .etapes{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--gris-clair);margin-top:2rem;}
+  .etape{background:var(--blanc-pur);padding:1.8rem;}
+  .etape .enum{font-family:'Cormorant Garamond',serif;font-size:1.9rem;font-weight:700;font-style:italic;color:var(--accent);line-height:1.1;margin-bottom:.7rem;}
+  .etape h3{font-size:1rem;font-weight:600;color:var(--marine);margin-bottom:.6rem;}
+  .etape p{font-size:.88rem;color:var(--gris);line-height:1.7;}
+  .cas{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:.9rem;}
+  .cas-item{background:var(--blanc-pur);border:1px solid var(--gris-clair);border-top:3px solid var(--accent);padding:1.5rem;}
+  .cas-logo{height:70px;display:flex;align-items:center;margin-bottom:1rem;}
+  .cas-logo img{max-height:70px;max-width:190px;width:auto;height:auto;display:block;}
+  .cas-item h3{font-size:.98rem;font-weight:600;color:var(--marine);margin-bottom:.2rem;}
+  .cas-ou{font-size:.8rem;color:var(--or);font-weight:500;letter-spacing:.04em;margin-bottom:.6rem;}
+  .cas-quoi{font-size:.86rem;color:var(--gris);line-height:1.6;}
+  .cas-intro{font-size:1.05rem;color:var(--texte);margin:.5rem 0 .2rem;}
+  .cas-intro strong{color:var(--accent);font-weight:700;}
+  .cas-lieu{font-size:.95rem;color:var(--texte);line-height:1.5;margin-bottom:.5rem;}
+  .cas-lieu strong{color:var(--accent);font-weight:700;}
+  .cas-logo-sombre{background:var(--marine);border-radius:4px;padding:6px 12px;width:max-content;}
+  .cas-logo-sombre img{max-height:58px;}
+  @media(max-width:760px){.etapes,.cas{grid-template-columns:1fr;}}
+</style>
+<link rel="canonical" href="https://onvousrappellera.fr/entreprises.html">
+<style id="ovr-large">
+/* Mise en page élargie pour grands écrans (sans effet sur téléphone) */
+.wrap{max-width:1200px}
+.hero .sub,p.lead,.eco,ul.liste{max-width:820px}
+.video-box{max-width:1000px}
+.affiche{max-width:560px}
+.quoteband blockquote{max-width:960px}
+.assur,.combo{max-width:1100px}
+.perso-bio{max-width:1000px}
+</style>
+<style>.video-v{margin:2.2rem auto 0;width:100%;max-width:300px;background:#fff}.video-v video{display:block;width:100%;height:auto;aspect-ratio:9/16;background:#fff;border:1px solid #ddd;box-shadow:0 14px 40px rgba(22,22,22,.14)}</style>
+<style>.vgal{display:flex;gap:16px;align-items:flex-start;margin:2rem auto 0;width:100%}.vg-main{flex:0 0 400px;max-width:400px}.vg-main video{display:block;width:100%;height:auto;aspect-ratio:9/16;background:#fff;border:1px solid #ddd;box-shadow:0 14px 40px rgba(22,22,22,.14)}.vg-grid{flex:1;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}.vg-th{position:relative;aspect-ratio:1/1;padding:0;border:1px solid #ddd;background:#fff center/cover no-repeat;cursor:pointer;box-shadow:0 6px 18px rgba(22,22,22,.12)}.vg-th:after{content:"";position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:#d51e29 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' d='M9 6l10 6-10 6z'/%3E%3C/svg%3E") center/26px no-repeat;box-shadow:0 4px 12px rgba(0,0,0,.25)}.vg-th span{position:absolute;left:0;right:0;bottom:0;padding:6px 8px;background:rgba(255,255,255,.92);color:#161616;font-size:13px;font-weight:600;text-align:left}.vg-box{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;z-index:1000;padding:16px}.vg-box.on{display:flex}.vg-box video{max-height:90vh;max-width:100%;height:auto;background:#000}.vg-x{position:absolute;top:12px;right:16px;width:44px;height:44px;border-radius:50%;border:0;background:#d51e29;color:#fff;font-size:28px;line-height:40px;cursor:pointer}@media(max-width:760px){.vgal{flex-direction:column;align-items:center}.vg-main{flex:none;width:100%}.vg-grid{width:100%;grid-template-columns:repeat(2,1fr)}}.vgal.seule{justify-content:center}</style>
+</head>
+<body>
+<div id="ovr-topmenu" style="background:#fff;text-align:right;padding:8px 16px;font:500 12.5px/1.4 -apple-system,Segoe UI,Roboto,sans-serif;letter-spacing:.02em;border-bottom:1px solid #eee"><a href="/" style="color:#777;text-decoration:none;margin-left:18px">Grand public</a><a href="/entreprises.html" style="color:#161616;font-weight:600;text-decoration:none;margin-left:18px;white-space:nowrap">Conventions d'entreprises</a><a href="/franchise.html" style="color:#777;text-decoration:none;margin-left:18px;white-space:nowrap">Développement d'enseigne</a><a href="/livres.html" style="color:#777;text-decoration:none;margin-left:18px;white-space:nowrap">Les livres</a><a href="/casting.html" style="color:#777;text-decoration:none;margin-left:18px;font-size:10.5px;opacity:.8">Casting</a></div><style id="ovr-topmenu-mobile">@media(max-width:700px){#ovr-topmenu{display:grid!important;grid-template-columns:1fr 1fr;gap:8px;padding:10px 12px!important;text-align:center!important;line-height:1.3!important}#ovr-topmenu a{display:flex;align-items:center;justify-content:center;margin:0!important;white-space:normal!important;padding:9px 6px;border:1px solid #e3e3e3;border-radius:6px;font-size:13.5px!important;opacity:1!important;color:#444!important;min-height:40px;box-sizing:border-box}#ovr-topmenu a[href="/casting.html"]{font-size:12.5px!important}#ovr-topmenu a[style*="font-weight:600"]{color:#161616!important;border-color:#161616;font-weight:700!important}#ovr-topmenu #nlx-btn{grid-column:1/-1;display:block;width:100%;margin:2px 0 0!important;padding:11px 12px;font-size:14px}}</style>
+<div id="site-nav"></div>
+<div id="reco" style="display:none;background:#fff;border-bottom:1px solid #e7e2d8">
+  <div style="max-width:760px;margin:0 auto;padding:22px 18px;font-family:'Outfit',Arial,sans-serif;line-height:1.6;color:#161616">
+    <p style="font-size:1.08rem;font-weight:500"><span id="reco-de"></span> a vu <b style="color:#d8281f">ON VOUS RAPPELLERA</b> au théâtre<span id="reco-note"></span>, et pense que cette pièce mériterait d'être envisagée pour être jouée dans votre entreprise.</p>
+    <p style="margin-top:14px;font-weight:600">Venez d'abord la voir : une place vous est offerte.</p>
+    <p style="margin-top:6px">Votre code : <b id="reco-code" style="font-size:1.25rem;letter-spacing:.1em;color:#d8281f;border:2px dashed #d8281f;padding:4px 10px;border-radius:5px"></b></p>
+    <p style="margin-top:10px"><a id="reco-lien" href="/" style="color:#d8281f;font-weight:600;text-decoration:underline">Je réserve ma place (ville et date au choix) →</a></p>
+    <p style="margin-top:16px;font-weight:600">Ou parlons-en directement :</p>
+    <p style="margin-top:4px"><a href="tel:0610703090" style="color:#161616;text-decoration:underline">06 10 70 30 90</a> · <a href="mailto:bismuththierry@gmail.com" style="color:#161616;text-decoration:underline">bismuththierry@gmail.com</a> · <a href="#contact-ent" style="color:#161616;text-decoration:underline">le formulaire en bas de page</a></p>
+    <p style="margin-top:6px;font-size:.88rem;color:#6b7280">Thierry Bismuth, auteur de la pièce</p>
+  </div>
+</div>
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-eyebrow">Spectacle · Formation · Recrutement</div>
+    <h1>ON VOUS<br><em>RAPPELLERA</em></h1>
+    <p class="sub">La comédie satirique du recrutement, jouée <strong>chez vous</strong> — en convention de franchise, en séminaire ou au siège — pour vos franchisés, vos équipes RH et vos managers. Une heure de rires… suivie d'une heure de vérités.</p>
+    <div class="badges">
+      <span class="badge">Festival OFF d'Avignon 2022</span>
+      <span class="badge">Tournée · 15 villes</span>
+      <span class="badge">Salles pleines</span>
+      <span class="badge">Écrite par un pro du recrutement</span>
+    </div>
+    <a class="btn" href="brochure-ovr.html" target="_blank" rel="noopener" style="font-size:.72rem;padding:12px 22px;">📄 Je consulte la brochure de présentation</a>
+    <a class="btn" href="assets/ovr/flyer-on-vous-rappellera-A6.pdf?v=7" target="_blank" rel="noopener" style="font-size:.72rem;padding:12px 22px;">🖨️ Imprimer le flyer</a>
+    <p style="margin:14px 0 0;font-size:.85rem;">À télécharger : <a href="assets/ovr/brochure-on-vous-rappellera.pdf?v=20261209" target="_blank" rel="noopener" style="text-decoration:underline">la brochure (PDF, 4 pages)</a> · <a href="assets/ovr/flyer-on-vous-rappellera-A6.pdf?v=7" target="_blank" rel="noopener" style="text-decoration:underline">le flyer (PDF)</a></p>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <span class="sec-tag">Le concept</span>
+    <h2>Une formation dissimulée derrière une comédie</h2>
+    <p class="lead" style="text-align:justify;hyphens:auto"><strong>Pascal</strong> est manager chez ODYSSÉE BUREAUTIQUE, une PME comme il en existe des milliers. Il a besoin de recruter, et il va faire toutes les erreurs possibles. <strong>Delphine</strong>, la DRH, fait de son mieux pour compenser autant qu'elle peut. <strong>Johana</strong>, infirmière en reconversion, nous fait découvrir l'entreprise et son processus d'intégration de l'intérieur. <strong>Julia</strong>, la candidate idéale (sur le papier), nous rappelle que les meilleurs candidats sont rarement les meilleurs collaborateurs. <strong>Dominique</strong> est un candidat parfait, mais trop vieux pour le poste. Alors que <strong>Danielle</strong>, la psy, nous permet d'entendre ce que les collaborateurs n'osent pas se dire les uns aux autres. Écrite par un professionnel qui a dirigé un cabinet de recrutement pendant 15 ans, la pièce met en scène <strong>ODYSSÉE BUREAUTIQUE</strong>. En 14 scènes, tout le processus de recrutement y passe — la fiche de poste, l'annonce, l'entretien, l'onboarding, le closing. <strong>Tout est exagéré, mais tout est vrai.</strong> C'est ce qui explique son parcours : créée au Festival OFF d'Avignon en 2022, la pièce a ensuite tourné dans 15 villes de France devant des salles pleines de DRH, de recruteurs et de managers qui riaient d'autant plus fort qu'ils se reconnaissaient à chaque réplique.</p>
+    <div class="vgal" id="vgal" aria-label="Vidéos de la pièce">
+      <div class="vg-main" id="vg-main"></div>
+      <div class="vg-grid" id="vg-grid"></div>
+    </div>
+    <div class="vg-box" id="vg-box" role="dialog" aria-modal="true" aria-label="Lecture de la vidéo"><button class="vg-x" type="button" aria-label="Fermer">&times;</button><video controls playsinline preload="none"></video></div>
+    <script>
+    /* Galerie vidéo — la 1re s'affiche en grand, les suivantes en vignettes. Pour en ajouter une : une ligne de plus, dans l'ordre d'affichage */
+    var VIDEOS=[
+      {src:"/assets/video/ovr-teaser-2026-officiel.mp4?v=20261119", poster:"/assets/video/ovr-teaser-2026-officiel.jpg?v=20261119", titre:"Teaser ON VOUS RAPPELLERA"},
+      {src:"/assets/video/promo/v23-karting-ou-karaoke.mp4?v=20261108", poster:"/assets/video/promo/v23-karting-ou-karaoke.jpg?v=3", titre:"Karting ou karaoké ?", des:"2026-11-22T08:30:00+01:00"},
+      {src:"/assets/video/promo/v07-sur-scene.mp4?v=20261108", poster:"/assets/video/promo/v07-sur-scene.jpg", titre:"Montez sur scène", des:"2026-11-04T08:30:00+01:00"},
+      {src:"/assets/video/promo/v08-formation-cachee.mp4?v=20261108", poster:"/assets/video/promo/v08-formation-cachee.jpg", titre:"Une formation cachée", des:"2026-10-29T08:30:00+01:00"},
+      {src:"/assets/video/promo/v10-convention.mp4?v=20261108", poster:"/assets/video/promo/v10-convention.jpg", titre:"Votre convention", des:"2026-10-23T08:30:00+02:00"},
+      {src:"/assets/video/promo/v02-palmares.mp4?v=20261108", poster:"/assets/video/promo/v02-palmares.jpg", titre:"Le palmarès", des:"2026-10-17T08:30:00+02:00"}
+    ];
+    /* Toutes les vidéos de la page visibles d emblée (19/10) */
+    (function(){
+      var main=document.getElementById('vg-main'), grid=document.getElementById('vg-grid'), box=document.getElementById('vg-box'), lv=box.querySelector('video');
+      var v0=VIDEOS[0];
+      main.innerHTML='<video controls playsinline preload="metadata" poster="'+v0.poster+'" title="'+v0.titre+'"><source src="'+v0.src+'" type="video/mp4">Votre navigateur ne lit pas cette vidéo : <a href="'+v0.src+'">ouvrir la vidéo</a>.</video>';
+      VIDEOS.slice(1).forEach(function(v){
+        var b=document.createElement('button'); b.type='button'; b.className='vg-th';
+        b.style.backgroundImage='url('+v.poster+')'; b.setAttribute('aria-label','Voir la vidéo : '+v.titre);
+        b.innerHTML='<span>'+v.titre+'</span>';
+        b.addEventListener('click',function(){ main.querySelector('video').pause(); lv.poster=v.poster; lv.src=v.src; box.classList.add('on'); var pr=lv.play(); if(pr&&pr.catch) pr.catch(function(){}); });
+        grid.appendChild(b);
+      });
+      if(VIDEOS.length<2){ grid.style.display='none'; document.getElementById('vgal').classList.add('seule'); }
+      function fermer(){ lv.pause(); lv.removeAttribute('src'); lv.load(); box.classList.remove('on'); }
+      box.querySelector('.vg-x').addEventListener('click',fermer);
+      box.addEventListener('click',function(e){ if(e.target===box) fermer(); });
+      document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&box.classList.contains('on')) fermer(); });
+    })();
+    </script>
+  </div>
+</section>
+
+<section id="cas-ecole">
+  <div class="wrap">
+    <span class="sec-tag">Cas d'école</span>
+    <p class="reftitre">Ils l'ont fait</p>
+    <p class="cas-intro">La pièce se joue <strong>dans toutes les conditions</strong>.</p>
+    <div class="cas">
+      <div class="cas-item">
+        <div class="cas-logo"><img src="assets/logos/laposte.svg" alt="La Poste" loading="lazy"></div>
+        <h3>La Poste</h3>
+        <p class="cas-lieu">Pièce jouée <strong>dans un restaurant</strong></p>
+      </div>
+      <div class="cas-item">
+        <div class="cas-logo"><img src="assets/logos/fff.svg" alt="Fédération Française de la Franchise" loading="lazy"></div>
+        <h3>Salon de la Franchise</h3>
+        <p class="cas-lieu">Jouée <strong>sur une estrade</strong></p>
+      </div>
+      <div class="cas-item">
+        <div class="cas-logo cas-logo-sombre"><img src="assets/logos/salon-agricultures-provence.png" alt="Salon des Agricultures de Provence" loading="lazy"></div>
+        <h3>Salon de l'agriculture — Marseille</h3>
+        <p class="cas-lieu">Jouée <strong>en extérieur</strong></p>
+      </div>
+      <div class="cas-item">
+        <div class="cas-logo"><img src="assets/logos/ladresse.png" alt="L'Adresse Immobilier" loading="lazy"></div>
+        <h3>Réseau L'Adresse Immobilier</h3>
+        <p class="cas-lieu">Convention nationale, <strong>en Sicile</strong></p>
+        <p class="cas-quoi">La pièce · la conférence · le livre remis à chaque participant</p>
+      </div>
+      <div class="cas-item">
+        <div class="cas-logo"><img src="assets/logos/saint-gobain.png" alt="Saint-Gobain" loading="lazy"></div>
+        <h3>Saint-Gobain</h3>
+        <p class="cas-lieu">La pièce + <strong>un jeu de société</strong></p>
+      </div>
+      <div class="cas-item">
+        <div class="cas-logo"><img src="assets/logos/babychou.png" alt="Babychou Services" loading="lazy"></div>
+        <h3>Babychou Services</h3>
+        <p class="cas-lieu">Convention nationale <strong>au théâtre</strong> des Trois Baudets, à Paris</p>
+        <p class="cas-quoi">La pièce · les parties de jeu</p>
+      </div>
+      <div class="cas-item">
+        <div class="cas-logo"><img src="assets/logos/univ-evry.png" alt="Université d'Évry" loading="lazy"></div>
+        <h3>Université d'Évry</h3>
+        <p class="cas-lieu"><strong>En amphi</strong>, devant les étudiants</p>
+      </div>
+      <div class="cas-item">
+        <div class="cas-logo"><img src="assets/logos/orange.svg" alt="Orange" loading="lazy"></div>
+        <h3>Orange</h3>
+        <p class="cas-lieu"><strong>En réunion régionale</strong></p>
+      </div>
+      <div class="cas-item">
+        <div class="cas-logo"><img src="assets/logos/groupe-bernard.png" alt="Groupe Bernard" loading="lazy"></div>
+        <h3>Groupe Bernard Automobile</h3>
+        <p class="cas-lieu"><strong>En concession</strong></p>
+      </div>
+      <div class="cas-item">
+        <div class="cas-logo"><img src="assets/logos/cci-aura.png" alt="CCI Auvergne-Rhône-Alpes" loading="lazy"></div>
+        <h3>CCI Rhône-Alpes</h3>
+        <p class="cas-lieu"><strong>En assemblée générale</strong></p>
+      </div>
+    </div>
+    <p class="reftitre" style="margin-top:1.8rem;">Elle a aussi été jouée chez</p>
+    <div class="reflogos">
+      <div class="reflogo"><img src="assets/logos/slb.svg" alt="Schlumberger (SLB)" loading="lazy"><span>Schlumberger</span></div>
+      <div class="reflogo"><img src="assets/logos/safran.png" alt="Safran" loading="lazy"></div>
+      <div class="reflogo"><img src="assets/logos/hubbard.svg" alt="Hubbard" loading="lazy"></div>
+      <div class="reflogo"><img src="assets/logos/veolia.svg" alt="Veolia" loading="lazy"></div>
+    </div>
+    <p class="reftitre">Fédérations, CCI, ANDRH et salons professionnels</p>
+    <div class="reflogos">
+      <div class="reflogo"><img src="assets/logos/fff.svg" alt="Fédération Française de la Franchise" loading="lazy"><span>Bordeaux</span></div>
+      <div class="reflogo"><img src="assets/logos/cci-nord-isere.jpg" alt="CCI Nord-Isère" loading="lazy"><span>Bourgoin-Jallieu</span></div>
+      <div class="reflogo"><img src="assets/logos/andrh.svg" alt="ANDRH" loading="lazy"><span>10 groupes locaux</span></div>
+      <div class="reflogo"><img src="assets/logos/entreprendre-dans-l-ouest.png" alt="Salon de l'Entrepreneur Rennes" loading="lazy"><span>Salon de l'Entrepreneur — Rennes</span></div>
+      <div class="reflogo"><img src="assets/logos/forum-toulouse-technologies.svg" alt="Forum Toulouse Technologies" loading="lazy"><span>Forum Toulouse Technologies</span></div>
+      <div class="reflogo"><img src="assets/logos/sepem.png" alt="SEPEM Industries" loading="lazy"><span>Toulouse</span></div>
+    </div>
+    <div class="refs">
+      <span class="ref">ANDRH Paris</span>
+      <span class="ref">ANDRH Lille</span>
+      <span class="ref">ANDRH Rennes</span>
+      <span class="ref">ANDRH Nantes</span>
+      <span class="ref">ANDRH Saint-Brieuc</span>
+      <span class="ref">ANDRH Reims</span>
+      <span class="ref">ANDRH Metz</span>
+      <span class="ref">ANDRH Épernay</span>
+      <span class="ref">ANDRH Montpellier</span>
+      <span class="ref">ANDRH du Loiret</span>
+      <span class="ref">Syndicat viticole — Épernay</span>
+    </div>
+    <p class="lead" style="margin-top:1.8rem;"><strong>Tout est paramétrable</strong> selon l'état d'esprit de votre événement, vos attentes, votre temps et votre budget.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="sec-tag">Les répliques qu'on ne quitte plus</span>
+    <h2>Derrière chaque phrase anodine, matière à enseignement ou réflexion pour vos équipes, franchisés et managers</h2>
+    <div class="punch-nav"><span>Faites défiler →</span><button type="button" aria-label="Précédent" onclick="document.getElementById('punchs').scrollBy({left:-280,behavior:'smooth'})">‹</button><button type="button" aria-label="Suivant" onclick="document.getElementById('punchs').scrollBy({left:280,behavior:'smooth'})">›</button></div>
+    <div class="punchlines" id="punchs">
+      <div class="punch"><p>« Le seul truc à peu près vrai dans mon CV, c'est mon numéro de portable. »</p><span style="display:block;margin-top:.7rem;font-family:'Outfit',sans-serif;font-size:.68rem;font-weight:500;font-style:normal;letter-spacing:.16em;text-transform:uppercase;color:var(--or);">Julien, le candidat</span></div>
+      <div class="punch"><img src="assets/ovr/b2b26v8-q02.jpg" alt="ON VOUS RAPPELLERA sur scène" loading="lazy" style="width:100%;height:auto;margin-bottom:1rem;"><p>« C'est la peur de perdre qui vous empêche de gagner. »</p><span style="display:block;margin-top:.7rem;font-family:'Outfit',sans-serif;font-size:.68rem;font-weight:500;font-style:normal;letter-spacing:.16em;text-transform:uppercase;color:var(--or);">Julien, le candidat</span></div>
+      <div class="punch"><img src="assets/ovr/b2b26v8-julien3.jpg" alt="ON VOUS RAPPELLERA sur scène" loading="lazy" style="width:100%;height:auto;margin-bottom:1rem;"><p>« Vous avez tellement peur de vous tromper dans votre recrutement que vous ne recrutez personne. »</p><span style="display:block;margin-top:.7rem;font-family:'Outfit',sans-serif;font-size:.68rem;font-weight:500;font-style:normal;letter-spacing:.16em;text-transform:uppercase;color:var(--or);">Julien, le candidat</span></div>
+      <div class="punch"><img src="assets/ovr/scene-62.jpg" alt="ON VOUS RAPPELLERA sur scène" loading="lazy" style="width:100%;height:auto;margin-bottom:1rem;"><p>« — Et ça vous tente ? Pourquoi ? — Je suis en fin de droit. J'ai faim. — Eh ben voilà ! Un moment de franche sincérité ! »</p><span style="display:block;margin-top:.7rem;font-family:'Outfit',sans-serif;font-size:.68rem;font-weight:500;font-style:normal;letter-spacing:.16em;text-transform:uppercase;color:var(--or);">Julien &amp; Delphine</span></div>
+      <div class="punch"><img src="assets/ovr/b2b26v8-q05.jpg" alt="ON VOUS RAPPELLERA sur scène" loading="lazy" style="width:100%;height:auto;margin-bottom:1rem;"><p>« Pourquoi quelqu'un qui ferait la même chose ailleurs viendrait chez nous ? POURQUOI NOUS ? C'est ça, la vraie question ! »</p><span style="display:block;margin-top:.7rem;font-family:'Outfit',sans-serif;font-size:.68rem;font-weight:500;font-style:normal;letter-spacing:.16em;text-transform:uppercase;color:var(--or);">Delphine, la RH</span></div>
+      <div class="punch"><img src="assets/ovr/b2b26v8-q06.jpg" alt="ON VOUS RAPPELLERA sur scène" loading="lazy" style="width:100%;height:auto;margin-bottom:1rem;"><p>« Les candidats ne croient plus aux belles promesses. C'est comme en amour : on veut des preuves ! »</p><span style="display:block;margin-top:.7rem;font-family:'Outfit',sans-serif;font-size:.68rem;font-weight:500;font-style:normal;letter-spacing:.16em;text-transform:uppercase;color:var(--or);">Delphine, la RH</span></div>
+      <div class="punch"><img src="assets/ovr/b2b26v8-q07.jpg" alt="ON VOUS RAPPELLERA sur scène" loading="lazy" style="width:100%;height:auto;margin-bottom:1rem;"><p>« Notre turn-over ressemble à une élection russe. »</p><span style="display:block;margin-top:.7rem;font-family:'Outfit',sans-serif;font-size:.68rem;font-weight:500;font-style:normal;letter-spacing:.16em;text-transform:uppercase;color:var(--or);">Delphine, la RH</span></div>
+      <div class="punch"><img src="assets/ovr/b2b26v10-q08.jpg" alt="ON VOUS RAPPELLERA sur scène" loading="lazy" style="width:100%;height:auto;margin-bottom:1rem;"><p>« Ne m'appelle pas DRH. C'est mon métier, ce n'est pas moi. »</p><span style="display:block;margin-top:.7rem;font-family:'Outfit',sans-serif;font-size:.68rem;font-weight:500;font-style:normal;letter-spacing:.16em;text-transform:uppercase;color:var(--or);">Delphine, la RH</span></div>
+      <div class="punch"><img src="assets/ovr/b2b26v8-q09.jpg" alt="ON VOUS RAPPELLERA sur scène" loading="lazy" style="width:100%;height:auto;margin-bottom:1rem;"><p>« — Donc, on recrute les meilleurs menteurs ? — Disons qu'on recrute ceux qui savent le mieux séduire. »</p><span style="display:block;margin-top:.7rem;font-family:'Outfit',sans-serif;font-size:.68rem;font-weight:500;font-style:normal;letter-spacing:.16em;text-transform:uppercase;color:var(--or);">Johana &amp; Pascal</span></div>
+      <div class="punch"><img src="assets/ovr/b2b26v8-q10.jpg" alt="ON VOUS RAPPELLERA sur scène" loading="lazy" style="width:100%;height:auto;margin-bottom:1rem;"><p>« C'est tout un métier de dire bonjour. Votre bonjour n'était PAS vendeur. »</p><span style="display:block;margin-top:.7rem;font-family:'Outfit',sans-serif;font-size:.68rem;font-weight:500;font-style:normal;letter-spacing:.16em;text-transform:uppercase;color:var(--or);">Dominique, le senior</span></div>
+      <div class="punch"><img src="assets/ovr/b2b26v8-q11.jpg" alt="ON VOUS RAPPELLERA sur scène" loading="lazy" style="width:100%;height:auto;margin-bottom:1rem;"><p>« Dans une équipe, les vieux lions sont aussi utiles que les jeunes loups. »</p><span style="display:block;margin-top:.7rem;font-family:'Outfit',sans-serif;font-size:.68rem;font-weight:500;font-style:normal;letter-spacing:.16em;text-transform:uppercase;color:var(--or);">Dominique, le senior</span></div>
+      <div class="punch"><img src="assets/ovr/b2b26v8-q12.jpg" alt="ON VOUS RAPPELLERA sur scène" loading="lazy" style="width:100%;height:auto;margin-bottom:1rem;"><p>« L'entreprise, c'est un théâtre. Ce n'est pas parce que tout n'est pas vrai, que tout est faux. »</p><span style="display:block;margin-top:.7rem;font-family:'Outfit',sans-serif;font-size:.68rem;font-weight:500;font-style:normal;letter-spacing:.16em;text-transform:uppercase;color:var(--or);">Dominique, le senior</span></div>
+      <div class="punch"><img src="assets/ovr/b2b26v8-q13.jpg" alt="ON VOUS RAPPELLERA sur scène" loading="lazy" style="width:100%;height:auto;margin-bottom:1rem;"><p>« On n'a jamais gagné une partie de cartes en renversant la table. »</p><span style="display:block;margin-top:.7rem;font-family:'Outfit',sans-serif;font-size:.68rem;font-weight:500;font-style:normal;letter-spacing:.16em;text-transform:uppercase;color:var(--or);">Dominique, le senior</span></div>
+      <div class="punch"><img src="assets/ovr/b2b26v8-q14.jpg" alt="ON VOUS RAPPELLERA sur scène" loading="lazy" style="width:100%;height:auto;margin-bottom:1rem;"><p>« Ce n'est pas ma date de naissance qui vous intéresse, c'est mon âge, non ? »</p><span style="display:block;margin-top:.7rem;font-family:'Outfit',sans-serif;font-size:.68rem;font-weight:500;font-style:normal;letter-spacing:.16em;text-transform:uppercase;color:var(--or);">Dominique, le senior</span></div>
+      <div class="punch"><img src="assets/ovr/b2b26v8-q15.jpg" alt="ON VOUS RAPPELLERA sur scène" loading="lazy" style="width:100%;height:auto;margin-bottom:1rem;"><p>« Candidat, ce n'est pas un métier. Recruteur, ça l'est. »</p><span style="display:block;margin-top:.7rem;font-family:'Outfit',sans-serif;font-size:.68rem;font-weight:500;font-style:normal;letter-spacing:.16em;text-transform:uppercase;color:var(--or);">Daniel, le psy</span></div>
+      <div class="punch"><img src="assets/ovr/b2b26v8-daniel2.jpg" alt="ON VOUS RAPPELLERA sur scène" loading="lazy" style="width:100%;height:auto;margin-bottom:1rem;"><p>« Ne pas avoir de recul, c'est très utile pour un canon. C'est moins efficace pour un patron. »</p><span style="display:block;margin-top:.7rem;font-family:'Outfit',sans-serif;font-size:.68rem;font-weight:500;font-style:normal;letter-spacing:.16em;text-transform:uppercase;color:var(--or);">Daniel, le psy</span></div>
+      <div class="punch"><img src="assets/ovr/b2b26v8-q16.jpg" alt="ON VOUS RAPPELLERA sur scène" loading="lazy" style="width:100%;height:auto;margin-bottom:1rem;"><p>« Il y a une sacrée différence entre un patron et un leader. »</p><span style="display:block;margin-top:.7rem;font-family:'Outfit',sans-serif;font-size:.68rem;font-weight:500;font-style:normal;letter-spacing:.16em;text-transform:uppercase;color:var(--or);">Johana</span></div>
+      <div class="punch"><img src="assets/ovr/scene-82.jpg" alt="ON VOUS RAPPELLERA sur scène" loading="lazy" style="width:100%;height:auto;margin-bottom:1rem;"><p>« Arrêtez de chercher des gens passionnés par votre boîte. Cherchez ce qui les passionne et alimentez-le. »</p><span style="display:block;margin-top:.7rem;font-family:'Outfit',sans-serif;font-size:.68rem;font-weight:500;font-style:normal;letter-spacing:.16em;text-transform:uppercase;color:var(--or);">Le pitch final</span></div>
+      <div class="punch"><img src="assets/ovr/scene-46.jpg" alt="ON VOUS RAPPELLERA sur scène" loading="lazy" style="width:100%;height:auto;margin-bottom:1rem;"><p>« Ne m'appelle pas candidat. Partenaire, ça me va. »</p><span style="display:block;margin-top:.7rem;font-family:'Outfit',sans-serif;font-size:.68rem;font-weight:500;font-style:normal;letter-spacing:.16em;text-transform:uppercase;color:var(--or);">Le pitch final</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="sec-tag">Pour qui</span>
+    <p class="lead" style="margin-top:1.8rem;">Elle s'adresse aux <strong>réseaux de franchise</strong> (convention annuelle, formation des franchisés au recrutement), aux <strong>grandes entreprises</strong> (équipes RH + managers opérationnels ensemble dans la salle), aux <strong>fédérations et associations professionnelles</strong>, et à vos <strong>séminaires</strong> — partout en France.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="sec-tag">La formule entreprise</span>
+    <h2>1h15 de spectacle</h2>
+    <div class="formule">
+      <div class="fcell">
+        <div class="fnum">1h15</div>
+        <h3>de rire</h3>
+        <p>De la fiche de poste à l'intégration, ODYSSÉE BUREAUTIQUE vous montre le pire et le meilleur du recrutement. 14 scènes. 14 étapes. 14 enseignements.</p>
+      </div>
+      <div class="fcell">
+        <div class="fnum">+10 min</div>
+        <h3>On tombe les costumes</h3>
+        <p>À l'issue de la représentation, les comédiens quittent leurs personnages et débriefent dix minutes avec la salle : ce qu'on vient de voir, ce que ça dit de vos propres recrutements, les questions du public. Compris dans l'intervention.</p>
+      </div>
+    </div>
+    <div style="background:var(--blanc-pur);border-left:3px solid var(--accent);padding:1.8rem 2rem;margin-top:2px;">
+      <h3 style="font-size:1rem;font-weight:600;color:var(--marine);margin-bottom:.6rem;">Et si vous, votre dirigeant ou un membre de votre équipe montiez sur scène ?</h3>
+      <p style="font-size:.88rem;color:var(--gris);line-height:1.7;">Sur simple demande, nous personnalisons la pièce à votre entreprise : vos postes, votre marché, vos codes, votre vocabulaire. Et si vous le souhaitez, <strong>un rôle est prévu pour vous dans la pièce</strong> : celui du présentateur de la scène finale, aux côtés des comédiens. Vous, ou l'un de vos collaborateurs. Une séance de répétition d'une heure avec la troupe, sur place ou en visio, suffit pour endosser le rôle.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="sec-tag">Tarifs</span>
+    <h2>Simple et transparent</h2>
+    <div class="grid">
+      <div class="card">
+        <div class="num">3 000 € HT</div>
+        <h3>L'intervention</h3>
+        <p><strong>1h15 de pièce, puis 10 minutes de débrief</strong> avec les comédiens. Si vous voulez simplement sourire de ces sujets sans trop les approfondir, ou les intégrer à une occasion 100 % festive.</p>
+        <p style="margin-top:1rem"><strong>Déplacement.</strong> Nos troupes résident dans six villes : Paris, Rennes, Nantes, Montpellier, Marseille et Lyon. Dans l'une de ces agglomérations, aucun frais. Ailleurs, une troupe se déplace pour un forfait de <strong>100 € par comédien, soit 500 €</strong>, transport et hébergement éventuel compris.</p>
+      </div>
+      <div class="card">
+        <div class="num">+ 1 000 € HT</div>
+        <h3>Option 1 · Conférence-débat, 60 minutes</h3>
+        <p>Animée par <strong>Thierry Bismuth</strong>, auteur de la pièce, juste après la représentation, <strong>sur un thème au choix</strong> parmi ceux que soulève la pièce : <strong>le recrutement, le management toxique, le choc des générations, le rapport au travail et la quête de sens, l'entrepreneuriat, l'IA dans le recrutement et dans l'entreprise, l'intégration des nouveaux collaborateurs, la fidélisation, la place des seniors</strong>.</p>
+      </div>
+      <div class="card">
+        <div class="num">15 € HT / personne</div>
+        <h3>Option 2 · Le livre offert à chaque participant</h3>
+        <p>Pour chaque participant : <strong>le livre « Recruter est un jeu d'enfant »</strong> + <strong>un écocup souvenir</strong> + <strong>un magnet</strong> + <strong>une affiche du spectacle</strong>. Le livre réunit le texte de la pièce, ses enseignements et <strong>les 30 conseils essentiels</strong> pour réussir un recrutement quand on est opérationnel. <strong>15 € HT par personne.</strong></p>
+        <img src="images/livre/livre-trembler.jpg" alt="Le livre Recruter est un jeu d'enfant" loading="lazy" style="width:100%;height:200px;object-fit:cover;object-position:center 20%;margin-top:1rem;">
+        <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:6px;">
+          <img src="images/livre/livre-cafe-1.jpg" alt="Le livre en situation" loading="lazy" style="width:100%;height:70px;object-fit:cover;">
+          <img src="images/livre/livre-cafe-2.jpg" alt="Le livre en situation" loading="lazy" style="width:100%;height:70px;object-fit:cover;">
+          <img src="images/livre/livre-coeur.jpg" alt="Le livre en situation" loading="lazy" style="width:100%;height:70px;object-fit:cover;">
+          <img src="images/livre/livre-hasard.jpg" alt="Le livre en situation" loading="lazy" style="width:100%;height:70px;object-fit:cover;">
+          <img src="images/livre/livre-pile.jpg" alt="Le livre en situation" loading="lazy" style="width:100%;height:70px;object-fit:cover;">
+        </div>
+      </div>
+<div class="card">
+        <div class="num">+ 1 000 € HT</div>
+        <h3>Option 3 · Le jeu « Recruter est un jeu d'enfant », 60 minutes</h3>
+        <p>Le jeu <strong>« On vous rappellera — Recruter est un jeu d'enfant »</strong>, animé par les comédiens de la troupe <strong>par groupes de 8</strong>. Chaque participant repart avec <strong>sa fiche de poste clé en main</strong>, à utiliser pour ses prochains entretiens.</p>
+        <img src="assets/ovr/jeu-ovr.jpg" alt="Le jeu On vous rappellera — Recruter est un jeu d'enfant" loading="lazy" style="width:100%;height:auto;display:block;margin-top:1rem;">
+      </div>
+          </div>
+    <p class="note"><strong>Formule complète (pièce + conférence + jeu) : environ 3h.</strong></p>
+    <p class="note">Les tarifs de la pièce, de la conférence et du jeu ne dépendent pas du nombre de spectateurs.</p>
+  </div>
+</section>
+
+<section class="form-sec" id="contact-ent">
+  <div class="wrap">
+    <span class="sec-tag">Parlons de votre événement</span>
+    <h2>Ma troupe locale est-elle disponible à ma date&nbsp;?</h2>
+    <p class="lead">Dites-nous en deux lignes votre contexte (convention, séminaire, formation RH, événement réseau…) et nous revenons vers vous avec une proposition adaptée.</p>
+    <form action="https://formsubmit.co/bismuththierry@gmail.com" method="POST">
+      <input type="hidden" name="_subject" value="Demande OVR Entreprises — onvousrappellera.fr">
+      <input type="hidden" name="_captcha" value="false">
+      <div class="fgrid">
+        <div class="field"><label for="nom">Nom</label><input id="nom" name="nom" type="text" required></div>
+        <div class="field"><label for="societe">Entreprise / Réseau</label><input id="societe" name="societe" type="text" required></div>
+        <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" required></div>
+        <div class="field"><label for="tel">Téléphone</label><input id="tel" name="telephone" type="tel"></div>
+        <div class="field full"><label for="contact_ovr">Mon contact chez OVR <span style="font-weight:300;color:var(--gris);">(facultatif)</span></label><span style="font-size:.8rem;color:var(--gris);margin-top:-4px;">Si vous êtes en contact avec un membre de la troupe, indiquez-le ici : on le prévient tout de suite 🙂</span><input id="contact_ovr" name="contact_chez_OVR" type="text"></div>
+        <div class="field full"><label for="date_evt">Date de mon événement</label><span style="font-size:.8rem;color:var(--gris);margin-top:-4px;">Si vous ne savez pas encore exactement, indiquez simplement les dates envisagées ou la période. Nous vous indiquerons les possibilités en retour.</span><input id="date_evt" name="date_evenement" type="text"></div>
+        <div class="field full"><label for="msg">Votre projet</label><textarea id="msg" name="message" placeholder="Convention de 200 franchisés en novembre, séminaire RH, formation des managers au recrutement…"></textarea></div>
+      </div>
+      <button class="btn" type="submit">Envoyer ma demande →</button>
+    </form>
+    <p class="note">Réponse sous 24h, avec une proposition adaptée à votre format et à votre lieu.</p>
+    <div style="margin-top:2.4rem;padding:1.8rem 2rem;background:var(--blanc-pur);border:2px solid var(--accent);text-align:center;">
+      <p style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:700;font-style:italic;color:var(--marine);margin-bottom:.5rem;">Votre décision est déjà prise ?</p>
+      <p style="font-size:.9rem;color:var(--gris);margin-bottom:1.4rem;">Choisissez votre date, vos options, et réservez la troupe en deux minutes.</p>
+      <a href="ovr-commande.html" style="display:inline-block;background:var(--accent);color:#fff;font-family:'Outfit',sans-serif;font-size:.95rem;font-weight:500;letter-spacing:.04em;padding:16px 34px;text-decoration:none;">C'est décidé, je réserve une date →</a>
+      <p style="font-size:.78rem;color:var(--gris);margin-top:1rem;">Acompte de 1 000 € HT à la réservation, déduit du solde.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="contact-final">
+  <div class="wrap">
+    <p><strong>Thierry Bismuth</strong> — auteur et comédien de ON VOUS RAPPELLERA</p>
+    <p><a href="mailto:bismuththierry@gmail.com">bismuththierry@gmail.com</a> · <a href="tel:0610703090">06 10 70 30 90</a></p>
+    <div class="cta-row">
+      <a href="tel:0610703090" target="_top">📞 Appel</a>
+      <a href="sms:0610703090" target="_top">💬 SMS</a>
+      <a href="mailto:bismuththierry@gmail.com" target="_top">✉️ Mail</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){ /* Recommandation d'un spectateur : ?reco=CODE&de=Prénom&n=note */
+  try{
+    var q=new URLSearchParams(location.search), code=(q.get('reco')||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+    if(!code) return;
+    var de=(q.get('de')||'').replace(/[<>"&]/g,'').slice(0,30)||'Un de vos collaborateurs', n=parseInt(q.get('n')||'',10);
+    document.getElementById('reco-de').textContent=de;
+    if(n===4||n===5) document.getElementById('reco-note').textContent=', lui a donné '+n+'/5';
+    document.getElementById('reco-code').textContent=code;
+    document.getElementById('reco-lien').href='/?code='+encodeURIComponent(code);
+    document.getElementById('reco').style.display='';
+    var f=document.querySelector('#contact-ent form');
+    if(f){ var h=document.createElement('input'); h.type='hidden'; h.name='recommande_par'; h.value=de+' (code '+code+')'; f.appendChild(h);
+      var sj=f.querySelector('input[name=_subject]'); if(sj) sj.value='Demande OVR Entreprises — recommandée par '+de+' ('+code+')';
+      var c=document.getElementById('contact_ovr'); if(c && !c.value) c.value='Recommandé par '+de+' (code '+code+')'; }
+  }catch(e){}
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Votre avis — ON VOUS RAPPELLERA</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  body{background:#fff;color:#1c1c1c;font-family:'Outfit',Arial,sans-serif;font-weight:300;line-height:1.6}
+  .wrap{max-width:560px;margin:0 auto;padding:22px 18px 60px}
+  .affiche{max-width:210px;margin:0 auto}
+  .affiche img{display:block;width:100%;height:auto;border:1px solid #e7e2d8;box-shadow:0 10px 30px rgba(22,22,22,.14)}
+  h1{font-family:'Cormorant Garamond',serif;font-size:2rem;line-height:1.1;margin:22px 0 6px;color:#161616;text-align:center}
+  .titre{color:#d8281f;font-weight:700}
+  .promesse{text-align:center;font-weight:500;color:#d8281f;letter-spacing:.04em;margin-bottom:18px}
+  label.l{display:block;font-weight:600;font-size:1rem;margin:22px 0 8px;color:#161616}
+  label.l small{font-weight:300;color:#6b7280}
+  input[type=text],textarea{width:100%;border:1px solid #cfc9bd;border-radius:3px;padding:12px;font:300 1rem 'Outfit',Arial,sans-serif;background:#fff}
+  textarea{resize:vertical;min-height:84px}
+  .note-box{border:1px solid #e7e2d8;border-radius:6px;padding:16px 14px 10px;text-align:center}
+  .note-aff{display:flex;align-items:center;justify-content:center;gap:10px;min-height:64px;font-weight:700;font-size:1.5rem;color:#6b7280}
+  .note-aff .chiffre{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;color:#fff;font-size:1.6rem;background:#cfc9bd}
+  input[type=range]{width:100%;margin:14px 0 4px;accent-color:#161616;height:34px}
+  .graduation{display:flex;justify-content:space-between;font-size:.72rem;color:#6b7280}
+  .graduation span{width:20%;text-align:center}
+  .laurier{width:44px;height:44px}
+  button.go{display:block;width:100%;margin-top:26px;background:#d8281f;color:#fff;border:0;border-radius:3px;padding:16px;font:600 1rem 'Outfit',Arial,sans-serif;letter-spacing:.06em;cursor:pointer}
+  button.go:disabled{opacity:.6;cursor:default}
+  .err{color:#a3231b;font-weight:500;margin-top:12px;min-height:1.2em}
+  .merci{text-align:center;padding-top:8px}
+  .merci h2{font-family:'Cormorant Garamond',serif;font-size:1.9rem;margin:18px 0 10px}
+  .code{display:inline-block;font:700 2rem/1 'Outfit',Arial,sans-serif;letter-spacing:.12em;border:2px dashed #d8281f;color:#d8281f;padding:14px 22px;margin:14px 0;border-radius:6px}
+  .petit{font-size:.88rem;color:#6b7280}
+  .hidden{display:none}
+  .bloc{border:1px solid #e7e2d8;border-radius:8px;padding:18px 16px;margin-top:22px;text-align:left}
+  .bloc h3{font-family:'Cormorant Garamond',serif;font-size:1.45rem;line-height:1.2;margin-bottom:8px;color:#161616}
+  .bloc .code{font-size:1.6rem;display:block;text-align:center;margin:12px auto}
+  .envoi{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+  .envoi a{flex:1 1 30%;min-width:92px;text-align:center;border:1px solid #161616;border-radius:4px;padding:11px 6px;color:#161616;text-decoration:none;font-weight:500}
+  .envoi a.sms{border-color:#d8281f;color:#d8281f}
+  .qui{font-weight:600;margin-top:16px}
+  .apercu{margin-top:40px;border-top:3px dashed #cfc9bd;padding-top:18px}
+  .apercu .boite{border:1px solid #e7e2d8;border-radius:6px;padding:14px;margin-top:10px;text-align:left}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="affiche"><img id="affiche" src="/assets/mail/affiche-grand.jpg" alt="Affiche de la pièce ON VOUS RAPPELLERA"></div>
+
+  <div id="ko" class="hidden" style="text-align:center;margin-top:26px">
+    <p>Ce lien n'est pas reconnu.</p>
+    <p class="petit" style="margin-top:8px">Vérifiez que vous avez bien ouvert le lien complet reçu par mail ou par SMS, ou écrivez-moi : bismuththierry@gmail.com</p>
+  </div>
+
+  <form id="form" class="hidden" autocomplete="off" novalidate>
+    <h1>1 minute, 1 seule question<br>c'est promis</h1>
+    <p class="promesse" id="sous-titre"></p>
+
+    <label class="l" for="pseudo">Mon prénom, mon nom ou un pseudo <small>(si je veux rester anonyme)</small></label>
+    <input type="text" id="pseudo" maxlength="40">
+
+    <label class="l">Ma note</label>
+    <div class="note-box">
+      <div class="note-aff" id="note-aff">Faites glisser le curseur</div>
+      <input type="range" id="note" min="1" max="5" step="1" value="3" aria-label="Ma note de 1 à 5">
+      <div class="graduation"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
+    </div>
+
+    <label class="l" for="aime">Qu'avez-vous aimé ?</label>
+    <textarea id="aime" rows="3" maxlength="400"></textarea>
+
+    <button type="submit" class="go" id="go">J'envoie mon avis</button>
+    <div class="err" id="err"></div>
+  </form>
+
+  <div id="merci" class="merci hidden">
+    <h2>Merci <span id="m-prenom"></span> !</h2>
+    <p>Votre avis est bien enregistré.</p>
+    <p style="margin-top:14px" id="m-promis">Comme promis, voici votre code :</p>
+    <div class="code" id="m-code"></div>
+    <p id="m-offre">1 place offerte pour mon autre spectacle, <b>TOUS CHÔMEURS ?</b>, dès qu'il passera à <span id="m-ville"></span>.</p>
+    <p class="petit" style="margin-top:12px" id="m-mail"></p>
+    <p class="petit" style="margin-top:4px" id="m-valable">Valable jusqu'au 31 décembre 2027, à saisir au moment de réserver sur onvousrappellera.fr.</p>
+    <div id="m-reco" class="hidden">
+      <div class="bloc">
+        <h3>🎁 Vous voulez faire découvrir la pièce à un proche ?</h3>
+        <p>Je vous offre un billet à lui donner : <b>1 place, la ville et la date de son choix</b> (dans la limite des places disponibles).</p>
+        <div class="code" id="r-code"></div>
+        <p class="qui">Je lui envoie :</p>
+        <div class="envoi"><a class="sms" id="p-sms" href="#">SMS</a><a id="p-wa" href="#">WhatsApp</a><a id="p-mail" href="#">Mail</a></div>
+        <p class="petit" style="margin-top:10px">Le lien réserve avec le code déjà saisi : <a id="p-lien" href="#" style="color:#d8281f"></a></p>
+      </div>
+      <div class="bloc">
+        <h3>🏢 Je veux en parler dans mon entreprise</h3>
+        <p>La pièce se joue aussi en entreprise : conventions, séminaires, soirées d'équipe. Votre patron, votre DRH, ou quelqu'un qui recrute autour de vous, reçoit une présentation de la pièce et <b>une place offerte pour venir la voir</b>.</p>
+        <p class="qui">À mon patron ou à ma DRH :</p>
+        <div class="envoi"><a class="sms" id="e1-sms" href="#">SMS</a><a id="e1-wa" href="#">WhatsApp</a><a id="e1-mail" href="#">Mail</a></div>
+        <p class="qui">À quelqu'un qui travaille en entreprise :</p>
+        <div class="envoi"><a class="sms" id="e2-sms" href="#">SMS</a><a id="e2-wa" href="#">WhatsApp</a><a id="e2-mail" href="#">Mail</a></div>
+      </div>
+    </div>
+    <p style="margin-top:22px">Thierry Bismuth<br><span class="petit" id="m-sign">Auteur de la pièce <b style="color:#d8281f">ON VOUS RAPPELLERA</b></span></p>
+  </div>
+  <div id="apercu" class="apercu hidden"><p><b>Aperçu du mail reçu par le spectateur</b> <span class="petit">(version de test)</span></p><div class="boite" id="apercu-mail"></div></div>
+</div>
+
+<script src="/assets/avis-t.js?v=5"></script>
+<script>
+(function(){
+  var TC=false, SPEC='ON VOUS RAPPELLERA';
+  var GW='https://thierryb.app.n8n.cloud/webhook/sheets-gateway', MAIL='https://thierryb.app.n8n.cloud/webhook/send-email-unitaire', SHEET='1CqFrk0RgkO9xJuglSTPz3dgcd-tbU33VrYaM0lt_BJg';
+  var NOTES={1:{t:'Scandale',c:'#161616'},2:{t:'N\'y allez pas',c:'#d8281f'},3:{t:'C\'est OK',c:'#f08a00'},4:{t:'Bien',c:'#2e8b3a'},5:{t:'Foncez !',c:'#c8913a'}};
+  var LAURIER='<svg class="laurier" viewBox="0 0 64 64" aria-hidden="true"><g fill="#c8913a"><path d="M28.4 54.7 A21 21 0 0 1 15.9 20.5" fill="none" stroke="#c8913a" stroke-width="1.6"/><ellipse cx="25.2" cy="51.5" rx="2.4" ry="5.2" transform="rotate(-45 25.2 51.5)"/><ellipse cx="24.3" cy="56.6" rx="2.4" ry="5.2" transform="rotate(-115 24.3 56.6)"/><ellipse cx="18.6" cy="47.2" rx="2.4" ry="5.2" transform="rotate(-21 18.6 47.2)"/><ellipse cx="15.8" cy="51.5" rx="2.4" ry="5.2" transform="rotate(-91 15.8 51.5)"/><ellipse cx="14.4" cy="40.6" rx="2.4" ry="5.2" transform="rotate(3 14.4 40.6)"/><ellipse cx="10.0" cy="43.4" rx="2.4" ry="5.2" transform="rotate(-67 10.0 43.4)"/><ellipse cx="13.2" cy="32.9" rx="2.4" ry="5.2" transform="rotate(27 13.2 32.9)"/><ellipse cx="8.1" cy="33.6" rx="2.4" ry="5.2" transform="rotate(-43 8.1 33.6)"/><ellipse cx="15.3" cy="25.4" rx="2.4" ry="5.2" transform="rotate(51 15.3 25.4)"/><ellipse cx="10.3" cy="24.0" rx="2.4" ry="5.2" transform="rotate(-19 10.3 24.0)"/><ellipse cx="20.3" cy="19.3" rx="2.4" ry="5.2" transform="rotate(75 20.3 19.3)"/><ellipse cx="16.3" cy="16.0" rx="2.4" ry="5.2" transform="rotate(5 16.3 16.0)"/></g><g fill="#c8913a" transform="translate(64 0) scale(-1 1)"><path d="M28.4 54.7 A21 21 0 0 1 15.9 20.5" fill="none" stroke="#c8913a" stroke-width="1.6"/><ellipse cx="25.2" cy="51.5" rx="2.4" ry="5.2" transform="rotate(-45 25.2 51.5)"/><ellipse cx="24.3" cy="56.6" rx="2.4" ry="5.2" transform="rotate(-115 24.3 56.6)"/><ellipse cx="18.6" cy="47.2" rx="2.4" ry="5.2" transform="rotate(-21 18.6 47.2)"/><ellipse cx="15.8" cy="51.5" rx="2.4" ry="5.2" transform="rotate(-91 15.8 51.5)"/><ellipse cx="14.4" cy="40.6" rx="2.4" ry="5.2" transform="rotate(3 14.4 40.6)"/><ellipse cx="10.0" cy="43.4" rx="2.4" ry="5.2" transform="rotate(-67 10.0 43.4)"/><ellipse cx="13.2" cy="32.9" rx="2.4" ry="5.2" transform="rotate(27 13.2 32.9)"/><ellipse cx="8.1" cy="33.6" rx="2.4" ry="5.2" transform="rotate(-43 8.1 33.6)"/><ellipse cx="15.3" cy="25.4" rx="2.4" ry="5.2" transform="rotate(51 15.3 25.4)"/><ellipse cx="10.3" cy="24.0" rx="2.4" ry="5.2" transform="rotate(-19 10.3 24.0)"/><ellipse cx="20.3" cy="19.3" rx="2.4" ry="5.2" transform="rotate(75 20.3 19.3)"/><ellipse cx="16.3" cy="16.0" rx="2.4" ry="5.2" transform="rotate(5 16.3 16.0)"/></g></svg>';
+  var g=function(i){return document.getElementById(i);};
+  function esc(x){return String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+  function hex(buf){return Array.prototype.map.call(new Uint8Array(buf),function(b){return ('0'+b.toString(16)).slice(-2);}).join('');}
+  function sha(s){return crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));}
+  function b64(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u;}
+  function lsGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+  function lsSet(k,v){try{localStorage.setItem(k,v);}catch(e){}}
+  function post(url,payload,essais){
+    essais=essais||3;
+    return fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
+      .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.text(); })
+      .then(function(t){ var j={}; try{j=JSON.parse(t);}catch(e){} return j; })
+      .catch(function(e){ if(essais>1) return new Promise(function(ok){setTimeout(ok,1500);}).then(function(){return post(url,payload,essais-1);}); throw e; });
+  }
+  function ko(){ g('ko').classList.remove('hidden'); }
+
+  var QS=new URLSearchParams(location.search), DEMO=parseInt(QS.get('demo')||'',10);
+  var SITE='https://onvousrappellera.fr';
+  if(DEMO>=1 && DEMO<=5){
+    /* MODE TEST : aucun envoi, aucun code créé — on montre la page de remerciement et le mail pour une note donnée */
+    P={p:'Claire',n:'Dupont',c:'DUPON42',v:'Paris',m:'',s:'PAR-1209-19',sp:'OVR'}; H='demo';
+    setTimeout(function(){ merci(false,DEMO); g('apercu-mail').innerHTML=corpsCode(DEMO); g('apercu').classList.remove('hidden'); },0);
+    return;
+  }
+  var t=(QS.get('t')||'').trim().toLowerCase().replace(/[^a-z0-9]/g,'');
+  if(!t || !window.crypto || !crypto.subtle || !window.AVIS_T){ ko(); return; }
+
+  var P=null, H='';
+  sha('ovr-avis-id|'+t).then(function(h){
+    H=hex(h).slice(0,16);
+    var enc=AVIS_T[H]; if(!enc) throw new Error('inconnu');
+    var raw=b64(enc);
+    return sha('ovr-avis-cle|'+t).then(function(k){ return crypto.subtle.importKey('raw',k,{name:'AES-GCM'},false,['decrypt']); })
+      .then(function(key){ return crypto.subtle.decrypt({name:'AES-GCM',iv:raw.slice(0,12)},key,raw.slice(12)); });
+  }).then(function(plain){
+    P=JSON.parse(new TextDecoder().decode(plain));
+    TC=(P.sp==='TC'); SPEC=TC?'TOUS CHÔMEURS ?':'ON VOUS RAPPELLERA';
+    traiterFile();
+    if(lsGet('ovr-avis-'+H)){ merci(lsGet('ovr-avis-mail-'+H)==='1',parseInt(lsGet('ovr-avis-note-'+H)||'0',10)); return; }
+    if(TC){ g('affiche').src='/images/tous-chomeurs-affiche-2036.jpg'; g('affiche').alt='Affiche de TOUS CHÔMEURS ?'; document.title='Votre avis — TOUS CHÔMEURS ?'; }
+    g('sous-titre').innerHTML='Vous avez vu <span class="titre">'+SPEC+'</span> à '+esc(P.v)+'.<br>Qu\'en avez-vous pensé ?';
+    g('pseudo').value=(P.p?P.p+(P.n?' '+P.n.charAt(0).toUpperCase()+'.':''):'');
+    try{ var b=JSON.parse(lsGet('ovr-avis-brouillon-'+H)||'null'); if(b){ if(b.p) g('pseudo').value=b.p; if(b.t) g('aime').value=b.t; if(b.n){ g('note').value=b.n; touche=true; majNote(); } } }catch(e){}
+    g('form').classList.remove('hidden');
+  }).catch(ko);
+
+  var touche=false;
+  function majNote(){
+    var v=parseInt(g('note').value,10), n=NOTES[v];
+    g('note-aff').innerHTML='<span class="chiffre" style="background:'+n.c+'">'+v+'</span><span style="color:'+n.c+'">'+esc(n.t)+'</span>'+(v===5?LAURIER:'');
+    g('note').style.accentColor=n.c;
+  }
+  ['input','change','pointerdown','touchstart'].forEach(function(ev){ g('note').addEventListener(ev,function(){ touche=true; majNote(); g('err').textContent=''; },{passive:true}); });
+
+  function liens(note){
+    var cRH=P.c+'RH', lP=SITE+'/?code='+P.c, lE=SITE+'/entreprises.html?reco='+cRH+'&de='+encodeURIComponent(P.p||'')+'&n='+note;
+    var tP='Je t\'offre une place pour aller voir ON VOUS RAPPELLERA, que j\'ai vue au théâtre. Ce lien te permet de retirer une place gratuite de ma part : '+lP+' (code : '+P.c+')';
+    var tE1='Bonjour,\n\nJ\'ai vu la pièce ON VOUS RAPPELLERA au théâtre. Je pense que cette pièce mériterait d\'être envisagée pour être jouée dans notre entreprise.\n\nTout est expliqué ici, avec une place offerte pour aller la voir : '+lE;
+    var tE2='J\'ai vu la pièce ON VOUS RAPPELLERA au théâtre. Je pense qu\'elle mériterait d\'être envisagée pour être jouée dans ton entreprise.\n\nTout est expliqué ici, avec une place offerte pour aller la voir : '+lE;
+    function x(txt,suj){ var e=encodeURIComponent(txt); return {sms:'sms:?&body='+e, wa:'https://wa.me/?text='+e, mail:'mailto:?subject='+encodeURIComponent(suj)+'&body='+e}; }
+    return {lP:lP, lE:lE, p:x(tP,'Je t\'offre une place pour ON VOUS RAPPELLERA'), e1:x(tE1,'Une pièce à envisager pour notre entreprise'), e2:x(tE2,'Une pièce à envisager pour ton entreprise')};
+  }
+  function merci(mailOk,note){
+    g('form').classList.add('hidden');
+    if(note>=4 && !TC){
+      var L=liens(note);
+      g('r-code').textContent=P.c;
+      ['p','e1','e2'].forEach(function(k){ g(k+'-sms').href=L[k].sms; g(k+'-wa').href=L[k].wa; g(k+'-mail').href=L[k].mail; });
+      g('p-lien').href=L.lP; g('p-lien').textContent=L.lP.replace('https://','');
+      ['m-code','m-promis','m-valable'].forEach(function(i){ g(i).classList.add('hidden'); });
+      g('m-offre').innerHTML='Ce même code peut aussi vous servir à vous : 1 place pour mon autre spectacle, <b>TOUS CHÔMEURS ?</b>, dès qu\'il passera à '+esc(P.v)+'. Il ne vaut qu\'une place : à vous de choisir. Valable jusqu\'au 31 décembre 2027.';
+      g('m-offre').className='petit'; g('m-offre').style.marginTop='18px';
+      g('m-reco').classList.remove('hidden');
+      g('m-offre').parentNode.insertBefore(g('m-offre'),g('m-reco').nextSibling);
+    }
+    g('m-prenom').textContent=P.p||'';
+    g('m-code').textContent=P.c;
+    if(g('m-ville')) g('m-ville').textContent=P.v;
+    if(TC){ g('m-offre').innerHTML='1 place offerte pour la pièce <b style="color:#d8281f">ON VOUS RAPPELLERA</b> à '+esc(P.v)+' : dès que la date sera fixée, je vous préviens et je renouvelle mon invitation.'; g('m-sign').innerHTML='Auteur et interprète de <b>TOUS CHÔMEURS ?</b>'; }
+    g('m-mail').textContent=(P.m && mailOk)?('Je vous l\'envoie aussi par mail, à '+P.m+'.'):'Notez-le bien, ou faites une capture d\'écran.';
+    g('merci').classList.remove('hidden');
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+
+  function corpsCode(note){
+    if(note>=4 && !TC){
+      var L=liens(note), A='style="color:#d8281f;font-weight:bold"';
+      return '<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.6;color:#161616">'
+        +'<p>Bonjour'+(P.p?' '+esc(P.p):'')+',</p>'
+        +'<p>Merci d\'avoir pris une minute pour donner votre avis sur <b style="color:#d8281f">ON VOUS RAPPELLERA</b>.</p>'
+        +'<p style="font-size:17px"><b>🎁 Vous voulez faire découvrir la pièce à un proche ?</b></p>'
+        +'<p>Je vous offre un billet à lui donner : 1 place, la ville et la date de son choix (dans la limite des places disponibles).<br>Le code : <b style="font-size:18px;letter-spacing:2px">'+esc(P.c)+'</b></p>'
+        +'<p>Je lui envoie : <a '+A+' href="'+L.p.wa+'">par WhatsApp</a> · <a '+A+' href="'+L.p.mail+'">par mail</a><br>Ou je lui transmets ce lien, qui réserve avec le code déjà saisi : <a href="'+L.lP+'">'+L.lP.replace('https://','')+'</a></p>'
+        +'<p style="font-size:17px;margin-top:22px"><b>🏢 Je veux en parler dans mon entreprise</b></p>'
+        +'<p>La pièce se joue aussi en entreprise : conventions, séminaires, soirées d\'équipe. Votre patron, votre DRH, ou quelqu\'un qui recrute autour de vous, reçoit une présentation de la pièce et une place offerte pour venir la voir.</p>'
+        +'<p>À mon patron ou à ma DRH : <a '+A+' href="'+L.e1.wa+'">par WhatsApp</a> · <a '+A+' href="'+L.e1.mail+'">par mail</a><br>'
+        +'À quelqu\'un qui travaille en entreprise : <a '+A+' href="'+L.e2.wa+'">par WhatsApp</a> · <a '+A+' href="'+L.e2.mail+'">par mail</a></p>'
+        +'<p style="margin-top:22px;color:#555;font-size:14px">Ce code '+esc(P.c)+' peut aussi vous servir à vous : 1 place pour mon autre spectacle, <b>TOUS CHÔMEURS ?</b>, dès qu\'il passera à '+esc(P.v)+'. Il ne vaut qu\'une place : à vous de choisir. Valable jusqu\'au 31 décembre 2027.</p>'
+        +'<p>Encore merci, et à bientôt !</p>'
+        +'<p>Thierry Bismuth<br>Auteur de la pièce <b style="color:#d8281f">ON VOUS RAPPELLERA</b></p></div>';
+    }
+    return '<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.6;color:#161616">'
+      +'<p>Bonjour'+(P.p?' '+esc(P.p):'')+',</p>'
+      +'<p>Merci d\'avoir pris une minute pour donner votre avis sur '+(TC?'<b>TOUS CHÔMEURS ?</b>':'<b style="color:#d8281f">ON VOUS RAPPELLERA</b>')+'.</p>'
+      +'<p>Comme promis, voici votre code : <b style="font-size:18px;letter-spacing:2px">'+esc(P.c)+'</b></p>'
+      +(TC?'<p>Il vous offre 1 place pour la pièce <b style="color:#d8281f">ON VOUS RAPPELLERA</b> à '+esc(P.v)+'. Dès que la date sera fixée, je vous préviens et je renouvelle mon invitation. Pour réserver, il suffira de saisir ce code sur onvousrappellera.fr. Il est valable jusqu\'au 31 décembre 2027.</p>':'<p>Il vous offre 1 place pour mon autre spectacle, <b>TOUS CHÔMEURS ?</b>, une conférence-spectacle sur l\'avenir des métiers, dès qu\'il passera à '+esc(P.v)+'. Pour réserver, il suffira de saisir ce code sur onvousrappellera.fr. Il est valable jusqu\'au 31 décembre 2027.</p>')
+      +'<p>Encore merci, et à bientôt !</p>'
+      +'<p>Thierry Bismuth<br>'+(TC?'Auteur et interprète de <b>TOUS CHÔMEURS ?</b>':'Auteur de la pièce <b style="color:#d8281f">ON VOUS RAPPELLERA</b>')+'</p></div>';
+  }
+
+  /* SAUVEGARDE (09/12) : tout ce que le spectateur écrit est gardé sur son téléphone dès la frappe ;
+     à l'envoi, l'avis entre dans une file gardée sur le téléphone, et n'en sort que quand les 4 étapes ont réussi :
+     code créé, mail du code, ligne « Avis spectateurs », copie de sauvegarde par mail à Thierry. Nouvel essai toutes les minutes tant que la page est ouverte, et à chaque réouverture du lien. */
+  function brouillon(){ if(!H) return; lsSet('ovr-avis-brouillon-'+H,JSON.stringify({p:g('pseudo').value,t:g('aime').value,n:touche?g('note').value:''})); }
+  ['pseudo','aime'].forEach(function(i){ g(i).addEventListener('input',brouillon); });
+  g('note').addEventListener('change',brouillon);
+
+  function lireFile(){ try{ return JSON.parse(lsGet('ovr-avis-file-'+H)||'null'); }catch(e){ return null; } }
+  function ecrireFile(f){ lsSet('ovr-avis-file-'+H,JSON.stringify(f)); }
+  var enCours=false, minuterie=null;
+  function okAppend(j){ if(!(j&&(j.updates||j.tableRange))) throw new Error('append'); }
+  function okMail(j){ if(!(j&&j.success)) throw new Error('mail'); }
+  function etape(f,nom,fn){ if(f.fait[nom]) return Promise.resolve(); return fn().then(function(){ f.fait[nom]=true; ecrireFile(f); }); }
+  function traiterFile(){
+    var f=lireFile(); if(!f || enCours) return Promise.resolve(f);
+    enCours=true;
+    var copie='<p>Sauvegarde de l\'avis (horodaté '+esc(f.ligne[0])+') :</p><p>'+f.ligne.map(esc).join('<br>')+'</p>';
+    return etape(f,'code',function(){ return post(GW,{action:'append',spreadsheetId:SHEET,range:"'Billets cadeaux'!A:I",valueInputOption:'RAW',values:[f.ligneCode]},3).then(okAppend); })
+      .catch(function(){})
+      .then(function(){ return etape(f,'codeRH',function(){ return f.ligneRH ? post(GW,{action:'append',spreadsheetId:SHEET,range:"'Billets cadeaux'!A:I",valueInputOption:'RAW',values:[f.ligneRH]},3).then(okAppend) : Promise.resolve(); }); })
+      .catch(function(){})
+      .then(function(){ return etape(f,'mailCode',function(){ return f.mail ? post(MAIL,{to:f.mail,subject:f.sujet||'Merci pour votre avis — votre place offerte',body:f.corps},2).then(okMail) : Promise.resolve(); }); })
+      .catch(function(){})
+      .then(function(){ return etape(f,'avis',function(){ return post(GW,{action:'append',spreadsheetId:SHEET,range:"'Avis spectateurs'!A:L",valueInputOption:'RAW',values:[f.ligne]},3).then(okAppend); }); })
+      .catch(function(){})
+      .then(function(){ return etape(f,'copie',function(){ return post(MAIL,{to:'bismuththierry@gmail.com',subject:'Sauvegarde avis '+(TC?'TOUS CHÔMEURS ?':'OVR')+' — '+f.ligne[2]+' — '+f.ligne[4]+'/5 — '+f.ligne[3],body:copie},2).then(okMail); }); })
+      .catch(function(){})
+      .then(function(){
+        enCours=false;
+        if(f.fait.code&&(f.fait.codeRH||!f.ligneRH)&&f.fait.mailCode&&f.fait.avis&&f.fait.copie){ try{ localStorage.removeItem('ovr-avis-file-'+H); localStorage.removeItem('ovr-avis-brouillon-'+H); }catch(e){} if(minuterie){ clearInterval(minuterie); minuterie=null; } }
+        else if(!minuterie){ minuterie=setInterval(traiterFile,60000); }
+        return f;
+      });
+  }
+
+  var envoye=false;
+  g('form').addEventListener('submit',function(e){
+    e.preventDefault(); if(envoye) return;
+    g('err').textContent='';
+    if(!touche){ g('err').textContent='Choisissez votre note en faisant glisser le curseur.'; return; }
+    var pseudo=g('pseudo').value.trim()||'Un spectateur', note=parseInt(g('note').value,10), aime=g('aime').value.trim();
+    envoye=true; g('go').disabled=true; g('go').textContent='Envoi en cours…';
+    var horo=new Date().toLocaleString('fr-FR',{timeZone:'Europe/Paris'});
+    var LIB={'TLS-1203':'Toulouse 2 décembre (Le 9)','PAR-1209-19':'Paris 9 décembre (Théâtre Clavel)','REN-1209-20':'Rennes 9 décembre (La Comédie de Rennes)','BOR-1210-2030':'Bordeaux 10 décembre (Théâtre Artisse)'};
+    var f={ fait:{},
+      /* le code n'est créé qu'une fois l'avis donné : 1 place, ligne de l'onglet « Billets cadeaux » lue par la billetterie */
+      ligneCode:[horo,P.c,'1',P.p||'',(P.n||'').toUpperCase(),P.m||'','','0',(TC?'Merci pour l\'avis — spectateur TOUS CHÔMEURS ? '+(LIB[P.s]||P.v)+' — 1 place offerte pour ON VOUS RAPPELLERA':'Merci pour l\'avis — spectateur OVR '+(LIB[P.s]||P.v)+(note>=4?' — 1 place : TOUS CHÔMEURS ? pour lui, ou ON VOUS RAPPELLERA à offrir':' — 1 place offerte pour TOUS CHÔMEURS ?'))],
+      ligne:[horo,SPEC,P.v,pseudo,String(note),aime,H,P.s,((P.p||'')+' '+(P.n||'')).trim(),P.m||'',P.c,P.m?'envoyé':'pas d\'adresse'],
+      ligneRH:(note>=4&&!TC)?[horo,P.c+'RH','1',P.p||'',(P.n||'').toUpperCase(),P.m||'','','0','Recommandation entreprise — spectateur OVR '+(LIB[P.s]||P.v)+' ('+note+'/5) — 1 place pour son patron, sa DRH ou une relation']:null,
+      sujet:(note>=4&&!TC)?'Merci pour votre avis — une place à offrir':'',
+      mail:P.m||'', corps:corpsCode(note) };
+    ecrireFile(f);   /* l'avis est sauvegardé sur le téléphone AVANT tout envoi */
+    lsSet('ovr-avis-'+H,'1'); lsSet('ovr-avis-note-'+H,String(note));
+    traiterFile().then(function(r){
+      var tout = !lireFile();
+      lsSet('ovr-avis-mail-'+H,(r&&r.fait.mailCode&&P.m)?'1':'0');
+      merci(!!(r&&r.fait.mailCode&&P.m),note);
+      if(!tout){
+        var corpsMailto='Mon avis sur '+SPEC+' ('+P.v+') : '+note+'/5 — '+pseudo+(aime?' — '+aime:'')+' — code '+P.c;
+        g('m-mail').innerHTML='La connexion est mauvaise : votre avis est gardé sur votre téléphone et partira tout seul dès qu\'elle reviendra (laissez cette page ouverte un instant).<br>Pour être sûr, vous pouvez aussi <a href="mailto:contact@onvousrappellera.fr?subject='+encodeURIComponent('Mon avis — ON VOUS RAPPELLERA')+'&body='+encodeURIComponent(corpsMailto)+'">me l\'envoyer par mail</a>.';
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
