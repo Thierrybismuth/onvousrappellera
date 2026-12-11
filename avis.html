@@ -179,6 +179,12 @@
   }
   function merci(mailOk,note){
     g('form').classList.add('hidden');
+    /* 11/12/2026 (Thierry) : note de 1 à 3 = un simple merci, sans billet */
+    if(note>=1 && note<=3){
+      ['m-promis','m-code','m-offre','m-valable','m-mail'].forEach(function(i){ var e=g(i); if(e) e.classList.add('hidden'); });
+      g('m-prenom').textContent=P.p||'';
+      g('merci').classList.remove('hidden'); window.scrollTo({top:0,behavior:'smooth'}); return;
+    }
     if(note>=4 && !TC){
       var L=liens(note);
       g('r-code').textContent=P.c;
@@ -216,6 +222,11 @@
         +'<p>Encore merci, et à bientôt !</p>'
         +'<p>'+SIG+'</p></div>';
     }
+    if(note>=1 && note<=3) return '<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.6;color:#161616">'
+      +'<p>Bonjour'+(P.p?' '+esc(P.p):'')+',</p>'
+      +'<p>Merci d\'avoir pris une minute pour donner votre avis sur '+(TC?L_TC:L_OVR)+'.</p>'
+      +'<p>Encore merci, et à bientôt !</p>'
+      +'<p>'+SIG+'</p></div>';
     return '<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.6;color:#161616">'
       +'<p>Bonjour'+(P.p?' '+esc(P.p):'')+',</p>'
       +'<p>Merci d\'avoir pris une minute pour donner votre avis sur '+(TC?L_TC:L_OVR)+'.</p>'
@@ -242,7 +253,7 @@
     var f=lireFile(); if(!f || enCours) return Promise.resolve(f);
     enCours=true;
     var copie='<p>Sauvegarde de l\'avis (horodaté '+esc(f.ligne[0])+') :</p><p>'+f.ligne.map(esc).join('<br>')+'</p>';
-    return etape(f,'code',function(){ return post(GW,{action:'append',spreadsheetId:SHEET,range:"'Billets cadeaux'!A:I",valueInputOption:'RAW',values:[f.ligneCode]},3).then(okAppend); })
+    return etape(f,'code',function(){ if(!f.ligneCode) return Promise.resolve(); return post(GW,{action:'append',spreadsheetId:SHEET,range:"'Billets cadeaux'!A:I",valueInputOption:'RAW',values:[f.ligneCode]},3).then(okAppend); })
       .catch(function(){})
       .then(function(){ return etape(f,'codeRH',function(){ return f.ligneRH ? post(GW,{action:'append',spreadsheetId:SHEET,range:"'Billets cadeaux'!A:I",valueInputOption:'RAW',values:[f.ligneRH]},3).then(okAppend) : Promise.resolve(); }); })
       .catch(function(){})
@@ -271,10 +282,10 @@
     var LIB={'TLS-1203':'Toulouse 2 décembre (Le 9)','PAR-1209-19':'Paris 9 décembre (Théâtre Clavel)','REN-1209-20':'Rennes 9 décembre (La Comédie de Rennes)','BOR-1210-2030':'Bordeaux 10 décembre (Théâtre Artisse)'};
     var f={ fait:{},
       /* le code n'est créé qu'une fois l'avis donné : 1 place, ligne de l'onglet « Billets cadeaux » lue par la billetterie */
-      ligneCode:[horo,P.c,'1',P.p||'',(P.n||'').toUpperCase(),P.m||'','','0',(TC?'Merci pour l\'avis — spectateur TOUS CHÔMEURS ? '+(LIB[P.s]||P.v)+' — 1 place TOUS CHÔMEURS ? (pour revenir ou à offrir), pas valable pour ON VOUS RAPPELLERA':'Merci pour l\'avis — spectateur OVR '+(LIB[P.s]||P.v)+' — 1 place ON VOUS RAPPELLERA (pour revenir ou à offrir), pas valable pour TOUS CHÔMEURS ?')],
-      ligne:[horo,SPEC,P.v,pseudo,String(note),aime,H,P.s,((P.p||'')+' '+(P.n||'')).trim(),P.m||'',P.c,P.m?'envoyé':'pas d\'adresse'],
+      ligneCode:(note<=3)?null:[horo,P.c,'1',P.p||'',(P.n||'').toUpperCase(),P.m||'','','0',(TC?'Merci pour l\'avis — spectateur TOUS CHÔMEURS ? '+(LIB[P.s]||P.v)+' — 1 place TOUS CHÔMEURS ? (pour revenir ou à offrir), pas valable pour ON VOUS RAPPELLERA':'Merci pour l\'avis — spectateur OVR '+(LIB[P.s]||P.v)+' — 1 place ON VOUS RAPPELLERA (pour revenir ou à offrir), pas valable pour TOUS CHÔMEURS ?')],
+      ligne:[horo,SPEC,P.v,pseudo,String(note),aime,H,P.s,((P.p||'')+' '+(P.n||'')).trim(),P.m||'',(note<=3?'':P.c),P.m?'envoyé':'pas d\'adresse'],
       ligneRH:(note>=4&&!TC)?[horo,P.c+'RH','1',P.p||'',(P.n||'').toUpperCase(),P.m||'','','0','Recommandation entreprise — spectateur OVR '+(LIB[P.s]||P.v)+' ('+note+'/5) — 1 place pour son patron, sa DRH ou une relation']:null,
-      sujet:(note>=4&&!TC)?'Merci pour votre avis — une place à offrir':'',
+      sujet:(note>=4&&!TC)?'Merci pour votre avis — une place à offrir':(note<=3?'Merci pour votre avis':''),
       mail:P.m||'', corps:corpsCode(note) };
     ecrireFile(f);   /* l'avis est sauvegardé sur le téléphone AVANT tout envoi */
     lsSet('ovr-avis-'+H,'1'); lsSet('ovr-avis-note-'+H,String(note));
@@ -283,7 +294,7 @@
       lsSet('ovr-avis-mail-'+H,(r&&r.fait.mailCode&&P.m)?'1':'0');
       merci(!!(r&&r.fait.mailCode&&P.m),note);
       if(!tout){
-        var corpsMailto='Mon avis sur '+SPEC+' ('+P.v+') : '+note+'/5 — '+pseudo+(aime?' — '+aime:'')+' — code '+P.c;
+        var corpsMailto='Mon avis sur '+SPEC+' ('+P.v+') : '+note+'/5 — '+pseudo+(aime?' — '+aime:'')+(note<=3?'':' — code '+P.c);
         g('m-mail').innerHTML='La connexion est mauvaise : votre avis est gardé sur votre téléphone et partira tout seul dès qu\'elle reviendra (laissez cette page ouverte un instant).<br>Pour être sûr, vous pouvez aussi <a href="mailto:contact@onvousrappellera.fr?subject='+encodeURIComponent('Mon avis — ON VOUS RAPPELLERA')+'&body='+encodeURIComponent(corpsMailto)+'">me l\'envoyer par mail</a>.';
       }
     });
