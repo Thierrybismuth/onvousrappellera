@@ -474,7 +474,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
     <h1>ON VOUS RAPPELLERA</h1>
     <div class="baseline">Ils ont mis le recrutement en pièce</div>
     <div class="cta-row" style="margin-top:1.2rem"><a href="#prevenez-moi">Réserver mes places</a></div>
-    <!-- 09/12/2026 : avis des spectateurs (onglet « Avis spectateurs », rempli par /avis.html) — affiché dès 3 avis ; seuls les avis à 3 et plus défilent, tous comptent dans la moyenne -->
+    <!-- 09/12/2026 : avis des spectateurs (onglet « Avis spectateurs », rempli par /avis.html) — affiché dès 3 avis ; seuls les avis à 4 et 5 défilent (11/12), tous comptent dans la moyenne -->
     <div id="avis-bloc" hidden>
       <div class="av-t">Ce qu'ils en disent</div>
       <div class="av-moy"><span id="av-moy"></span><span class="av-sur">/ 5</span></div>
@@ -496,7 +496,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
     </style>
     <script>
     (function(){
-      var NOTES={3:['C\'est OK','#f08a00'],4:['Bien','#2e8b3a'],5:['Foncez !','#c8913a']}, CLE='ovr-avis-cache-v2';
+      var NOTES={3:['C\'est OK','#f08a00'],4:['Bien','#2e8b3a'],5:['Foncez !','#c8913a']}, CLE='ovr-avis-cache-v3';
       var MOIS=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'], DATE_FIXE={'TLS-1203':'2 décembre 2026'};
       function dateSeance(code,horo){ if(DATE_FIXE[code]) return DATE_FIXE[code]; var m=/-(\d\d)(\d\d)/.exec(code||''); if(!m) return ''; var mo=+m[1], j=+m[2], h=/(\d\d)\/(\d\d)\/(\d{4})/.exec(horo||''), an=h?+h[3]:new Date().getFullYear(); if(h && mo>+h[2]) an--; return (mo>=1&&mo<=12&&j>=1&&j<=31)? (j===1?'1er':j)+' '+MOIS[mo-1]+' '+an : ''; }
       function esc(x){return String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
@@ -504,7 +504,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
         var der={}; (rows||[]).forEach(function(r,i){ r=r||[]; if((r[1]&&r[1]!=='ON VOUS RAPPELLERA')||r[7]==='TLS-1203') return; var n=parseInt(r[4],10); if(!(n>=1&&n<=5)) return; der[r[6]||('l'+i)]={v:r[2]||'',p:r[3]||'',d:dateSeance(r[7],r[0]),n:n,t:String(r[5]||'').trim()}; });
         var L=Object.keys(der).map(function(k){return der[k];}); if(L.length<3) return;
         var moy=L.reduce(function(s,a){return s+a.n;},0)/L.length;
-        var T=L.filter(function(a){return a.n>=3 && a.t.length>=3;}).reverse();
+        var T=L.filter(function(a){return a.n>=4 && a.t.length>=3;}).reverse();
         document.getElementById('av-moy').textContent=moy.toFixed(1).replace('.',',');
         document.getElementById('av-nb').textContent='Note moyenne donnée par '+L.length+' spectateurs';
         var d=document.getElementById('av-diapo'), i=0;
