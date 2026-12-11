@@ -81,7 +81,7 @@
     <p>Votre avis est bien enregistré.</p>
     <p style="margin-top:14px" id="m-promis">Comme promis, voici votre code :</p>
     <div class="code" id="m-code"></div>
-    <p id="m-offre">1 place offerte pour mon autre spectacle, <a href="https://thierrybismuth.com/tous-chomeurs-grand-public.html" style="color:#161616;font-weight:700">TOUS CHÔMEURS ?</a>, dès qu'il passera à <span id="m-ville"></span>.</p>
+    <p id="m-offre">1 place offerte pour <b style="color:#d8281f">ON VOUS RAPPELLERA</b> : pour revenir voir la pièce, ou pour l'offrir à un proche. La ville et la date au choix, dans la limite des places disponibles<span id="m-ville" hidden></span>.</p>
     <p class="petit" style="margin-top:12px" id="m-mail"></p>
     <p class="petit" style="margin-top:4px" id="m-valable">Valable jusqu'au 31 décembre 2027, à saisir au moment de réserver sur onvousrappellera.fr.</p>
     <div id="m-reco" class="hidden">
@@ -185,7 +185,7 @@
       ['p','e1','e2'].forEach(function(k){ g(k+'-sms').href=L[k].sms; g(k+'-wa').href=L[k].wa; g(k+'-mail').href=L[k].mail; });
       g('p-lien').href=L.lP; g('p-lien').textContent=L.lP.replace('https://','');
       ['m-code','m-promis','m-valable'].forEach(function(i){ g(i).classList.add('hidden'); });
-      g('m-offre').innerHTML='Ce même code peut aussi vous servir à vous : 1 place pour mon autre spectacle, '+L_TC+', dès qu\'il passera à '+esc(P.v)+'. Il est valable pour une place, à vous de choisir à qui elle ira : pour vous, un ami… ou le patron 😀 Valable jusqu\'au 31 décembre 2027.';
+      g('m-offre').innerHTML='Ce même code peut aussi vous servir à vous, pour revenir voir la pièce. Il est valable pour une place, à vous de choisir à qui elle ira : pour vous, un ami… ou le patron 😀 Valable jusqu\'au 31 décembre 2027.';
       g('m-offre').className='petit'; g('m-offre').style.marginTop='18px';
       g('m-reco').classList.remove('hidden');
       g('m-offre').parentNode.insertBefore(g('m-offre'),g('m-reco').nextSibling);
@@ -212,7 +212,7 @@
         +'<p>La pièce se joue aussi en entreprise : conventions, séminaires, soirées d\'équipe. Votre patron, votre DRH, ou quelqu\'un qui recrute autour de vous, reçoit une présentation de la pièce et une place offerte pour venir la voir.</p>'
         +'<p>À mon patron ou à ma DRH : <a '+A+' href="'+L.e1.wa+'">par WhatsApp</a> · <a '+A+' href="'+L.e1.mail+'">par mail</a><br>'
         +'À quelqu\'un qui travaille en entreprise : <a '+A+' href="'+L.e2.wa+'">par WhatsApp</a> · <a '+A+' href="'+L.e2.mail+'">par mail</a></p>'
-        +'<p style="margin-top:22px;color:#555;font-size:14px">Ce code '+esc(P.c)+' peut aussi vous servir à vous : 1 place pour mon autre spectacle, '+L_TC+', dès qu\'il passera à '+esc(P.v)+'. Il est valable pour une place, à vous de choisir à qui elle ira : pour vous, un ami… ou le patron 😀 Valable jusqu\'au 31 décembre 2027.</p>'
+        +'<p style="margin-top:22px;color:#555;font-size:14px">Ce code '+esc(P.c)+' peut aussi vous servir à vous, pour revenir voir la pièce. Il est valable pour une place, à vous de choisir à qui elle ira : pour vous, un ami… ou le patron 😀 Valable jusqu\'au 31 décembre 2027.</p>'
         +'<p>Encore merci, et à bientôt !</p>'
         +'<p>'+SIG+'</p></div>';
     }
@@ -220,7 +220,7 @@
       +'<p>Bonjour'+(P.p?' '+esc(P.p):'')+',</p>'
       +'<p>Merci d\'avoir pris une minute pour donner votre avis sur '+(TC?L_TC:L_OVR)+'.</p>'
       +'<p>Comme promis, voici votre code : <b style="font-size:18px;letter-spacing:2px">'+esc(P.c)+'</b></p>'
-      +(TC?'<p>Il vous offre 1 place pour la pièce '+L_OVR+' à '+esc(P.v)+'. Dès que la date sera fixée, je vous préviens et je renouvelle mon invitation. Pour réserver, il suffira de saisir ce code sur onvousrappellera.fr. Il est valable jusqu\'au 31 décembre 2027.</p>':'<p>Il vous offre 1 place pour mon autre spectacle, '+L_TC+', une conférence-spectacle sur l\'avenir des métiers, dès qu\'il passera à '+esc(P.v)+'. Pour réserver, il suffira de saisir ce code sur onvousrappellera.fr. Il est valable jusqu\'au 31 décembre 2027.</p>')
+      +(TC?'<p>Il vous offre 1 place pour la pièce '+L_OVR+' à '+esc(P.v)+'. Dès que la date sera fixée, je vous préviens et je renouvelle mon invitation. Pour réserver, il suffira de saisir ce code sur onvousrappellera.fr. Il est valable jusqu\'au 31 décembre 2027.</p>':'<p>Il vous offre 1 place pour '+L_OVR+' : pour revenir voir la pièce, ou pour l\'offrir à un proche. La ville et la date au choix, dans la limite des places disponibles. Pour réserver, il suffit de saisir ce code sur onvousrappellera.fr, ou d\'utiliser ce lien qui l\'intègre déjà : <a href="'+SITE+'/?code='+esc(P.c)+'">onvousrappellera.fr/?code='+esc(P.c)+'</a>. Il est valable jusqu\'au 31 décembre 2027.</p>')
       +'<p>Encore merci, et à bientôt !</p>'
       +'<p>'+SIG+'</p></div>';
   }
@@ -271,7 +271,7 @@
     var LIB={'TLS-1203':'Toulouse 2 décembre (Le 9)','PAR-1209-19':'Paris 9 décembre (Théâtre Clavel)','REN-1209-20':'Rennes 9 décembre (La Comédie de Rennes)','BOR-1210-2030':'Bordeaux 10 décembre (Théâtre Artisse)'};
     var f={ fait:{},
       /* le code n'est créé qu'une fois l'avis donné : 1 place, ligne de l'onglet « Billets cadeaux » lue par la billetterie */
-      ligneCode:[horo,P.c,'1',P.p||'',(P.n||'').toUpperCase(),P.m||'','','0',(TC?'Merci pour l\'avis — spectateur TOUS CHÔMEURS ? '+(LIB[P.s]||P.v)+' — 1 place offerte pour ON VOUS RAPPELLERA':'Merci pour l\'avis — spectateur OVR '+(LIB[P.s]||P.v)+(note>=4?' — 1 place : TOUS CHÔMEURS ? pour lui, ou ON VOUS RAPPELLERA à offrir':' — 1 place offerte pour TOUS CHÔMEURS ?'))],
+      ligneCode:[horo,P.c,'1',P.p||'',(P.n||'').toUpperCase(),P.m||'','','0',(TC?'Merci pour l\'avis — spectateur TOUS CHÔMEURS ? '+(LIB[P.s]||P.v)+' — 1 place offerte pour ON VOUS RAPPELLERA':'Merci pour l\'avis — spectateur OVR '+(LIB[P.s]||P.v)+' — 1 place ON VOUS RAPPELLERA (pour revenir ou à offrir), pas valable pour TOUS CHÔMEURS ?')],
       ligne:[horo,SPEC,P.v,pseudo,String(note),aime,H,P.s,((P.p||'')+' '+(P.n||'')).trim(),P.m||'',P.c,P.m?'envoyé':'pas d\'adresse'],
       ligneRH:(note>=4&&!TC)?[horo,P.c+'RH','1',P.p||'',(P.n||'').toUpperCase(),P.m||'','','0','Recommandation entreprise — spectateur OVR '+(LIB[P.s]||P.v)+' ('+note+'/5) — 1 place pour son patron, sa DRH ou une relation']:null,
       sujet:(note>=4&&!TC)?'Merci pour votre avis — une place à offrir':'',
