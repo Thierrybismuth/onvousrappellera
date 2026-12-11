@@ -87,7 +87,7 @@
     <div id="m-reco" class="hidden">
       <div class="bloc">
         <h3>🎁 Vous voulez faire découvrir la pièce à un proche ?</h3>
-        <p>Je vous offre un billet à lui donner : <b>1 place, la ville et la date de son choix</b> (dans la limite des places disponibles).</p>
+        <p>Je vous offre un billet à lui donner : <b>1 place à <span id="r-ville"></span>, à la date de son choix</b> (dans la limite des places disponibles).</p>
         <div class="code" id="r-code"></div>
         <p class="qui">Je lui envoie :</p>
         <div class="envoi"><a class="sms" id="p-sms" href="#">SMS</a><a id="p-wa" href="#">WhatsApp</a><a id="p-mail" href="#">Mail</a></div>
@@ -191,7 +191,7 @@
       ['p','e1','e2'].forEach(function(k){ g(k+'-sms').href=L[k].sms; g(k+'-wa').href=L[k].wa; g(k+'-mail').href=L[k].mail; });
       g('p-lien').href=L.lP; g('p-lien').textContent=L.lP.replace('https://','');
       ['m-code','m-promis','m-valable'].forEach(function(i){ g(i).classList.add('hidden'); });
-      g('m-offre').innerHTML='Ce même code peut aussi vous servir à vous, pour revenir voir la pièce. Il est valable pour une place, à vous de choisir à qui elle ira : pour vous, un ami… ou le patron 😀 Valable jusqu\'au 31 décembre 2027.';
+      g('r-ville').textContent=P.v; g('m-offre').innerHTML='Et si vous venez voir mon autre spectacle, '+L_TC+', saisissez ce même code en réservant : un cadeau surprise vous sera réservé à l\'entrée. Valable jusqu\'au 31 décembre 2027.';
       g('m-offre').className='petit'; g('m-offre').style.marginTop='18px';
       g('m-reco').classList.remove('hidden');
       g('m-offre').parentNode.insertBefore(g('m-offre'),g('m-reco').nextSibling);
@@ -199,7 +199,7 @@
     g('m-prenom').textContent=P.p||'';
     g('m-code').textContent=P.c;
     if(g('m-ville')) g('m-ville').textContent=P.v;
-    if(TC){ g('m-offre').innerHTML='1 place offerte pour '+L_TC+' : pour revenir le voir, ou pour l\'offrir à un proche. La date au choix, dans la limite des places disponibles.'; g('m-valable').innerHTML='Valable jusqu\'au 31 décembre 2027, à saisir dans le champ « Code » de la <a href="https://thierrybismuth.com/tous-chomeurs-grand-public.html">page de réservation de TOUS CHÔMEURS ?</a>.';  }
+    if(TC){ g('m-offre').innerHTML='1 place pour '+L_TC+' à '+esc(P.v)+', à offrir à un proche ou à votre patron pour lui faire découvrir le spectacle. La date au choix, dans la limite des places disponibles.<br><br>Et si vous venez voir '+L_OVR+', saisissez ce même code en réservant : un cadeau surprise vous sera réservé à l\'entrée.'; g('m-valable').innerHTML='Valable jusqu\'au 31 décembre 2027, à saisir dans le champ « Code » de la <a href="https://thierrybismuth.com/tous-chomeurs-grand-public.html">page de réservation de TOUS CHÔMEURS ?</a>.';  }
     g('m-mail').textContent=(P.m && mailOk)?('Je vous l\'envoie aussi par mail, à '+P.m+'.'):'Notez-le bien, ou faites une capture d\'écran.';
     g('merci').classList.remove('hidden');
     window.scrollTo({top:0,behavior:'smooth'});
@@ -212,13 +212,13 @@
         +'<p>Bonjour'+(P.p?' '+esc(P.p):'')+',</p>'
         +'<p>Merci d\'avoir pris une minute pour donner votre avis sur '+L_OVR+'.</p>'
         +'<p style="font-size:17px"><b>🎁 Vous voulez faire découvrir la pièce à un proche ?</b></p>'
-        +'<p>Je vous offre un billet à lui donner : 1 place, la ville et la date de son choix (dans la limite des places disponibles).<br>Le code : <b style="font-size:18px;letter-spacing:2px">'+esc(P.c)+'</b></p>'
+        +'<p>Je vous offre un billet à lui donner : 1 place à '+esc(P.v)+', à la date de son choix (dans la limite des places disponibles).<br>Le code : <b style="font-size:18px;letter-spacing:2px">'+esc(P.c)+'</b></p>'
         +'<p>Je lui envoie : <a '+A+' href="'+L.p.wa+'">par WhatsApp</a> · <a '+A+' href="'+L.p.mail+'">par mail</a><br>Ou je lui transmets ce lien, qui réserve avec le code déjà saisi : <a href="'+L.lP+'">'+L.lP.replace('https://','')+'</a></p>'
         +'<p style="font-size:17px;margin-top:22px"><b>🏢 Je veux en parler dans mon entreprise</b></p>'
         +'<p>La pièce se joue aussi en entreprise : conventions, séminaires, soirées d\'équipe. Votre patron, votre DRH, ou quelqu\'un qui recrute autour de vous, reçoit une présentation de la pièce et une place offerte pour venir la voir.</p>'
         +'<p>À mon patron ou à ma DRH : <a '+A+' href="'+L.e1.wa+'">par WhatsApp</a> · <a '+A+' href="'+L.e1.mail+'">par mail</a><br>'
         +'À quelqu\'un qui travaille en entreprise : <a '+A+' href="'+L.e2.wa+'">par WhatsApp</a> · <a '+A+' href="'+L.e2.mail+'">par mail</a></p>'
-        +'<p style="margin-top:22px;color:#555;font-size:14px">Ce code '+esc(P.c)+' peut aussi vous servir à vous, pour revenir voir la pièce. Il est valable pour une place, à vous de choisir à qui elle ira : pour vous, un ami… ou le patron 😀 Valable jusqu\'au 31 décembre 2027.</p>'
+        +'<p style="margin-top:22px;color:#555;font-size:14px">Et si vous venez voir mon autre spectacle, '+L_TC+', saisissez ce même code en réservant : un cadeau surprise vous sera réservé à l\'entrée. Valable jusqu\'au 31 décembre 2027.</p>'
         +'<p>Encore merci, et à bientôt !</p>'
         +'<p>'+SIG+'</p></div>';
     }
@@ -231,7 +231,7 @@
       +'<p>Bonjour'+(P.p?' '+esc(P.p):'')+',</p>'
       +'<p>Merci d\'avoir pris une minute pour donner votre avis sur '+(TC?L_TC:L_OVR)+'.</p>'
       +'<p>Comme promis, voici votre code : <b style="font-size:18px;letter-spacing:2px">'+esc(P.c)+'</b></p>'
-      +(TC?'<p>Il vous offre 1 place pour '+L_TC+' : pour revenir le voir, ou pour l\'offrir à un proche. La date au choix, dans la limite des places disponibles. Pour réserver, il suffit de saisir ce code dans le champ « Code » de la page <a href="https://thierrybismuth.com/tous-chomeurs-grand-public.html">thierrybismuth.com/tous-chomeurs-grand-public.html</a>. Il est valable jusqu\'au 31 décembre 2027.</p>':'<p>Il vous offre 1 place pour '+L_OVR+' : pour revenir voir la pièce, ou pour l\'offrir à un proche. La ville et la date au choix, dans la limite des places disponibles. Pour réserver, il suffit de saisir ce code sur onvousrappellera.fr, ou d\'utiliser ce lien qui l\'intègre déjà : <a href="'+SITE+'/?code='+esc(P.c)+'">onvousrappellera.fr/?code='+esc(P.c)+'</a>. Il est valable jusqu\'au 31 décembre 2027.</p>')
+      +(TC?'<p>Il vous offre 1 place pour '+L_TC+' à '+esc(P.v)+', à offrir à un proche ou à votre patron pour lui faire découvrir le spectacle. La date au choix, dans la limite des places disponibles. Pour réserver, il suffit de saisir ce code dans le champ « Code » de la page <a href="https://thierrybismuth.com/tous-chomeurs-grand-public.html">thierrybismuth.com/tous-chomeurs-grand-public.html</a>. Il est valable jusqu\'au 31 décembre 2027.</p><p>Et si vous venez voir '+L_OVR+', saisissez ce même code en réservant sur onvousrappellera.fr : un cadeau surprise vous sera réservé à l\'entrée.</p>':'<p>Il vous offre 1 place pour '+L_OVR+' : pour revenir voir la pièce, ou pour l\'offrir à un proche. La ville et la date au choix, dans la limite des places disponibles. Pour réserver, il suffit de saisir ce code sur onvousrappellera.fr, ou d\'utiliser ce lien qui l\'intègre déjà : <a href="'+SITE+'/?code='+esc(P.c)+'">onvousrappellera.fr/?code='+esc(P.c)+'</a>. Il est valable jusqu\'au 31 décembre 2027.</p>')
       +'<p>Encore merci, et à bientôt !</p>'
       +'<p>'+SIG+'</p></div>';
   }
