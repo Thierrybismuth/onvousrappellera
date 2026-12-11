@@ -193,7 +193,7 @@
     g('m-prenom').textContent=P.p||'';
     g('m-code').textContent=P.c;
     if(g('m-ville')) g('m-ville').textContent=P.v;
-    if(TC){ g('m-offre').innerHTML='1 place offerte pour la pièce '+L_OVR+' à '+esc(P.v)+' : dès que la date sera fixée, je vous préviens et je renouvelle mon invitation.';  }
+    if(TC){ g('m-offre').innerHTML='1 place offerte pour '+L_TC+' : pour revenir le voir, ou pour l\'offrir à un proche. La date au choix, dans la limite des places disponibles.'; g('m-valable').innerHTML='Valable jusqu\'au 31 décembre 2027, à saisir dans le champ « Code » de la <a href="https://thierrybismuth.com/tous-chomeurs-grand-public.html">page de réservation de TOUS CHÔMEURS ?</a>.';  }
     g('m-mail').textContent=(P.m && mailOk)?('Je vous l\'envoie aussi par mail, à '+P.m+'.'):'Notez-le bien, ou faites une capture d\'écran.';
     g('merci').classList.remove('hidden');
     window.scrollTo({top:0,behavior:'smooth'});
@@ -220,7 +220,7 @@
       +'<p>Bonjour'+(P.p?' '+esc(P.p):'')+',</p>'
       +'<p>Merci d\'avoir pris une minute pour donner votre avis sur '+(TC?L_TC:L_OVR)+'.</p>'
       +'<p>Comme promis, voici votre code : <b style="font-size:18px;letter-spacing:2px">'+esc(P.c)+'</b></p>'
-      +(TC?'<p>Il vous offre 1 place pour la pièce '+L_OVR+' à '+esc(P.v)+'. Dès que la date sera fixée, je vous préviens et je renouvelle mon invitation. Pour réserver, il suffira de saisir ce code sur onvousrappellera.fr. Il est valable jusqu\'au 31 décembre 2027.</p>':'<p>Il vous offre 1 place pour '+L_OVR+' : pour revenir voir la pièce, ou pour l\'offrir à un proche. La ville et la date au choix, dans la limite des places disponibles. Pour réserver, il suffit de saisir ce code sur onvousrappellera.fr, ou d\'utiliser ce lien qui l\'intègre déjà : <a href="'+SITE+'/?code='+esc(P.c)+'">onvousrappellera.fr/?code='+esc(P.c)+'</a>. Il est valable jusqu\'au 31 décembre 2027.</p>')
+      +(TC?'<p>Il vous offre 1 place pour '+L_TC+' : pour revenir le voir, ou pour l\'offrir à un proche. La date au choix, dans la limite des places disponibles. Pour réserver, il suffit de saisir ce code dans le champ « Code » de la page <a href="https://thierrybismuth.com/tous-chomeurs-grand-public.html">thierrybismuth.com/tous-chomeurs-grand-public.html</a>. Il est valable jusqu\'au 31 décembre 2027.</p>':'<p>Il vous offre 1 place pour '+L_OVR+' : pour revenir voir la pièce, ou pour l\'offrir à un proche. La ville et la date au choix, dans la limite des places disponibles. Pour réserver, il suffit de saisir ce code sur onvousrappellera.fr, ou d\'utiliser ce lien qui l\'intègre déjà : <a href="'+SITE+'/?code='+esc(P.c)+'">onvousrappellera.fr/?code='+esc(P.c)+'</a>. Il est valable jusqu\'au 31 décembre 2027.</p>')
       +'<p>Encore merci, et à bientôt !</p>'
       +'<p>'+SIG+'</p></div>';
   }
@@ -271,7 +271,7 @@
     var LIB={'TLS-1203':'Toulouse 2 décembre (Le 9)','PAR-1209-19':'Paris 9 décembre (Théâtre Clavel)','REN-1209-20':'Rennes 9 décembre (La Comédie de Rennes)','BOR-1210-2030':'Bordeaux 10 décembre (Théâtre Artisse)'};
     var f={ fait:{},
       /* le code n'est créé qu'une fois l'avis donné : 1 place, ligne de l'onglet « Billets cadeaux » lue par la billetterie */
-      ligneCode:[horo,P.c,'1',P.p||'',(P.n||'').toUpperCase(),P.m||'','','0',(TC?'Merci pour l\'avis — spectateur TOUS CHÔMEURS ? '+(LIB[P.s]||P.v)+' — 1 place offerte pour ON VOUS RAPPELLERA':'Merci pour l\'avis — spectateur OVR '+(LIB[P.s]||P.v)+' — 1 place ON VOUS RAPPELLERA (pour revenir ou à offrir), pas valable pour TOUS CHÔMEURS ?')],
+      ligneCode:[horo,P.c,'1',P.p||'',(P.n||'').toUpperCase(),P.m||'','','0',(TC?'Merci pour l\'avis — spectateur TOUS CHÔMEURS ? '+(LIB[P.s]||P.v)+' — 1 place TOUS CHÔMEURS ? (pour revenir ou à offrir), pas valable pour ON VOUS RAPPELLERA':'Merci pour l\'avis — spectateur OVR '+(LIB[P.s]||P.v)+' — 1 place ON VOUS RAPPELLERA (pour revenir ou à offrir), pas valable pour TOUS CHÔMEURS ?')],
       ligne:[horo,SPEC,P.v,pseudo,String(note),aime,H,P.s,((P.p||'')+' '+(P.n||'')).trim(),P.m||'',P.c,P.m?'envoyé':'pas d\'adresse'],
       ligneRH:(note>=4&&!TC)?[horo,P.c+'RH','1',P.p||'',(P.n||'').toUpperCase(),P.m||'','','0','Recommandation entreprise — spectateur OVR '+(LIB[P.s]||P.v)+' ('+note+'/5) — 1 place pour son patron, sa DRH ou une relation']:null,
       sujet:(note>=4&&!TC)?'Merci pour votre avis — une place à offrir':'',
