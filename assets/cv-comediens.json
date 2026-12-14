@@ -15,95 +15,6 @@
    "videos": []
   },
   {
-   "prenom": "Flavio",
-   "nom": "Coudon",
-   "ville": "Bordeaux",
-   "troupe": "",
-   "portrait": "https://onvousrappellera.fr/assets/comediens/flavio-coudon-1zq9jnacgqct.jpg?v=1791987028517",
-   "photos": [
-    "https://onvousrappellera.fr/assets/comediens/flavio-coudon-1zq9jnacgqct.jpg?v=1791987028517"
-   ],
-   "personnage": "Pascal",
-   "parcours": [],
-   "videos": []
-  },
-  {
-   "prenom": "Kenzo",
-   "nom": "Mavaut",
-   "ville": "Bordeaux",
-   "troupe": "",
-   "portrait": "https://onvousrappellera.fr/assets/comediens/kenzo-mavaut-17ambgzrhvfr.jpg?v=1791784809565",
-   "photos": [
-    "https://onvousrappellera.fr/assets/comediens/kenzo-mavaut-17ambgzrhvfr.jpg?v=1791784809565"
-   ],
-   "personnage": "Julien",
-   "parcours": [],
-   "videos": []
-  },
-  {
-   "prenom": "Lisa",
-   "nom": "Bergerot",
-   "ville": "Bordeaux",
-   "troupe": "",
-   "portrait": "https://onvousrappellera.fr/assets/comediens/lisa-bergerot-1jg4ov5a91tb.jpg?v=1791784809565",
-   "photos": [
-    "https://onvousrappellera.fr/assets/comediens/lisa-bergerot-1jg4ov5a91tb.jpg?v=1791784809565"
-   ],
-   "personnage": "Johana",
-   "parcours": [],
-   "videos": []
-  },
-  {
-   "prenom": "Sandrine",
-   "nom": "Coucaud",
-   "ville": "Bordeaux",
-   "troupe": "",
-   "portrait": "https://onvousrappellera.fr/assets/comediens/sandrine-coucaud-1doionta126i.jpg?v=1791784809565",
-   "photos": [
-    "https://onvousrappellera.fr/assets/comediens/sandrine-coucaud-1doionta126i.jpg?v=1791784809565",
-    "https://onvousrappellera.fr/assets/comediens/sandrine-coucaud-1k7ktww95bat.jpg?v=1791784809565"
-   ],
-   "personnage": "Danielle + Dominique",
-   "parcours": [],
-   "videos": []
-  },
-  {
-   "prenom": "Victor",
-   "nom": "Chevrel",
-   "ville": "Bordeaux",
-   "troupe": "",
-   "portrait": "https://onvousrappellera.fr/assets/comediens/victor-chevrel-1bddrt7vjmq3.jpg?v=1791784809565",
-   "photos": [
-    "https://onvousrappellera.fr/assets/comediens/victor-chevrel-1bddrt7vjmq3.jpg?v=1791784809565",
-    "https://drive.google.com/file/d/1AIre3LMlICWoWnmxpyvtx9fru44pZE45/view"
-   ],
-   "personnage": "Pascal",
-   "parcours": [],
-   "videos": []
-  },
-  {
-   "prenom": "Laure",
-   "nom": "Duclercq",
-   "ville": "Lille",
-   "troupe": "",
-   "portrait": "",
-   "photos": [],
-   "personnage": "Danielle + Dominique",
-   "parcours": [],
-   "videos": []
-  },
-  {
-   "prenom": "Violaine",
-   "nom": "Verein",
-   "ville": "Lille",
-   "troupe": "",
-   "portrait": "",
-   "photos": [],
-   "personnage": "Delphine",
-   "parcours": [],
-   "videos": []
-  },
-  {
    "prenom": "Caroline",
    "nom": "Larose",
    "ville": "Lyon",
@@ -210,19 +121,6 @@
    "videos": []
   },
   {
-   "prenom": "Bertrand",
-   "nom": "Laumonier",
-   "ville": "Montpellier",
-   "troupe": "",
-   "portrait": "https://onvousrappellera.fr/assets/comediens/bertrand-laumonier-16n6talosn61.jpg?v=1791987028517",
-   "photos": [
-    "https://onvousrappellera.fr/assets/comediens/bertrand-laumonier-16n6talosn61.jpg?v=1791987028517"
-   ],
-   "personnage": "Pascal",
-   "parcours": [],
-   "videos": []
-  },
-  {
    "prenom": "Elisabeth",
    "nom": "Bon",
    "ville": "Montpellier",
@@ -314,17 +212,6 @@
     "https://drive.google.com/file/d/1e7SPthyV7mO54O9np9Kyg3kv3vzzrInu/view"
    ],
    "personnage": "Delphine + Danielle",
-   "parcours": [],
-   "videos": []
-  },
-  {
-   "prenom": "Vincent",
-   "nom": "Blin",
-   "ville": "Nantes",
-   "troupe": "",
-   "portrait": "",
-   "photos": [],
-   "personnage": "Pascal",
    "parcours": [],
    "videos": []
   },
@@ -730,19 +617,6 @@
     "https://onvousrappellera.fr/assets/comediens/xavier-lescot-11fdxvh8ntez.jpg?v=1791988115963"
    ],
    "personnage": "Pascal",
-   "parcours": [],
-   "videos": []
-  },
-  {
-   "prenom": "Ocellina",
-   "nom": "Coudé",
-   "ville": "Toulouse",
-   "troupe": "",
-   "portrait": "https://onvousrappellera.fr/assets/comediens/ocellina-coude-10xlz4bboi5p.png?v=1791176499089",
-   "photos": [
-    "https://onvousrappellera.fr/assets/comediens/ocellina-coude-10xlz4bboi5p.png?v=1791176499089"
-   ],
-   "personnage": "Johana + Julia",
    "parcours": [],
    "videos": []
   }
