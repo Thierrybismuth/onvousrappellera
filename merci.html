@@ -15,6 +15,14 @@
   .ok h2{margin:0 0 6px;color:#1e8e3e;font-size:22px}
   .seance{margin-top:18px;border-radius:12px;background:#fff6d6;padding:14px 16px;display:none}
   .seance b{color:#d12a2f}
+  .seance{background:#fff;border:4px solid #d12a2f;text-align:center;padding:18px 14px}
+  .seance .lbl{font-size:13px;letter-spacing:2px;color:#d12a2f;font-weight:bold;text-transform:uppercase}
+  .seance .th{font-size:32px;line-height:1.15;font-weight:900;color:#d12a2f;margin:6px 0 4px;text-transform:uppercase}
+  .seance .ad{font-size:17px;font-weight:bold;color:#161616}
+  .seance .qd{font-size:18px;margin-top:10px;color:#161616}
+  .seance .pas{margin-top:12px;background:#fde8e8;border-radius:8px;padding:8px 10px;font-size:15px;color:#a3001b;font-weight:bold}
+  .spam{margin-top:18px;border:3px solid #d00000;background:#fff0f0;border-radius:12px;padding:16px;color:#d00000;font-size:18px;font-weight:bold;line-height:1.4}
+  .spam small{display:block;margin-top:6px;font-size:15px;font-weight:normal;color:#a3001b}
   .test{margin-top:14px;font-size:13px;color:#8a5a00;display:none}
   p.small{font-size:14px;color:#555}
   a{color:#d12a2f;font-weight:bold}
@@ -32,10 +40,10 @@
 <main>
   <div class="ok">
     <h2>Paiement reçu, merci !</h2>
-    <p>Vos billets numérotés arrivent par mail dans quelques minutes (pensez à vérifier vos courriers indésirables).</p>
-    <p><b>C'est ce mail avec vos billets que vous présenterez à l'entrée</b>, sur votre téléphone ou imprimé.</p>
+    <p>Vos billets numérotés arrivent par mail dans quelques minutes. <b>C'est ce mail avec vos billets que vous présenterez à l'entrée</b>, sur votre téléphone ou imprimé.</p>
   </div>
   <div class="seance" id="seance"></div>
+  <div class="spam">⚠️ Attention : le mail avec vos billets risque d'arriver dans vos SPAMS (courriers indésirables).<small>Vérifiez votre dossier Spams / Indésirables (et l'onglet « Promotions » sur Gmail). Pas de mail d'ici 15 minutes ? Écrivez à contact@onvousrappellera.fr ou appelez le 06 10 70 30 90.</small></div>
   <p class="test" id="test">Paiement de test (séance interne).</p>
   <div class="ok" id="cadeau-ok" style="display:none"><h2>🎁 Votre document cadeau</h2><p>À imprimer et à offrir : il fait office de billet. Vous le retrouvez aussi dans le mail de vos billets.</p><p><a id="cadeau-lien" target="_blank" rel="noopener"><b>Ouvrir le document cadeau</b></a></p></div>
   <div id="fe-retour"></div>
@@ -85,7 +93,9 @@
   fetch('/seances.json?j='+Date.now()).then(function(r){return r.json();}).then(function(d){
     var x=(d.seances||[]).filter(function(z){return z.code===s;})[0]; if(!x) return;
     var e=document.getElementById('seance');
-    e.innerHTML='<b>'+x.ville+'</b> — '+x.jour+' · '+x.heure+(x.precision?' ('+x.precision+')':'')+'<br>'+(x.theatre==='Le 9'?'Cabaret Le 9':x.theatre)+', '+x.adresse;
+    var thN=(x.theatre==='Le 9'?'Cabaret Le 9':x.theatre);
+    var autres=(d.seances||[]).filter(function(z){return z.ville===x.ville && z.theatre && z.theatre!==x.theatre;}).map(function(z){return z.theatre;}).filter(function(v,i,a){return a.indexOf(v)===i;});
+    e.innerHTML='<div class="lbl">Votre théâtre</div><div class="th">'+thN+'</div><div class="ad">📍 '+x.adresse+'</div><div class="qd"><b>'+x.jour+' · '+x.heure+'</b>'+(x.precision?' ('+x.precision+')':'')+'</div>'+(autres.length?'<div class="pas">⚠️ Ne vous trompez pas de salle : ce n\'est PAS au '+autres.join(' ni au ')+'.</div>':'');
     e.style.display='block';
     ville=x.ville; lien=TC?(s==='REN-0119-2030'?'https://thierrybismuth.com/tous-chomeurs-grand-public.html':'https://onvousrappellera.fr/?seance=BOR-1210-2030'):BDR?BDRURL:'https://onvousrappellera.fr/?ville='+encodeURIComponent(x.ville); majPartage();
     if(/d[iî]ner|restaurant/i.test(x.precision||'')){ var dn=document.getElementById('diner'); dn.innerHTML='<b>Envie de dîner sur place ?</b> Le restaurant vous accueille dès 19h pour l\'apéro et le '+(/Le 9/.test(x.theatre||'')&&window.carte9?carte9('dîner à la carte'):'dîner')+', avant le lever de rideau à '+x.heure+'.'; dn.style.display='block'; }
