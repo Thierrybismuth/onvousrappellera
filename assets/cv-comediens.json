@@ -2,19 +2,6 @@
  "maj": "2026-11-22T07:45:44.930468Z",
  "comediens": [
   {
-   "prenom": "Brigitte",
-   "nom": "Du Bois Saint Sévrin",
-   "ville": "Bordeaux",
-   "troupe": "",
-   "portrait": "https://onvousrappellera.fr/assets/comediens/brigitte-du-bois-saint-sevrin-1v2gpokthle1.jpg?v=1791987028517",
-   "photos": [
-    "https://onvousrappellera.fr/assets/comediens/brigitte-du-bois-saint-sevrin-1v2gpokthle1.jpg?v=1791987028517"
-   ],
-   "personnage": "Delphine",
-   "parcours": [],
-   "videos": []
-  },
-  {
    "prenom": "Caroline",
    "nom": "Larose",
    "ville": "Lyon",
