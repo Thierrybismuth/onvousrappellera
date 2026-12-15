@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-15T15:15:44.122Z",
+ "maj": "2026-12-15T15:18:19.500Z",
  "seances": [
   {
    "code": "PAR-1202-19",
@@ -127,7 +127,7 @@
    "troupe": "",
    "theatre": "Cabaret Le 9",
    "adresse": "9 rue Lejeune, 31000 Toulouse",
-   "jauge": 150,
+   "jauge": 140,
    "precision": "TOUS CHÔMEURS ? — seul-en-scène de Thierry Bismuth",
    "confirmee": true
   },
