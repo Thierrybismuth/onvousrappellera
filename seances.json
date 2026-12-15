@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-03T19:59:00.508Z",
+ "maj": "2026-12-15T15:15:44.122Z",
  "seances": [
   {
    "code": "PAR-1202-19",
@@ -110,11 +110,50 @@
    "ville": "Rennes",
    "date": "2027-01-19",
    "jour": "Mardi 19 janvier 2027",
-   "heure": "20h30",
+   "heure": "19h30",
    "troupe": "",
    "theatre": "La Comédie de Rennes",
    "adresse": "31 rue Xavier Grall, 35700 Rennes",
    "jauge": 140,
+   "precision": "TOUS CHÔMEURS ? — seul-en-scène de Thierry Bismuth",
+   "confirmee": true
+  },
+  {
+   "code": "TLS-0121-2030",
+   "ville": "Toulouse",
+   "date": "2027-01-21",
+   "jour": "Jeudi 21 janvier 2027",
+   "heure": "20h30",
+   "troupe": "",
+   "theatre": "Cabaret Le 9",
+   "adresse": "9 rue Lejeune, 31000 Toulouse",
+   "jauge": 150,
+   "precision": "TOUS CHÔMEURS ? — seul-en-scène de Thierry Bismuth",
+   "confirmee": true
+  },
+  {
+   "code": "PAR-0125-19",
+   "ville": "Paris",
+   "date": "2027-01-25",
+   "jour": "Lundi 25 janvier 2027",
+   "heure": "19h",
+   "troupe": "",
+   "theatre": "Théâtre Clavel",
+   "adresse": "3 rue Clavel, 75019 Paris",
+   "jauge": 120,
+   "precision": "TOUS CHÔMEURS ? — seul-en-scène de Thierry Bismuth",
+   "confirmee": true
+  },
+  {
+   "code": "BOR-0128-1930",
+   "ville": "Bordeaux",
+   "date": "2027-01-28",
+   "jour": "Jeudi 28 janvier 2027",
+   "heure": "19h30",
+   "troupe": "",
+   "theatre": "Théâtre Artisse",
+   "adresse": "29 rue Ausone, 33000 Bordeaux",
+   "jauge": 49,
    "precision": "TOUS CHÔMEURS ? — seul-en-scène de Thierry Bismuth",
    "confirmee": true
   }
