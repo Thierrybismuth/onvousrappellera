@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-15T15:18:19.500Z",
+ "maj": "2026-12-17T11:36:06.735Z",
  "seances": [
   {
    "code": "PAR-1202-19",
@@ -149,11 +149,37 @@
    "ville": "Bordeaux",
    "date": "2027-01-28",
    "jour": "Jeudi 28 janvier 2027",
-   "heure": "19h30",
+   "heure": "18h30",
    "troupe": "",
    "theatre": "Théâtre Artisse",
    "adresse": "29 rue Ausone, 33000 Bordeaux",
    "jauge": 49,
+   "precision": "TOUS CHÔMEURS ? — seul-en-scène de Thierry Bismuth",
+   "confirmee": true
+  },
+  {
+   "code": "BOR-0128-21",
+   "ville": "Bordeaux",
+   "date": "2027-01-28",
+   "jour": "Jeudi 28 janvier 2027",
+   "heure": "21h",
+   "troupe": "",
+   "theatre": "Théâtre Artisse",
+   "adresse": "29 rue Ausone, 33000 Bordeaux",
+   "jauge": 49,
+   "precision": "TOUS CHÔMEURS ? — seul-en-scène de Thierry Bismuth",
+   "confirmee": true
+  },
+  {
+   "code": "NIC-0210-19",
+   "ville": "Nice",
+   "date": "2027-02-10",
+   "jour": "Mercredi 10 février 2027",
+   "heure": "19h",
+   "troupe": "",
+   "theatre": "Espace Magnan",
+   "adresse": "31 rue Louis de Coppet, 06000 Nice",
+   "jauge": 149,
    "precision": "TOUS CHÔMEURS ? — seul-en-scène de Thierry Bismuth",
    "confirmee": true
   }
