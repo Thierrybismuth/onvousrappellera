@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-17T11:36:06.735Z",
+ "maj": "2026-12-17T17:29:22.913Z",
  "seances": [
   {
    "code": "PAR-1202-19",
@@ -141,6 +141,19 @@
    "theatre": "Théâtre Clavel",
    "adresse": "3 rue Clavel, 75019 Paris",
    "jauge": 120,
+   "precision": "TOUS CHÔMEURS ? — seul-en-scène de Thierry Bismuth",
+   "confirmee": true
+  },
+  {
+   "code": "LYO-0127-19",
+   "ville": "Lyon",
+   "date": "2027-01-27",
+   "jour": "Mercredi 27 janvier 2027",
+   "heure": "19h",
+   "troupe": "",
+   "theatre": "Le Croiseur",
+   "adresse": "4 rue Croix-Barret, 69007 Lyon",
+   "jauge": 80,
    "precision": "TOUS CHÔMEURS ? — seul-en-scène de Thierry Bismuth",
    "confirmee": true
   },
