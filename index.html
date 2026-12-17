@@ -679,7 +679,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
     <div id="f-resa" style="display:none">
       <div class="fgrid"><div class="field"><label for="f-places">Nombre de places</label><input id="f-places" type="number" min="1" value="1"><div id="f-places-min" style="display:none;color:#d62828;font-size:.85rem;margin-top:.4rem">Si vous prenez l'option entreprise pour pitcher sur scène, vous devez prendre au moins 10 billets. Si vous voulez juste venir en équipe, passez par les billets unitaires et mettez le nombre que vous souhaitez.</div></div></div>
       <div class="tarifs">
-        <label class="tarif star"><input type="radio" name="tarif" value="partenaire" checked><span id="t-norm-txt"><b>Tarif normal — 20&nbsp;€</b> · placement libre</span></label>
+        <label class="tarif star"><input type="radio" name="tarif" value="partenaire" checked><span id="t-norm-txt"><b>Tarif normal — <span class="pn">20</span>&nbsp;€</b> · placement libre</span></label>
         <label class="tarif"><input type="radio" name="tarif" value="reduit"><span id="t-red-txt"><b>Tarif réduit — 15&nbsp;€</b> · placement libre (étudiants, demandeurs d'emploi…)</span></label>
         <p id="red-accord" style="display:none;margin:.1rem 0 .6rem 1.8rem;color:#444;font-size:.78rem;line-height:1.4">✔ J’autorise que mes informations soient partagées avec des acteurs susceptibles d’accélérer mon retour à l’emploi.</p>
         <label id="t-ent" style="display:block;margin:1rem 0;padding:12px 14px;border:2px solid var(--accent);background:#fff;font-size:.9rem;line-height:1.45;color:#333;cursor:pointer;text-transform:none;letter-spacing:0;font-weight:400"><b style="display:block;font-size:1.05rem;color:var(--accent);margin-bottom:.4rem">Vous avez un poste à pourvoir ?</b><input type="checkbox" id="f-recruteur" style="display:inline-block;width:18px;height:18px;margin:0 6px 0 0;padding:0;vertical-align:-4px;accent-color:#d8281f"><span><b>Je recrute</b> : je réserve l’un des 6 créneaux sur scène pour présenter mon offre d’emploi (5 minutes, avant le lever de rideau). C’est gratuit, quel que soit votre tarif.<span id="t-ent-txt" style="display:none"></span><b id="t-ent-slots" style="display:none"></b></span></label>
@@ -946,7 +946,7 @@ document.addEventListener('DOMContentLoaded',function(){
            ville:g('f-ville').value, date:(g('f-date').value==='__autre'?'':g('f-date').value),
            entreprise:'', fonction:'', cadre:'', places:'',
            info:true, partenaire:g('f-part').checked};
-    var PRIX={partenaire:20, reduit:15, privilege:50}, LIB={partenaire:'Tarif normal', reduit:'Tarif réduit', privilege:'Offre Privilège'};
+    var PRIX={partenaire:(Date.now()>=Date.parse('2026-12-18T23:00:00Z')?25:20), reduit:15, privilege:50}, LIB={partenaire:'Tarif normal', reduit:'Tarif réduit', privilege:'Offre Privilège'};
     if(enResa()){ var tf=tarifChoisi();
       p.places=String(Math.max(1,parseInt(g('f-places').value,10)||1));
       p.tarif=LIB[tf]; p.prix=PRIX[tf]; p.partenaire=g('f-accord').checked;
@@ -1331,13 +1331,13 @@ window.PROP_LIVE=true;
   if(e){
    g('soiree-prog').innerHTML=(e.ent?'<p style="margin:.3rem 0"><b style="color:var(--accent)">'+e.ent+'</b> — Des entreprises, des associations ou des fédérations professionnelles viennent se présenter et présenter leurs opportunités d’emploi, 30 minutes avant le lever de rideau. Les spectateurs en recherche d’emploi viennent y assister.</p>':'')+(e.pres&&!e.ent?'<p style="margin:.3rem 0"><b style="color:var(--accent)">'+e.pres+' – '+e.piece+'</b> — plusieurs associations prennent la parole pour se présenter aux participants.</p>':'')+'<p style="margin:.3rem 0"><b style="color:var(--accent)">'+e.piece+'</b> — La pièce.</p>'+(e.diner?'<p style="margin:.3rem 0"><b style="color:var(--accent)">En option, dès '+e.diner+'</b> — pour ceux qui le souhaitent, '+(e.carte&&window.carte9?carte9('dîner à la carte'):'dîner')+' sur place avant la pièce.</p>':'')+(e.bar?'<p style="margin:.3rem 0"><b style="color:var(--accent)">Après</b> — '+e.bar+'</p>':'');
    var dw=g('f-diner-wrap'); if(dw){ dw.style.display=(e.carte&&e.diner)?'flex':'none'; if(!e.carte) g('f-diner').checked=false; g('f-diner-txt').innerHTML='En option : je viens aussi dîner à partir de '+e.diner+' ('+(window.carte9?carte9('voir la carte'):'à la carte')+'). <span style="color:#6b7280">Sans engagement, réglé sur place : c\'est juste pour prévenir le restaurant.</span>'; }
-   g('t-norm-txt').innerHTML=(!e.ent&&e.diner)?'<b>Tarif normal — 20&nbsp;€</b> · placement libre<br>Arrivée au plus tard à <b>'+e.piece+'</b> pour le lever de rideau (dîner en option dès '+e.diner+').':'<b>Tarif normal — 20&nbsp;€</b> · placement libre<br>Arrivée à partir de <b>'+(e.diner||e.ent)+'</b>'+(e.diner?' pour le '+(e.carte&&window.carte9?carte9('dîner'):'dîner'):'')+', et au plus tard à <b>'+e.piece+'</b> pour le lever de rideau.';
+   g('t-norm-txt').innerHTML=(!e.ent&&e.diner)?'<b>Tarif normal — '+(Date.now()>=Date.parse('2026-12-18T23:00:00Z')?25:20)+'&nbsp;€</b> · placement libre<br>Arrivée au plus tard à <b>'+e.piece+'</b> pour le lever de rideau (dîner en option dès '+e.diner+').':'<b>Tarif normal — '+(Date.now()>=Date.parse('2026-12-18T23:00:00Z')?25:20)+'&nbsp;€</b> · placement libre<br>Arrivée à partir de <b>'+(e.diner||e.ent)+'</b>'+(e.diner?' pour le '+(e.carte&&window.carte9?carte9('dîner'):'dîner'):'')+', et au plus tard à <b>'+e.piece+'</b> pour le lever de rideau.';
    g('t-red-txt').innerHTML=e.ent?'<b>Tarif réduit (demandeurs d’emploi et étudiants) — 15&nbsp;€</b> · placement libre<br>Arrivée au plus tard à <b>'+e.ent+'</b> pour assister à la présentation d’employeurs.':'<b>Tarif réduit (demandeurs d’emploi et étudiants) — 15&nbsp;€</b> · placement libre · justificatif à présenter à l’entrée';
    g('t-ent-txt').innerHTML='<br>Je réserve 10 places et je présente mes offres d’emploi sur scène à <b>'+(e.ent||e.pres)+'</b>'+(e.pres&&!e.ent?', une demi-heure avant le lever de rideau':'')+'. ';
    var l=5-(PRIS[s.c]||0); g('t-ent-slots').textContent=l>0?'Il reste au moins une des 5 places.':'Les 5 places sont déjà prises.';
   } else {
    if(g('f-diner')) g('f-diner').checked=false;
-   g('t-norm-txt').innerHTML='<b>Tarif normal — 20&nbsp;€</b> · placement libre';
+   g('t-norm-txt').innerHTML='<b>Tarif normal — '+(Date.now()>=Date.parse('2026-12-18T23:00:00Z')?25:20)+'&nbsp;€</b> · placement libre';
    g('t-red-txt').innerHTML='<b>Tarif réduit — 15&nbsp;€</b> · placement libre (étudiants, demandeurs d’emploi…)';
    var x=document.querySelector('input[name=tarif][value=entreprise]'); if(x&&x.checked){ document.querySelector('input[name=tarif][value=partenaire]').checked=true; }
   }
@@ -1517,5 +1517,6 @@ window.PROP_LIVE=true;
 </script>
 
 
+<script>document.querySelectorAll('.pn').forEach(function(e){e.textContent=(Date.now()>=Date.parse('2026-12-18T23:00:00Z')?25:20);});</script>
 </body>
 </html>
