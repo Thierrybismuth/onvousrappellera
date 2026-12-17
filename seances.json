@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-17T17:29:22.913Z",
+ "maj": "2026-12-17T17:37:24.879Z",
  "seances": [
   {
    "code": "PAR-1202-19",
@@ -149,7 +149,7 @@
    "ville": "Lyon",
    "date": "2027-01-27",
    "jour": "Mercredi 27 janvier 2027",
-   "heure": "19h",
+   "heure": "19h30",
    "troupe": "",
    "theatre": "Le Croiseur",
    "adresse": "4 rue Croix-Barret, 69007 Lyon",
@@ -188,7 +188,7 @@
    "ville": "Nice",
    "date": "2027-02-10",
    "jour": "Mercredi 10 février 2027",
-   "heure": "19h",
+   "heure": "19h30",
    "troupe": "",
    "theatre": "Espace Magnan",
    "adresse": "31 rue Louis de Coppet, 06000 Nice",
