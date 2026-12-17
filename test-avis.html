@@ -69,8 +69,11 @@
       <div class="graduation"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
     </div>
 
-    <label class="l" for="aime">Qu'avez-vous aimé ?</label>
+    <label class="l" for="aime">Ce que j'ai aimé</label>
     <textarea id="aime" rows="3" maxlength="400"></textarea>
+
+    <label class="l" for="ameliorer">Ce qu'il vous reste à améliorer <small>(ne sera pas publié)</small></label>
+    <textarea id="ameliorer" rows="3" maxlength="400"></textarea>
 
     <button type="submit" class="go" id="go">J'envoie mon avis</button>
     <div class="err" id="err"></div>
@@ -157,7 +160,7 @@
     if(TC){ g('affiche').src='/images/tous-chomeurs-affiche-2036.jpg'; g('affiche').alt='Affiche de TOUS CHÔMEURS ?'; document.title='Votre avis — TOUS CHÔMEURS ?'; }
     g('sous-titre').innerHTML='Vous avez vu <span class="titre">'+SPEC+'</span> à '+esc(P.v)+'.<br>Qu\'en avez-vous pensé ?';
     g('pseudo').value=(P.p?P.p+(P.n?' '+P.n.charAt(0).toUpperCase()+'.':''):'');
-    try{ var b=JSON.parse(lsGet('ovr-avis-brouillon-'+H)||'null'); if(b){ if(b.p) g('pseudo').value=b.p; if(b.t) g('aime').value=b.t; if(b.n){ g('note').value=b.n; touche=true; majNote(); } } }catch(e){}
+    try{ var b=JSON.parse(lsGet('ovr-avis-brouillon-'+H)||'null'); if(b){ if(b.p) g('pseudo').value=b.p; if(b.t) g('aime').value=b.t; if(b.a) g('ameliorer').value=b.a; if(b.n){ g('note').value=b.n; touche=true; majNote(); } } }catch(e){}
     g('form').classList.remove('hidden');
   }).catch(ko);
 
@@ -228,8 +231,8 @@
   /* SAUVEGARDE (09/12) : tout ce que le spectateur écrit est gardé sur son téléphone dès la frappe ;
      à l'envoi, l'avis entre dans une file gardée sur le téléphone, et n'en sort que quand les 4 étapes ont réussi :
      code créé, mail du code, ligne « Avis spectateurs », copie de sauvegarde par mail à Thierry. Nouvel essai toutes les minutes tant que la page est ouverte, et à chaque réouverture du lien. */
-  function brouillon(){ if(!H) return; lsSet('ovr-avis-brouillon-'+H,JSON.stringify({p:g('pseudo').value,t:g('aime').value,n:touche?g('note').value:''})); }
-  ['pseudo','aime'].forEach(function(i){ g(i).addEventListener('input',brouillon); });
+  function brouillon(){ if(!H) return; lsSet('ovr-avis-brouillon-'+H,JSON.stringify({p:g('pseudo').value,t:g('aime').value,a:g('ameliorer').value,n:touche?g('note').value:''})); }
+  ['pseudo','aime','ameliorer'].forEach(function(i){ g(i).addEventListener('input',brouillon); });
   g('note').addEventListener('change',brouillon);
 
   function lireFile(){ try{ return JSON.parse(lsGet('ovr-avis-file-'+H)||'null'); }catch(e){ return null; } }
@@ -248,7 +251,7 @@
       .catch(function(){})
       .then(function(){ return etape(f,'mailCode',function(){ return f.mail ? post(MAIL,{to:f.mail,subject:f.sujet||'Merci pour votre avis — votre place offerte',body:f.corps},2).then(okMail) : Promise.resolve(); }); })
       .catch(function(){})
-      .then(function(){ return etape(f,'avis',function(){ return post(GW,{action:'append',spreadsheetId:SHEET,range:"'Avis spectateurs'!A:L",valueInputOption:'RAW',values:[f.ligne]},3).then(okAppend); }); })
+      .then(function(){ return etape(f,'avis',function(){ return post(GW,{action:'append',spreadsheetId:SHEET,range:"'Avis spectateurs'!A:M",valueInputOption:'RAW',values:[f.ligne]},3).then(okAppend); }); })
       .catch(function(){})
       .then(function(){ return etape(f,'copie',function(){ return post(MAIL,{to:'bismuththierry@gmail.com',subject:'Sauvegarde avis '+(TC?'TOUS CHÔMEURS ?':'OVR')+' — '+f.ligne[2]+' — '+f.ligne[4]+'/5 — '+f.ligne[3],body:copie},2).then(okMail); }); })
       .catch(function(){})
@@ -265,14 +268,14 @@
     e.preventDefault(); if(envoye) return;
     g('err').textContent='';
     if(!touche){ g('err').textContent='Choisissez votre note en faisant glisser le curseur.'; return; }
-    var pseudo=g('pseudo').value.trim()||'Un spectateur', note=parseInt(g('note').value,10), aime=g('aime').value.trim();
+    var pseudo=g('pseudo').value.trim()||'Un spectateur', note=parseInt(g('note').value,10), aime=g('aime').value.trim(), amel=g('ameliorer').value.trim();
     envoye=true; g('go').disabled=true; g('go').textContent='Envoi en cours…';
     var horo=new Date().toLocaleString('fr-FR',{timeZone:'Europe/Paris'});
     var LIB={'TLS-1203':'Toulouse 2 décembre (Le 9)','PAR-1209-19':'Paris 9 décembre (Théâtre Clavel)','REN-1209-20':'Rennes 9 décembre (La Comédie de Rennes)','BOR-1210-2030':'Bordeaux 10 décembre (Théâtre Artisse)'};
     var f={ fait:{},
       /* le code n'est créé qu'une fois l'avis donné : 1 place, ligne de l'onglet « Billets cadeaux » lue par la billetterie */
       ligneCode:[horo,P.c,'1',P.p||'',(P.n||'').toUpperCase(),P.m||'','','0',(TC?'Merci pour l\'avis — spectateur TOUS CHÔMEURS ? '+(LIB[P.s]||P.v)+' — 1 place offerte pour ON VOUS RAPPELLERA':'Merci pour l\'avis — spectateur OVR '+(LIB[P.s]||P.v)+(note>=4?' — 1 place : TOUS CHÔMEURS ? pour lui, ou ON VOUS RAPPELLERA à offrir':' — 1 place offerte pour TOUS CHÔMEURS ?'))],
-      ligne:[horo,SPEC,P.v,pseudo,String(note),aime,H,P.s,((P.p||'')+' '+(P.n||'')).trim(),P.m||'',P.c,P.m?'envoyé':'pas d\'adresse'],
+      ligne:[horo,SPEC,P.v,pseudo,String(note),aime,H,P.s,((P.p||'')+' '+(P.n||'')).trim(),P.m||'',P.c,P.m?'envoyé':'pas d\'adresse',amel],
       ligneRH:(note>=4&&!TC)?[horo,P.c+'RH','1',P.p||'',(P.n||'').toUpperCase(),P.m||'','','0','Recommandation entreprise — spectateur OVR '+(LIB[P.s]||P.v)+' ('+note+'/5) — 1 place pour son patron, sa DRH ou une relation']:null,
       sujet:(note>=4&&!TC)?'Merci pour votre avis — une place à offrir':'',
       mail:P.m||'', corps:corpsCode(note) };
@@ -283,7 +286,7 @@
       lsSet('ovr-avis-mail-'+H,(r&&r.fait.mailCode&&P.m)?'1':'0');
       merci(!!(r&&r.fait.mailCode&&P.m),note);
       if(!tout){
-        var corpsMailto='Mon avis sur '+SPEC+' ('+P.v+') : '+note+'/5 — '+pseudo+(aime?' — '+aime:'')+' — code '+P.c;
+        var corpsMailto='Mon avis sur '+SPEC+' ('+P.v+') : '+note+'/5 — '+pseudo+(aime?' — '+aime:'')+(amel?' — À améliorer : '+amel:'')+' — code '+P.c;
         g('m-mail').innerHTML='La connexion est mauvaise : votre avis est gardé sur votre téléphone et partira tout seul dès qu\'elle reviendra (laissez cette page ouverte un instant).<br>Pour être sûr, vous pouvez aussi <a href="mailto:contact@onvousrappellera.fr?subject='+encodeURIComponent('Mon avis — ON VOUS RAPPELLERA')+'&body='+encodeURIComponent(corpsMailto)+'">me l\'envoyer par mail</a>.';
       }
     });
