@@ -30,6 +30,7 @@ input,select{width:100%;font:16px Outfit,sans-serif;padding:10px;border:1px soli
 .deux{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
 button{margin-top:18px;width:100%;font:700 18px Outfit,sans-serif;padding:14px;border:0;border-radius:3px;background:var(--r);color:#fff;cursor:pointer}
 .ok{display:none;margin-top:16px;padding:14px;border:2px solid var(--r);font-size:16px}
+.pdfb{margin:0 0 14px;text-align:center}.pdfb button{margin:0;width:auto;font:600 15px Outfit,sans-serif;padding:10px 16px;background:#fff;color:var(--r);border:2px solid var(--r)}
 .mini{font-size:12px;color:var(--g);margin-top:10px}
 @media(max-width:560px){h1{font-size:24px}.infos,.deux{grid-template-columns:1fr}}
 </style>
@@ -37,6 +38,7 @@ button{margin-top:18px;width:100%;font:700 18px Outfit,sans-serif;padding:14px;b
 <body>
 <div class="simu">SIMULATION — page à valider, rien n'est enregistré</div>
 <div class="w">
+<p class="pdfb"><button type="button" id="pdf">Télécharger l'invitation en PDF</button></p>
 <p class="hote"><img src="assets/logos/ak2s.png" alt="AK2S — Solutions en process industriel" style="width:220px;height:auto"></p>
 <h1>AK2S a le plaisir de vous inviter pour fêter 2027</h1>
 <p class="sous">Une soirée théâtre avec <span style="color:var(--r);font-weight:700">ON VOUS RAPPELLERA</span>,<br>et la présentation de nos projets 2027.</p>
@@ -70,6 +72,21 @@ button{margin-top:18px;width:100%;font:700 18px Outfit,sans-serif;padding:14px;b
 </div>
 <script>
 document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();document.getElementById('ok').style.display='block';});
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script>
+document.getElementById('pdf').addEventListener('click',function(){
+  var b=this;b.disabled=true;b.textContent='Préparation du PDF…';
+  var c=document.querySelector('.w').cloneNode(true);
+  c.querySelector('.pdfb').remove();var fm=c.querySelector('form');var h2=fm.previousElementSibling;if(h2&&h2.tagName==='H2')h2.remove();fm.remove();
+  var p=document.createElement('p');p.className='txt';p.style.cssText='text-align:center;margin-top:22px;font-size:17px';
+  p.innerHTML='<b>Inscription en ligne&nbsp;:</b><br><a href="'+location.href.split('?')[0]+'" style="color:#d8281f;font-weight:700">'+location.href.split('?')[0].replace('https://','')+'</a>';
+  c.appendChild(p);c.style.maxWidth='720px';
+  var ph=c.querySelector('.photo img');if(ph){ph.style.width='78%';ph.style.margin='0 auto';}
+  var lv=c.querySelector('.livre');if(lv){lv.style.cssText='display:flex;flex-direction:row;gap:16px;align-items:flex-start';var li=lv.querySelector('img');li.style.cssText='width:120px;flex:0 0 120px;margin:0;border:1px solid #e6e1d8';var t=lv.previousElementSibling;var w=document.createElement('div');w.style.pageBreakInside='avoid';t.parentNode.insertBefore(w,t);w.appendChild(t);w.appendChild(lv);}
+  html2pdf().set({margin:[10,10,10,10],filename:'Invitation-AK2S-ON-VOUS-RAPPELLERA.pdf',image:{type:'jpeg',quality:0.92},html2canvas:{scale:2,useCORS:true},jsPDF:{unit:'mm',format:'a4'},pagebreak:{mode:['css','legacy'],avoid:['img','.infos','.livre','ul','.bulle','p']}})
+  .from(c).save().then(function(){b.disabled=false;b.textContent="Télécharger l'invitation en PDF";});
+});
 </script>
 </body>
 </html>
