@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Robotique &amp; Compagnie vous invite — ON VOUS RAPPELLERA, Beauvais</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--r:#d8281f;--n:#161616;--g:#5a5a5a;--l:#e6e1d8}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--n);font-family:Outfit,system-ui,sans-serif}
+.simu{background:#ffe14d;text-align:center;font-size:14px;padding:8px 12px;font-weight:600}
+.w{max-width:760px;margin:0 auto;padding:22px 16px 40px}
+.hote{font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--g);margin:0 0 6px;text-align:center}
+h1{font-size:30px;line-height:1.2;margin:0 0 6px;text-align:center}
+h1 .t{color:var(--r);font-weight:700}
+.sous{font-size:18px;text-align:center;margin:0 0 20px}
+.infos{border-top:3px solid var(--r);border-bottom:1px solid var(--l);padding:14px 0;margin:0 0 22px;display:grid;grid-template-columns:1fr 1fr;gap:10px 20px;font-size:16px}
+.infos b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--g);font-weight:600}
+.photo img{width:100%;height:auto;display:block}
+.annonce{font-style:italic;text-align:center;font-size:17px;line-height:1.5;margin:22px 0 14px}
+ul.persos{max-width:520px;margin:0 auto 16px;padding-left:20px;font-size:16px;line-height:1.6}
+.bulle{background:#ffe14d;text-align:center;font-family:Caveat,cursive;font-size:26px;line-height:1.15;padding:12px;margin:0 auto 18px;max-width:420px}
+.txt{font-size:16px;line-height:1.55}
+h2{font-size:22px;margin:30px 0 12px;color:var(--r)}
+form{border:1px solid var(--l);padding:18px}
+label{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}
+input,select{width:100%;font:16px Outfit,sans-serif;padding:10px;border:1px solid #bbb;border-radius:3px}
+.deux{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+button{margin-top:18px;width:100%;font:700 18px Outfit,sans-serif;padding:14px;border:0;border-radius:3px;background:var(--r);color:#fff;cursor:pointer}
+.ok{display:none;margin-top:16px;padding:14px;border:2px solid var(--r);font-size:16px}
+.mini{font-size:12px;color:var(--g);margin-top:10px}
+@media(max-width:560px){h1{font-size:24px}.infos,.deux{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="simu">SIMULATION — page à valider, rien n'est enregistré</div>
+<div class="w">
+<p class="hote">Robotique &amp; Compagnie vous invite</p>
+<h1>Une soirée théâtre pour vous dire merci<br>avec <span class="t">ON VOUS RAPPELLERA</span></h1>
+<p class="sous">Et pour vous présenter nos projets 2027.</p>
+
+<div class="infos">
+<div><b>Date</b>Jeudi 28 janvier 2027</div>
+<div><b>Lieu</b>Restaurant à Beauvais (adresse dans votre confirmation)</div>
+<div><b>Programme</b>19h accueil · 19h30 la pièce · puis dîner</div>
+<div><b>Participation</b>Invitation offerte — places limitées</div>
+</div>
+
+<div class="photo"><img src="assets/troupes/troupe-paris-esprit-d-equipe.jpg" alt="Une troupe d'ON VOUS RAPPELLERA"></div>
+
+<p class="annonce"><b>ODYSSÉE BUREAUTIQUE</b> recrute commercial terrain. Vous êtes bac&nbsp;+5, pas trop jeune, pas trop vieux&nbsp;?<br>Venez vendre nos ramettes, stylos et imprimantes. (Ah&nbsp;oui… le patron préférerait une fille.)</p>
+<p class="txt" style="text-align:center">Bienvenue chez <b>ODYSSÉE BUREAUTIQUE</b>&nbsp;:</p>
+<ul class="persos"><li>le manager à foutre en taule</li><li>la DRH au bord de la crise de nerfs</li><li>le petit nouveau qui en fait des tonnes</li><li>le candidat parfait mais trop vieux pour le poste</li><li>la candidate de la nouvelle génération qui se fout de tout et de tout le monde</li><li>le psy barjot… Qu'est-ce qu'il fout là, déjà&nbsp;?</li></ul>
+<p class="bulle">Vous les connaissez tous.<br>On a juste changé leurs noms.</p>
+<p class="txt">Cette comédie raconte avec dérision l'entreprise, les managers, le recrutement, les candidats. Écrite par un professionnel du recrutement. Succès au festival OFF d'Avignon, elle a fait le tour de France dans 15 villes à guichets fermés. Elle est aussi jouée dans les entreprises, les réseaux et les salons (Orange, La Poste, Safran, Schlumberger, L'Adresse Immobilier, CCI, ANDRH, Salon de la Franchise, salons de la création d'entreprise…) pour former les équipes au recrutement et au management.</p>
+
+<h2>Je m'inscris</h2>
+<form id="f">
+<div class="deux"><div><label>Prénom</label><input required></div><div><label>Nom</label><input required></div></div>
+<label>Entreprise</label><input required>
+<label>Fonction</label><input>
+<div class="deux"><div><label>E-mail</label><input type="email" required></div><div><label>Portable</label><input type="tel" required></div></div>
+<label>Nombre de personnes</label><select><option>1</option><option>2</option></select>
+<button type="submit">Je confirme ma venue</button>
+<p class="mini">Vos coordonnées servent uniquement à l'organisation de cette soirée.</p>
+<div class="ok" id="ok">Merci&nbsp;! Votre inscription est bien prise en compte. Vous recevrez par e-mail l'adresse du restaurant et le programme de la soirée.</div>
+</form>
+</div>
+<script>
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();document.getElementById('ok').style.display='block';});
+</script>
+</body>
+</html>
