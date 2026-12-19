@@ -472,7 +472,22 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
     <div class="baseline">Ils ont mis le recrutement en pièce</div>
     <div class="cta-row" style="margin-top:1.2rem"><a href="#prevenez-moi">Réserver mes places</a></div>
     <!-- 09/12/2026 : avis des spectateurs (onglet « Avis spectateurs », rempli par /avis.html) — affiché dès 3 avis ; seuls les avis à 4 et 5 défilent (11/12), tous comptent dans la moyenne -->
-    <div id="avis-bloc" hidden>
+    <style>/* 19/12/2026 (Thierry) : diaporama des avis — flèches + glisser en plus du défilement auto, 4 avis suivants en carrés à droite */.avd{display:flex;gap:10px;align-items:center;margin-top:.9rem}.avd-main{flex:1 1 auto;min-width:0;position:relative;padding:0 30px}.avd-cur{transition:opacity .25s;min-height:7.5em;display:flex;flex-direction:column;justify-content:center}.avd-b{position:absolute;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;border:1px solid #ccc;background:#fff;color:#222;font-size:1.25rem;line-height:1;padding:0 0 3px;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.15);font-family:Arial,sans-serif}.avd-p{left:0}.avd-n{right:0}.avd-mini{flex:0 0 190px;display:grid;grid-template-columns:1fr 1fr;gap:6px}.avd-sq{aspect-ratio:1/1;border:1px solid #e3e3e3;border-radius:6px;padding:6px;background:#fafafa;cursor:pointer;overflow:hidden;display:flex;flex-direction:column;gap:2px;text-align:left;font-style:normal}.avd-sq:hover{border-color:#999}.avd-sq .s{color:#f5b800;font-size:.68rem;letter-spacing:.02em;line-height:1}.avd-sq .t{flex:1;font-style:italic;font-size:.62rem;line-height:1.25;color:#444;overflow:hidden;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical}.avd-sq .p{font-size:.6rem;font-weight:700;color:#222;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}@media(max-width:520px){.avd{gap:6px}.avd-main{padding:0 24px}.avd-b{width:24px;height:24px;font-size:1.05rem}.avd-mini{flex-basis:104px;gap:4px}.avd-sq{padding:4px}.avd-sq{justify-content:space-between}.avd-sq .t{display:none}.avd-sq .s{font-size:.5rem;letter-spacing:0}.avd-sq .p{font-size:.6rem}}</style>
+<script>
+function avDiapo(box,T,rend){ var i=0,tm,x0=null; function e(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+  var plus=T.length>1; box.innerHTML='<div class="avd"><div class="avd-main">'+(plus?'<button type="button" class="avd-b avd-p" aria-label="Avis précédent">&lsaquo;</button><button type="button" class="avd-b avd-n" aria-label="Avis suivant">&rsaquo;</button>':'')+'<div class="avd-cur"></div></div>'+(plus?'<div class="avd-mini"></div>':'')+'</div>';
+  var cur=box.querySelector('.avd-cur'), mini=box.querySelector('.avd-mini');
+  function show(){ var a=T[i]; cur.style.opacity=0; setTimeout(function(){ cur.innerHTML=rend(a); cur.style.opacity=1; },200);
+    if(mini){ var h=''; for(var k=1;k<=Math.min(4,T.length-1);k++){ var j=(i+k)%T.length,b=T[j]; h+='<div class="avd-sq" role="button" tabindex="0" data-j="'+j+'"><span class="s">'+(b.n===5?'★★★★★':'★★★★')+'</span><span class="t">« '+e(b.t)+' »</span><span class="p">'+e(b.p)+'</span></div>'; } mini.innerHTML=h; } }
+  function arm(){ clearInterval(tm); if(plus) tm=setInterval(function(){ i=(i+1)%T.length; show(); },6000); }
+  function go(n){ i=(n%T.length+T.length)%T.length; show(); arm(); }
+  box.addEventListener('click',function(ev){ var t=ev.target.closest('.avd-p,.avd-n,.avd-sq'); if(!t) return; if(t.classList.contains('avd-p')) go(i-1); else if(t.classList.contains('avd-n')) go(i+1); else go(+t.getAttribute('data-j')); });
+  box.addEventListener('keydown',function(ev){ var t=ev.target.closest('.avd-sq'); if(t&&(ev.key==='Enter'||ev.key===' ')){ ev.preventDefault(); go(+t.getAttribute('data-j')); } });
+  cur.addEventListener('touchstart',function(ev){ x0=ev.touches[0].clientX; },{passive:true});
+  cur.addEventListener('touchend',function(ev){ if(x0===null||!plus) return; var dx=ev.changedTouches[0].clientX-x0; x0=null; if(Math.abs(dx)>40) go(i+(dx<0?1:-1)); });
+  show(); arm(); }
+</script>
+<div id="avis-bloc" hidden>
       <div class="av-t">Ce qu'ils ont aimé</div>
       <div class="av-moy"><span id="av-moy"></span><span class="av-sur">/ 5</span></div>
       <div class="av-nb" id="av-nb"></div>
@@ -512,10 +527,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
         var T=L.filter(function(a){return a.n>=4 && a.t.length>=3;}).reverse();
         document.getElementById('av-moy').textContent=moy.toFixed(1).replace('.',',');
         document.getElementById('av-nb').textContent='Note moyenne donnée par '+L.length+' spectateurs';
-        var d=document.getElementById('av-diapo'), i=0;
-        function un(){ if(!T.length){ d.style.display='none'; return; } var a=T[i%T.length], c=NOTES[a.n];
-          d.style.opacity=0; setTimeout(function(){ d.innerHTML='<div class="av-note n'+a.n+'"><span class="av-et">'+(a.n===5?'★★★★★':'★★★★<span class="av-vide">★</span>')+'</span> '+a.n+'/5 — '+esc(c[0])+'</div><div class="av-q">« '+esc(a.t)+' »</div><div class="av-a"><b>'+esc(a.p)+'</b> · '+esc(a.v)+(a.d?' · le '+esc(a.d):'')+'</div>'; d.style.opacity=1; },300); i++; }
-        un(); if(T.length>1) setInterval(un,6000);
+        var d=document.getElementById('av-diapo');
+    if(!T.length) d.style.display='none'; else avDiapo(d,T,function(a){ var c=NOTES[a.n]; return '<div class="av-note n'+a.n+'"><span class="av-et">'+(a.n===5?'★★★★★':'★★★★<span class="av-vide">★</span>')+'</span> '+a.n+'/5 — '+esc(c[0])+'</div><div class="av-q">« '+esc(a.t)+' »</div><div class="av-a"><b>'+esc(a.p)+'</b> · '+esc(a.v)+(a.d?' · le '+esc(a.d):'')+'</div>'; });
         document.getElementById('avis-bloc').hidden=false;
       }
       try{ var c=JSON.parse(localStorage.getItem(CLE)||'null'); if(c && Date.now()-c.t<3600000){ afficher(c.r); return; } }catch(e){}
