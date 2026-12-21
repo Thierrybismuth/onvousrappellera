@@ -684,7 +684,7 @@ function avDiapo(box,T,rend){ var i=0,tm,x0=null; function e(s){return String(s=
       <div class="field resa-only"><label for="f-nom">Nom</label><input id="f-nom" type="text" autocomplete="family-name" required></div>
       <div class="field full" id="f-email-wrap"><label for="f-email">Email</label><input id="f-email" type="email" autocomplete="email" required></div>
       <div class="field resa-only"><label for="f-tel">Portable</label><input id="f-tel" type="tel" autocomplete="tel"></div>
-      <div class="field full resa-only" id="f-reco-wrap"><label for="f-reco">J'ai entendu parler de la pièce par</label><select id="f-reco"><option value="">— Choisissez (facultatif) —</option><option>Web, réseaux sociaux…</option></select><input id="f-reco-autre" type="text" placeholder="Précisez (facultatif)" style="display:none;margin-top:.4rem"></div>
+      <div class="field full resa-only" id="f-reco-wrap"><label for="f-reco">J'ai entendu parler de la pièce par</label><select id="f-reco"><option value="">— Choisissez —</option></select><input id="f-reco-autre" type="text" placeholder="Précisez (facultatif)" style="display:none;margin-top:.4rem"></div>
     </div>
     <div id="f-resa" style="display:none">
       <div class="fgrid"><div class="field"><label for="f-places">Nombre de places</label><input id="f-places" type="number" min="1" value="1"><div id="f-places-min" style="display:none;color:#d62828;font-size:.85rem;margin-top:.4rem">Si vous prenez l'option entreprise pour pitcher sur scène, vous devez prendre au moins 10 billets. Si vous voulez juste venir en équipe, passez par les billets unitaires et mettez le nombre que vous souhaitez.</div></div></div>
@@ -972,7 +972,7 @@ document.addEventListener('DOMContentLoaded',function(){
       if(!S||!S.c){ show('ko','Cette séance n\'est pas encore ouverte à la vente. Appelez-nous au 06 10 70 30 90.'); return; }
       if(!p.telephone){ show('ko','Merci d\'indiquer votre portable.'); return; }
       var fe=window.FE?FE.lire():null; if(fe&&fe.erreur){ show('ko',fe.erreur); return; }
-      p.reco=window.ovrReco?ovrReco():''; if(p.reco===null){ show('ko','Merci d\'indiquer qui vous a recommandé la pièce.'); var rw=g('f-reco-wrap'); if(rw) rw.scrollIntoView({block:'center'}); return; }
+      p.reco=window.ovrReco?ovrReco():''; if(p.reco===null){ show('ko','Merci d\'indiquer comment vous avez entendu parler de la pièce.'); var rw=g('f-reco-wrap'); if(rw) rw.scrollIntoView({block:'center'}); return; }
       btn.disabled=true; show('ok','Préparation du paiement sécurisé…');
       var tfp=tarifChoisi();
       window.OVR_DINER=!!(g('f-diner')&&g('f-diner').checked); if(window.ovrOrigine) ovrOrigine(p.email,S.c,'Site onvousrappellera.fr',p.code,p.reco);
@@ -1495,7 +1495,7 @@ window.PROP_LIVE=true;
 
 </script>
 <script id="ovr-reco">
-/* « Je suis recommandé par » : comédiens de la troupe qui joue la séance choisie + Thierry Bismuth + Autre (facultatif, « Web, réseaux sociaux… » par défaut) */
+/* 21/12/2026 (Thierry) : « J'ai entendu parler de la pièce par », obligatoire, rien de coché d'avance — ses actions + les comédiens de la troupe de la séance (OVR) ; séance TOUS CHÔMEURS ? : ses actions seulement (dont « Réseau personnel de Thierry Bismuth ») ; pas de choix Presse */
 (function(){
  function g(i){return document.getElementById(i);}
  var sel=g('f-reco'), autre=g('f-reco-autre'); if(!sel) return;
@@ -1507,14 +1507,17 @@ window.PROP_LIVE=true;
  function propre(n){ return String(n||'').trim().split(/\s+/).map(function(w,i){ var l=w.toLowerCase(); if(i>0 && PETITS.indexOf(l)>=0) return l; if(w===w.toUpperCase()||w===l) return l.split('-').map(function(x){return x.charAt(0).toUpperCase()+x.slice(1);}).join('-'); return w; }).join(' '); }
  var COM=null; fetch('https://thierrybismuth.com/ovr-comediens.json?x='+Date.now()).then(function(r){return r.json();}).then(function(d){ COM=(d&&d.comediens)||[]; maj(); }).catch(function(){ COM=[]; maj(); });
  function seance(){ var v=g('f-ville').value, d=g('f-date').value; return {v:v, s:((window.DATES_PROP||{})[v]||[]).filter(function(o){return o.d===d;})[0]}; }
+ var ACTIONS=["J'ai reçu un mail","Une association ou un réseau dont je fais partie","LinkedIn, Instagram, Internet…","Un spectateur m'en a parlé","Réseau personnel de Thierry Bismuth"];
+ function estTC(s){ return !!s && /CH[ÔO]MEURS/i.test([s.d,s.t,s.p,s.precision,s.c].join(' ')); }
  var cle='';
- function maj(){ var x=seance(), v=x.v, s=x.s, tr=(s&&s.tr)||''; var k=v+'|'+tr+'|'+(COM?COM.length:'-'); if(k===cle) return; cle=k;
+ function maj(){ var x=seance(), v=x.v, s=x.s, tr=(s&&s.tr)||''; var tc=estTC(s); var k=v+'|'+tr+'|'+tc+'|'+(COM?COM.length:'-'); if(k===cle) return; cle=k;
   var noms=[];
-  if(v==='Paris'){ if(PARIS[tr]) noms=PARIS[tr].slice(); else Object.keys(PARIS).forEach(function(t){ noms=noms.concat(PARIS[t]); }); }
+  if(tc){}
+  else if(v==='Paris'){ if(PARIS[tr]) noms=PARIS[tr].slice(); else Object.keys(PARIS).forEach(function(t){ noms=noms.concat(PARIS[t]); }); }
   else if(COM && !SANS[v]){ var vv=AUSSI[v]||v; COM.forEach(function(c){ if(c.v===vv) noms.push(propre(c.n)); }); }
   var vu={}; noms=noms.filter(function(n){ var z=n.toLowerCase(); if(vu[z]) return false; vu[z]=1; return true; }).sort(function(a,b){return a.localeCompare(b,'fr');});
   var avant=sel.value;
-  sel.innerHTML='<option value="">— Choisissez (facultatif) —</option><option>Web, réseaux sociaux…</option>'+noms.map(function(n){ return '<option>'+n.replace(/</g,'&lt;')+'</option>'; }).join('')+'<option>Thierry Bismuth</option><option value="__autre">Autre (précisez)</option>';
+  sel.innerHTML='<option value="">— Choisissez —</option>'+ACTIONS.map(function(a){ return '<option>'+a+'</option>'; }).join('')+(noms.length?'<optgroup label="Un comédien de la troupe">'+noms.map(function(n){ return '<option value="Comédien : '+n.replace(/"/g,'&quot;').replace(/</g,'&lt;')+'">'+n.replace(/</g,'&lt;')+'</option>'; }).join('')+'</optgroup>':'')+'<option value="__autre">Autre (précisez)</option>';
   if(avant && [].some.call(sel.options,function(o){return o.value===avant;})) sel.value=avant;
   autre.style.display=sel.value==='__autre'?'':'none';
  }
@@ -1522,7 +1525,7 @@ window.PROP_LIVE=true;
  document.addEventListener('change',function(ev){ var t=ev.target; if(t&&(t.id==='f-date'||t.id==='f-ville'||t.id==='f-seance')) setTimeout(maj,20); });
  setInterval(maj,1000);
  /* null = manquant (bloque) ; sinon le nom retenu */
- window.ovrReco=function(){ var w=g('f-reco-wrap'); if(!w||w.style.display==='none') return ''; var v=sel.value; if(!v) return ''; if(v==='__autre'){ var a=autre.value.trim(); return a?('Autre : '+a):'Autre'; } return v; };
+ window.ovrReco=function(){ var w=g('f-reco-wrap'); if(!w||w.style.display==='none') return ''; var v=sel.value; if(!v) return null; if(v==='__autre'){ var a=autre.value.trim(); return a?('Autre : '+a):'Autre'; } return v; };
 })();
 </script>
 
