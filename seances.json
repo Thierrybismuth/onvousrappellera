@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-22T18:08:20.540Z",
+ "maj": "2026-12-22T18:08:52.052Z",
  "seances": [
   {
    "code": "PAR-1202-19",
@@ -51,19 +51,6 @@
    "adresse": "29 rue Ausone, 33000 Bordeaux",
    "jauge": 49,
    "precision": "TOUS CHÔMEURS ? — seul-en-scène de Thierry Bismuth",
-   "confirmee": false
-  },
-  {
-   "code": "BOR-0128-21",
-   "ville": "Bordeaux",
-   "date": "2026-12-10",
-   "jour": "Jeudi 10 décembre 2026",
-   "heure": "21h",
-   "troupe": "",
-   "theatre": "Théâtre Artisse",
-   "adresse": "29 rue Ausone, 33000 Bordeaux",
-   "jauge": 50,
-   "precision": "Séance retirée",
    "confirmee": false
   },
   {
