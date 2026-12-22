@@ -1499,9 +1499,7 @@ window.PROP_LIVE=true;
 (function(){
  function g(i){return document.getElementById(i);}
  var sel=g('f-reco'), autre=g('f-reco-autre'); if(!sel) return;
- var PARIS={"Engagement":["Arthur Pichon","Bruno Rodet","Nathalie Charade","Isabelle Ricard","Nolwenn Canal","Thomas Delaporte","Pauline de Leusse","Béatrice Laout","Fritz Sönnichsen"],
-  "Honnêteté":["Clémentine Teixeira","Mélanie Cauvé","Anne Dupuy","Caroline de Laquintane","Fanny Cony","Clarence Pernot","Nathalie Codani"],
-  "Esprit d'équipe":["Daniel Vandeberg","Alicia Bader","Marine Luc","Nicolas Sacroug","Adèle Bloch-Mazier","Frederique Gautier","Nadège Garnier"]};
+ var PARIS={"Engagement": ["Arthur Pichon", "Bruno Rodet", "Thomas Delaporte", "Pauline de Leusse", "Fritz Sönnichsen"], "Honnêteté": ["Clémentine Teixeira", "Mélanie Cauvé", "Anne Dupuy", "Caroline de Laquintane", "Fanny Cony", "Clarence Pernot", "Nathalie Codani"], "Esprit d'équipe": ["Daniel Vandeberg"]};
  var AUSSI={}; var SANS={"Bordeaux":1,"Toulouse":1};
  var PETITS=['de','du','des','la','le','d'];
  function propre(n){ return String(n||'').trim().split(/\s+/).map(function(w,i){ var l=w.toLowerCase(); if(i>0 && PETITS.indexOf(l)>=0) return l; if(w===w.toUpperCase()||w===l) return l.split('-').map(function(x){return x.charAt(0).toUpperCase()+x.slice(1);}).join('-'); return w; }).join(' '); }
