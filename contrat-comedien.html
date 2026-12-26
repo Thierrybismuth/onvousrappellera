@@ -330,7 +330,7 @@ btn.onclick=function(){
   function norm(t){ return String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s+/g,' ').trim(); }
   /* Re-signature : remplace seulement une signature 2027 de la même personne ; les contrats de décembre 2026 restent archivés */
   var reg = fetch(GW,{method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({action:'read',spreadsheetId:SSID,range:"'Contrat comédiens'!A2:G2000"})})
+      body:JSON.stringify({action:'read',spreadsheetId:SSID,range:"'Contrat comédiens'!A2:G2000",filtre:{mail:mail,noms:[norm(x.c),norm(x.n)]}})})
     .then(function(r){ return r.json(); })
     .then(function(j){
       var rows=(j&&j.values)||[], idx=-1, m=mail.toLowerCase(), nc=norm(x.c), nn=norm(x.n);
