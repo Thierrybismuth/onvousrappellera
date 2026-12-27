@@ -20,7 +20,6 @@
   .seance .th{font-size:32px;line-height:1.15;font-weight:900;color:#d12a2f;margin:6px 0 4px;text-transform:uppercase}
   .seance .ad{font-size:17px;font-weight:bold;color:#161616}
   .seance .qd{font-size:18px;margin-top:10px;color:#161616}
-  .seance .pas{margin-top:12px;background:#fde8e8;border-radius:8px;padding:8px 10px;font-size:15px;color:#a3001b;font-weight:bold}
   .spam{margin-top:18px;border:3px solid #d00000;background:#fff0f0;border-radius:12px;padding:16px;color:#d00000;font-size:18px;font-weight:bold;line-height:1.4}
   .spam small{display:block;margin-top:6px;font-size:15px;font-weight:normal;color:#a3001b}
   .test{margin-top:14px;font-size:13px;color:#8a5a00;display:none}
@@ -94,8 +93,7 @@
     var x=(d.seances||[]).filter(function(z){return z.code===s;})[0]; if(!x) return;
     var e=document.getElementById('seance');
     var thN=(x.theatre==='Le 9'?'Cabaret Le 9':x.theatre);
-    var autres=(d.seances||[]).filter(function(z){return z.ville===x.ville && z.theatre && z.theatre!==x.theatre;}).map(function(z){return z.theatre;}).filter(function(v,i,a){return a.indexOf(v)===i;});
-    e.innerHTML='<div class="lbl">Votre théâtre</div><div class="th">'+thN+'</div><div class="ad">📍 '+x.adresse+'</div><div class="qd"><b>'+x.jour+' · '+x.heure+'</b>'+(x.precision?' ('+x.precision+')':'')+'</div>'+(autres.length?'<div class="pas">⚠️ Ne vous trompez pas de salle : ce n\'est PAS au '+autres.join(' ni au ')+'.</div>':'');
+    e.innerHTML='<div class="lbl">Votre théâtre</div><div class="th">'+thN+'</div><div class="ad">📍 '+x.adresse+'</div><div class="qd"><b>'+x.jour+' · '+x.heure+'</b>'+(x.precision?' ('+x.precision+')':'')+'</div>';
     e.style.display='block';
     ville=x.ville; lien=TC?(s==='REN-0119-2030'?'https://thierrybismuth.com/tous-chomeurs-grand-public.html':'https://onvousrappellera.fr/?seance=BOR-1210-2030'):BDR?BDRURL:'https://onvousrappellera.fr/?ville='+encodeURIComponent(x.ville); majPartage();
     if(/d[iî]ner|restaurant/i.test(x.precision||'')){ var dn=document.getElementById('diner'); dn.innerHTML='<b>Envie de dîner sur place ?</b> Le restaurant vous accueille dès 19h pour l\'apéro et le '+(/Le 9/.test(x.theatre||'')&&window.carte9?carte9('dîner à la carte'):'dîner')+', avant le lever de rideau à '+x.heure+'.'; dn.style.display='block'; }
