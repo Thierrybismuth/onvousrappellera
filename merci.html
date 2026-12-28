@@ -20,8 +20,7 @@
   .seance .th{font-size:32px;line-height:1.15;font-weight:900;color:#d12a2f;margin:6px 0 4px;text-transform:uppercase}
   .seance .ad{font-size:17px;font-weight:bold;color:#161616}
   .seance .qd{font-size:18px;margin-top:10px;color:#161616}
-  .spam{margin-top:18px;border:3px solid #d00000;background:#fff0f0;border-radius:12px;padding:16px;color:#d00000;font-size:18px;font-weight:bold;line-height:1.4}
-  .spam small{display:block;margin-top:6px;font-size:15px;font-weight:normal;color:#a3001b}
+  .mini{margin:8px 0 0;font-size:14px;color:#555}
   .test{margin-top:14px;font-size:13px;color:#8a5a00;display:none}
   p.small{font-size:14px;color:#555}
   a{color:#d12a2f;font-weight:bold}
@@ -40,9 +39,9 @@
   <div class="ok">
     <h2>Paiement reçu, merci !</h2>
     <p>Vos billets numérotés arrivent par mail dans quelques minutes. <b>C'est ce mail avec vos billets que vous présenterez à l'entrée</b>, sur votre téléphone ou imprimé.</p>
+    <p class="mini">Pas reçu ? Jetez un œil dans vos courriers indésirables, ou appelez le 06 10 70 30 90.</p>
   </div>
   <div class="seance" id="seance"></div>
-  <div class="spam">⚠️ Attention : le mail avec vos billets risque d'arriver dans vos SPAMS (courriers indésirables).<small>Vérifiez votre dossier Spams / Indésirables (et l'onglet « Promotions » sur Gmail). Pas de mail d'ici 15 minutes ? Écrivez à contact@onvousrappellera.fr ou appelez le 06 10 70 30 90.</small></div>
   <p class="test" id="test">Paiement de test (séance interne).</p>
   <div class="ok" id="cadeau-ok" style="display:none"><h2>🎁 Votre document cadeau</h2><p>À imprimer et à offrir : il fait office de billet. Vous le retrouvez aussi dans le mail de vos billets.</p><p><a id="cadeau-lien" target="_blank" rel="noopener"><b>Ouvrir le document cadeau</b></a></p></div>
   <div id="fe-retour"></div>
@@ -59,11 +58,11 @@
     </div>
   </div>
   <p id="bar-ovr">Prévoyez de rester avec nous : la soirée se prolonge au bar pour discuter de théâtre et de recrutement avec les comédiens :-)</p>
-  <p class="small">Besoin d’une facture ? Écrivez à <a href="mailto:contact@onvousrappellera.fr?subject=Demande%20de%20facture">contact@onvousrappellera.fr</a> avec le nom de votre entreprise et votre adresse de facturation.</p>
-  <p class="small">Une question ? Appelez-nous au 06 10 70 30 90 ou écrivez à <a href="mailto:contact@onvousrappellera.fr">contact@onvousrappellera.fr</a>.</p>
+  <p class="small">Besoin d’une facture ? Écrivez à <a href="mailto:contact@jobcomedyclub.com?subject=Demande%20de%20facture">contact@jobcomedyclub.com</a> avec le nom de votre entreprise et votre adresse de facturation.</p>
+  <p class="small">Une question ? Appelez-nous au 06 10 70 30 90 ou écrivez à <a href="mailto:contact@jobcomedyclub.com">contact@jobcomedyclub.com</a>.</p>
   <p class="small"><a href="https://onvousrappellera.fr/">onvousrappellera.fr</a></p>
 </main>
-<script src="/assets/facture-entreprise.js?v=3"></script>
+<script src="/assets/facture-entreprise.js?v=4"></script>
 <script>
 (function(){
   var q=new URLSearchParams(location.search), s=q.get('s')||'';

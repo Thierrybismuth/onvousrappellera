@@ -38,7 +38,7 @@
 <div class="wrap">
   <p><a href="/">&larr; Retour au site</a></p>
   <h1>Réservez vos places — <b>ON VOUS RAPPELLERA</b></h1>
-  <div id="merci" class="ok" style="display:none"><b style="font-size:19px">Paiement reçu, merci !</b><p id="m-s" style="margin:10px 0 0"></p><p style="margin:10px 0 0">Votre nom est sur notre <b>liste d'accueil</b> : pas de billet à imprimer ni à attendre. <b>Présentez-vous directement au théâtre</b> et donnez simplement votre nom à l'entrée.</p><p class="petit" style="margin:10px 0 0">Une question : <a href="mailto:contact@onvousrappellera.fr">contact@onvousrappellera.fr</a></p></div>
+  <div id="merci" class="ok" style="display:none"><b style="font-size:19px">Paiement reçu, merci !</b><p id="m-s" style="margin:10px 0 0"></p><p style="margin:10px 0 0">Votre nom est sur notre <b>liste d'accueil</b> : pas de billet à imprimer ni à attendre. <b>Présentez-vous directement au théâtre</b> et donnez simplement votre nom à l'entrée.</p><p class="petit" style="margin:10px 0 0">Une question : <a href="mailto:contact@jobcomedyclub.com">contact@jobcomedyclub.com</a></p></div>
   <div id="resa">
   <p class="info">Paiement en ligne sécurisé. Votre nom sera inscrit sur la liste d'accueil : présentez-vous directement au théâtre le soir de la séance.</p>
 
@@ -69,7 +69,7 @@
     <button type="submit">Envoyer ma demande &rarr;</button>
     <div id="i-msg"></div>
   </form>
-  <p class="petit">Votre messagerie s'ouvre avec votre demande déjà rédigée : il vous suffit de l'envoyer. Si rien ne s'ouvre, écrivez-nous à <a href="mailto:contact@onvousrappellera.fr">contact@onvousrappellera.fr</a> avec ces informations.</p>
+  <p class="petit">Votre messagerie s'ouvre avec votre demande déjà rédigée : il vous suffit de l'envoyer. Si rien ne s'ouvre, écrivez-nous à <a href="mailto:contact@jobcomedyclub.com">contact@jobcomedyclub.com</a> avec ces informations.</p>
   </details>
   </div>
 </div>
@@ -95,7 +95,7 @@
     var msg=document.getElementById('i-msg');
     if(!g('i-seance')||!g('i-prenom')||!g('i-nom')||!g('i-email')||!g('i-tel')||!g('i-places')){ msg.className='ko'; msg.textContent='Merci de remplir la séance, vos nom, prénom, e-mail, portable et le nombre de places.'; return; }
     var corps='Séance : '+g('i-seance')+'\nPrénom : '+g('i-prenom')+'\nNom : '+g('i-nom')+'\nE-mail : '+g('i-email')+'\nPortable : '+g('i-tel')+'\nNombre de places : '+g('i-places')+'\nCode d\'invitation : '+(g('i-code')||'—')+'\nInvité par : '+(g('i-qui')||'—');
-    location.href='mailto:contact@onvousrappellera.fr?subject='+encodeURIComponent('INVITATION — '+g('i-seance')+' — '+g('i-prenom')+' '+g('i-nom'))+'&body='+encodeURIComponent(corps);
+    location.href='mailto:contact@jobcomedyclub.com?subject='+encodeURIComponent('INVITATION — '+g('i-seance')+' — '+g('i-prenom')+' '+g('i-nom'))+'&body='+encodeURIComponent(corps);
     msg.className='ok'; msg.innerHTML='Votre messagerie va s\'ouvrir avec votre demande : <b>pensez à l\'envoyer</b>. Vous recevrez la confirmation de vos places par mail.';
   });
 })();

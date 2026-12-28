@@ -43,8 +43,12 @@
   var d=null;
   try{ var s=new URLSearchParams(location.search).get('d').replace(/-/g,'+').replace(/_/g,'/'); while(s.length%4) s+='='; d=JSON.parse(decodeURIComponent(escape(atob(s)))); }catch(e){}
   var P=document.getElementById('page');
-  if(!d||!d.n){ P.innerHTML='<p class="erreur">Ce lien de facture est incomplet. Écrivez-nous à contact@onvousrappellera.fr.</p>'; return; }
+  if(!d||!d.n){ P.innerHTML='<p class="erreur">Ce lien de facture est incomplet. Écrivez-nous à contact@jobcomedyclub.com.</p>'; return; }
   var AV=(d.t==='avoir'), LIB=AV?'Avoir':'Facture', SG=AV?-1:1;
+  /* 28/12/2026 : numéros MP-… = MultiPotentieL ; les factures déjà émises (AAAA-NNN) restent au nom d'ODYSKILLS */
+  var EM=/^MP-/.test(String(d.n))
+   ?'<b>MultiPotentieL</b> — SAS au capital de 100 €<br>108 rue de Silly<br>92100 Boulogne-Billancourt<br>RCS Nanterre 134 423 227<br>TVA intracommunautaire FR50134423227'
+   :'<b>SAS ODYSKILLS</b> — capital de 1 000 €<br>22 boulevard de Stalingrad<br>92320 Châtillon<br>SIREN 902 770 627<br>TVA intracommunautaire FR16902770627';
   document.title=LIB+' '+d.n+' — ON VOUS RAPPELLERA';
   var sir=String(d.s).replace(/(\d{3})(\d{3})(\d{3})/,'$1 $2 $3');
   P.innerHTML=
@@ -52,7 +56,7 @@
   +'<header><div><h1>'+LIB+' '+esc(d.n)+'</h1><div class="bloc">Date d\'émission : '+esc(d.dt)+(AV&&d.ref?'<br>Avoir sur la facture n° '+esc(d.ref)+(d.rdt?' du '+esc(d.rdt):''):'')+'</div></div>'
   +'<div class="bloc"><span class="titre">ON VOUS RAPPELLERA</span><br>onvousrappellera.fr</div></header>'
   +'<div class="parties">'
-  +'<div class="bloc"><span class="k">Émetteur</span><b>SAS ODYSKILLS</b> — capital de 1 000 €<br>22 boulevard de Stalingrad<br>92320 Châtillon<br>SIREN 902 770 627<br>TVA intracommunautaire FR16902770627<br>contact@onvousrappellera.fr</div>'
+  +'<div class="bloc"><span class="k">Émetteur</span>'+EM+'<br>contact@jobcomedyclub.com</div>'
   +'<div class="bloc"><span class="k">Client</span><b>'+esc(d.c)+'</b><br>'+esc(d.ad)+'<br>SIREN '+esc(sir)+'</div></div>'
   +'<table><thead><tr><th>Désignation</th><th class="n">Qté</th><th class="n">PU HT</th><th class="n">Total HT</th></tr></thead><tbody>'
   +'<tr><td>'+esc(d.o)+'<br><span style="font-size:12px;color:#666">Prestation de services — billetterie de spectacle vivant</span></td><td class="n">'+esc(d.q)+'</td><td class="n">'+fr(SG*d.pu/1.055)+'</td><td class="n">'+fr(SG*d.ht)+'</td></tr>'

@@ -1,4 +1,4 @@
-/* Facture entreprise sur la billetterie OVR (SAS ODYSKILLS).
+/* Facture entreprise sur la billetterie OVR (MultiPotentieL depuis le 28/12/2026).
    - FE.monter(ancre, champSociete) : ajoute la case « Besoin d'une facture ? » + champs, sous l'élément ancre.
    - FE.lire() : null si la case n'est pas cochée ; {erreur} si incomplet ; sinon {raison, siren, adresse}.
    - FE.memoriser(achat) : garde la demande le temps du paiement Stripe.
@@ -81,15 +81,15 @@
     var fr=function(n){return n.toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2});};
     var objet='ON VOUS RAPPELLERA — '+a.seance+' — '+a.qty+' place'+(a.qty>1?'s':'')+' ('+a.tarif+')';
     post(GW,{action:'read',spreadsheetId:SHEET,range:'Facturation!A1:A1000'}).then(function(r){
-      var max=0, re=new RegExp('^'+an+'-(\\d+)$'); (r.values||[]).forEach(function(l){ var m=String(l[0]||'').match(re); if(m) max=Math.max(max,parseInt(m[1],10)); });
-      var num=an+'-'+String(max+1).padStart(3,'0');
+      var max=0, re=new RegExp('^MP-'+an+'-(\\d+)$'); (r.values||[]).forEach(function(l){ var m=String(l[0]||'').match(re); if(m) max=Math.max(max,parseInt(m[1],10)); });
+      var num='MP-'+an+'-'+String(max+1).padStart(3,'0');
       var url=location.origin+'/facture.html?d='+b64({n:num,dt:dateStr,c:f.raison,s:f.siren,ad:f.adresse,o:objet,q:a.qty,pu:a.pu,ht:ht,tva:tva,ttc:ttc});
       var ligne=[num,dateStr,'Payée',f.raison,objet,fr(a.pu/1.055),String(a.qty),fr(ht),fr(tva),fr(ttc),'Payée (Stripe) — à rapprocher',dateStr,'Carte bancaire (Stripe)',
         'Billetterie en ligne · SIREN '+f.siren+' · '+f.adresse+' · Facture : '+url, a.prenom||'', a.nom||'', a.email||'', a.portable||''];
       return post(GW,{action:'append',spreadsheetId:SHEET,range:'Facturation!A:R',values:[ligne]}).then(function(){ return {num:num,url:url}; });
     }).then(function(x){
       var lien='<a href="'+x.url+'">'+x.url.split('?')[0]+' — facture '+x.num+'</a>';
-      var corps='<p>Bonjour,</p><p>Merci pour votre réservation. Voici votre facture '+x.num+' ('+esc(f.raison)+') :<br><a href="'+x.url+'">Voir et télécharger la facture</a></p><p>À très bientôt au théâtre,<br>ON VOUS RAPPELLERA<br>contact@onvousrappellera.fr</p>';
+      var corps='<p>Bonjour,</p><p>Merci pour votre réservation. Voici votre facture '+x.num+' ('+esc(f.raison)+') :<br><a href="'+x.url+'">Voir et télécharger la facture</a></p><p>À très bientôt au théâtre,<br>ON VOUS RAPPELLERA<br>contact@jobcomedyclub.com</p>';
       post(MAIL,{to:a.email,subject:'Votre facture '+x.num+' — ON VOUS RAPPELLERA',body:corps}).catch(function(){});
       post(MAIL,{to:'bismuththierry@gmail.com',subject:'Facture billetterie '+x.num+' — '+f.raison+' — '+fr(ttc)+' € TTC',
         body:'<p>Facture émise automatiquement après paiement Stripe (à rapprocher de l\'encaissement).</p><p>'+esc(f.raison)+' · SIREN '+esc(f.siren)+'<br>'+esc(f.adresse)+'<br>'+esc(objet)+'<br>'+fr(ttc)+' € TTC</p><p>Acheteur : '+esc((a.prenom||'')+' '+(a.nom||''))+' — '+esc(a.email)+'</p><p><a href="'+x.url+'">Voir la facture</a></p>'}).catch(function(){});

@@ -60,7 +60,7 @@ var ville=Object.keys(DATES).find(function(v){return v.toLowerCase()===String(q.
 var F=document.getElementById("flyer");
 if(!asso||!ville){
   document.getElementById("pdf").style.display="none";
-  F.className="err";F.innerHTML="Ce lien est incomplet. Écrivez-nous à <a href=\"mailto:contact@onvousrappellera.fr\">contact@onvousrappellera.fr</a>.";
+  F.className="err";F.innerHTML="Ce lien est incomplet. Écrivez-nous à <a href=\"mailto:contact@jobcomedyclub.com\">contact@jobcomedyclub.com</a>.";
 }else{
   var o=DATES[ville], lu=LIEUX[o.l];
   var url="https://onvousrappellera.fr/?ville="+encodeURIComponent(ville)+(code?"&code="+encodeURIComponent(code):"");
@@ -74,7 +74,7 @@ if(!asso||!ville){
     +'<p><b>Réservez votre place</b> en scannant le QR code ou sur :<br><a href="'+esc(url)+'">'+esc(url.replace("https://",""))+'</a></p>'
     +(code?'<p>Membres de '+esc(asso)+', indiquez votre code au moment de réserver (« Vous avez un code ? ») pour être installés ensemble en <b>Carré Or</b> :<br><span class="code">'+esc(code)+'</span></p>':'')
     +'<p>20 € la place.</p></div></div>'
-    +'<p class="pied">onvousrappellera.fr · contact@onvousrappellera.fr</p>';
+    +'<p class="pied">onvousrappellera.fr · contact@jobcomedyclub.com</p>';
   try{new QRCode(document.getElementById("qr"),{text:url,width:300,height:300,correctLevel:QRCode.CorrectLevel.M});}catch(e){}
   document.getElementById("pdf").onclick=function(){
     var m=document.getElementById("msg");m.textContent="Préparation du PDF...";
