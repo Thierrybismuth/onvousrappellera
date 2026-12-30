@@ -40,37 +40,9 @@
   <h1>Réservez vos places — <b>ON VOUS RAPPELLERA</b></h1>
   <div id="merci" class="ok" style="display:none"><b style="font-size:19px">Paiement reçu, merci !</b><p id="m-s" style="margin:10px 0 0"></p><p style="margin:10px 0 0">Votre nom est sur notre <b>liste d'accueil</b> : pas de billet à imprimer ni à attendre. <b>Présentez-vous directement au théâtre</b> et donnez simplement votre nom à l'entrée.</p><p class="petit" style="margin:10px 0 0">Une question : <a href="mailto:contact@jobcomedyclub.com">contact@jobcomedyclub.com</a></p></div>
   <div id="resa">
-  <p class="info">Paiement en ligne sécurisé. Votre nom sera inscrit sur la liste d'accueil : présentez-vous directement au théâtre le soir de la séance.</p>
+  <h2>Choisissez votre soirée</h2>
+  <div class="sc"><p class="sc-t">Les prochaines dates sont sur jobcomedyclub.com</p><p class="sc-l">Une question ? Appelez-nous au 06 10 70 30 90.</p><a class="bt" href="https://jobcomedyclub.com/#planning">Réserver ma place &rarr;</a></div>
 
-  <h2>1. Choisissez votre séance et votre tarif</h2>
-  <div class="sc"><p class="sc-t">Paris — Samedi 12 décembre · 21h30</p><p class="sc-l">Théâtre Montmartre Galabru, 4 rue de l'Armée d'Orient (18e)</p><a class="bt" href="https://buy.stripe.com/fZu7sN9g9dn85B127t6J209">Tarif normal · 20&nbsp;€</a><a class="bt bt2" href="https://buy.stripe.com/6oU4gBfEx4QC4wX5jF6J20a">Tarif réduit · 15&nbsp;€<small>étudiants, demandeurs d'emploi…</small></a></div>
-  <div class="sc"><p class="sc-t">Lyon — Mercredi 16 décembre · 19h</p><p class="sc-l">Le Croiseur, 4 rue Croix-Barret (7e)</p><a class="bt" href="https://buy.stripe.com/5kQ3cx63X3My9Rh9zV6J20b">Tarif normal · 20&nbsp;€</a><a class="bt bt2" href="https://buy.stripe.com/8x214p3VP3My3sT27t6J20c">Tarif réduit · 15&nbsp;€<small>étudiants, demandeurs d'emploi…</small></a></div>
-  <div class="sc"><p class="sc-t">Lyon — Mercredi 16 décembre · 21h</p><p class="sc-l">Le Croiseur, 4 rue Croix-Barret (7e)</p><a class="bt" href="https://buy.stripe.com/3cI00l8c596S2oP13p6J20d">Tarif normal · 20&nbsp;€</a><a class="bt bt2" href="https://buy.stripe.com/dRm28t4ZT96S7J97rN6J20e">Tarif réduit · 15&nbsp;€<small>étudiants, demandeurs d'emploi…</small></a></div>
-  <div class="sc"><p class="sc-t">Paris — Vendredi 18 décembre · 19h30</p><p class="sc-l">Théâtre Montmartre Galabru, 4 rue de l'Armée d'Orient (18e)</p><a class="bt" href="https://buy.stripe.com/5kQ9AV63Xgzk8Nd5jF6J20f">Tarif normal · 20&nbsp;€</a><a class="bt bt2" href="https://buy.stripe.com/8x2bJ3dwpercbZp9zV6J20g">Tarif réduit · 15&nbsp;€<small>étudiants, demandeurs d'emploi…</small></a></div>
-  <p class="petit">Sur la page de paiement sécurisé, vous indiquerez vos nom et prénom et le nombre de places.</p>
-
-  <details class="inv"><summary>J'ai une invitation</summary>
-  <form id="inv" novalidate>
-    <label for="i-seance">Votre séance</label>
-    <select id="i-seance" required>
-      <option value="">Choisissez…</option>
-      <option>Paris · samedi 12 décembre 21h30 · Théâtre Montmartre Galabru</option>
-      <option>Lyon · mercredi 16 décembre 19h · Le Croiseur</option>
-      <option>Lyon · mercredi 16 décembre 21h · Le Croiseur</option>
-      <option>Paris · vendredi 18 décembre 19h30 · Théâtre Montmartre Galabru</option>
-    </select>
-    <label for="i-prenom">Prénom</label><input id="i-prenom" autocomplete="given-name" required>
-    <label for="i-nom">Nom</label><input id="i-nom" autocomplete="family-name" required>
-    <label for="i-email">E-mail</label><input id="i-email" type="email" autocomplete="email" required>
-    <label for="i-tel">Portable</label><input id="i-tel" type="tel" autocomplete="tel" required>
-    <label for="i-places">Nombre de places</label><input id="i-places" type="number" min="1" value="1" required>
-    <label for="i-code">Votre code d'invitation (si vous en avez un)</label><input id="i-code">
-    <label for="i-qui">Qui vous a invité ? (facultatif)</label><input id="i-qui">
-    <button type="submit">Envoyer ma demande &rarr;</button>
-    <div id="i-msg"></div>
-  </form>
-  <p class="petit">Votre messagerie s'ouvre avec votre demande déjà rédigée : il vous suffit de l'envoyer. Si rien ne s'ouvre, écrivez-nous à <a href="mailto:contact@jobcomedyclub.com">contact@jobcomedyclub.com</a> avec ces informations.</p>
-  </details>
   </div>
 </div>
 <script>
@@ -89,7 +61,7 @@
     if(s){ document.getElementById('m-s').innerHTML='<b>'+(s[5]||'ON VOUS RAPPELLERA')+'</b><br><b>'+s[0]+'</b><br>'+s[1]+'<br>'+s[2]+'<br>Accueil à partir de <b>'+s[3]+'</b> · lever de rideau à <b>'+s[4]+'</b>'; }
   }
   var f=document.getElementById('inv');
-  f.addEventListener('submit',function(e){
+  if(f) f.addEventListener('submit',function(e){
     e.preventDefault();
     var g=function(i){return document.getElementById(i).value.trim();};
     var msg=document.getElementById('i-msg');

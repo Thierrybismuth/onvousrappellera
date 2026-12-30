@@ -580,8 +580,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
     <div id="f-resa" style="display:none">
       <div class="fgrid"><div class="field"><label for="f-places">Nombre de places</label><input id="f-places" type="number" min="1" max="20" value="1"></div></div>
       <div class="tarifs">
-        <label class="tarif star"><input type="radio" name="tarif" value="partenaire"><span id="t-norm-txt"><b>Tarif normal — 20&nbsp;€</b></span></label>
-        <label class="tarif"><input type="radio" name="tarif" value="reduit"><span id="t-red-txt"><b>Tarif réduit — 15&nbsp;€</b> (étudiants, demandeurs d'emploi…) · justificatif à présenter à l'entrée</span></label>
+        <label class="tarif star"><input type="radio" name="tarif" value="partenaire"><span id="t-norm-txt"><b>Tarif normal — 25&nbsp;</b></span></label>
+        <label class="tarif"><input type="radio" name="tarif" value="reduit"><span id="t-red-txt"><b>Tarif réduit — 19&nbsp;</b> (étudiants, demandeurs d'emploi…) · justificatif à présenter à l'entrée</span></label>
         <p id="red-accord" style="display:none;margin:.1rem 0 .6rem 1.8rem;color:#444;font-size:.78rem;line-height:1.4">✔ J’autorise que mes informations soient partagées avec des acteurs susceptibles d’accélérer mon retour à l’emploi.</p>
         <label class="tarif" id="t-ent" style="display:none"><input type="radio" name="tarif" value="entreprise"><span><b>Mon entreprise recrute — 10 places, 200&nbsp;€</b><span id="t-ent-txt"></span> <b id="t-ent-slots" style="color:var(--accent)"></b></span></label>
         <div id="f-ent-wrap" class="fgrid" style="display:none;margin-top:.6rem">
@@ -631,7 +631,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
     <details class="cadeau" id="cadeau">
       <summary>🎁 Je fais un cadeau — pour Noël, un anniversaire… &rarr;</summary>
       <div class="cbody">
-        <p>Un <strong>billet open</strong> : la personne qui le reçoit choisit sa ville et sa date, sur toutes nos représentations de 2026 et 2027. Vous recevez un billet à imprimer, avec le code cadeau. 20&nbsp;€ la place.</p>
+        <p>Un <strong>billet open</strong> : la personne qui le reçoit choisit sa ville et sa date, sur toutes nos représentations de 2026 et 2027. Vous recevez un billet à imprimer, avec le code cadeau. 25&nbsp; la place.</p>
         <div class="fgrid">
           <div class="field"><label for="c-qty">Nombre de billets</label><select id="c-qty"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></div>
           <div class="field"><label for="c-prenom">Votre prénom</label><input id="c-prenom" type="text" autocomplete="given-name"></div>
@@ -1223,13 +1223,13 @@ values:[[new Date().toLocaleString('fr-FR',{timeZone:'Europe/Paris'}),String(ema
   g('t-ent').style.display=e?'':'none';
   if(e){
    g('soiree-prog').innerHTML='<p style="margin:.3rem 0"><b style="color:var(--accent)">'+e.ent+'</b> — Des entreprises, des associations ou des fédérations professionnelles viennent se présenter et présenter leurs opportunités d’emploi. Les spectateurs en recherche d’emploi viennent assister aux présentations.</p>'+(e.diner?'<p style="margin:.3rem 0"><b style="color:var(--accent)">'+e.diner+'</b> — Dîner sur place.</p>':'')+'<p style="margin:.3rem 0"><b style="color:var(--accent)">'+e.piece+'</b> — La pièce.</p><p style="margin:.3rem 0"><b style="color:var(--accent)">Après</b> — '+e.bar+'</p>';
-   g('t-norm-txt').innerHTML='<b>Tarif normal — 20&nbsp;€</b><br>Arrivée à partir de <b>'+e.ent+'</b>, et au plus tard à <b>'+e.piece+'</b> pour le lever de rideau.';
-   g('t-red-txt').innerHTML='<b>Tarif réduit (demandeurs d’emploi et étudiants) — 15&nbsp;€</b><br>Arrivée au plus tard à <b>'+e.ent+'</b> pour assister aux présentations des entreprises qui recrutent.';
+   g('t-norm-txt').innerHTML='<b>Tarif normal — 25&nbsp;</b><br>Arrivée à partir de <b>'+e.ent+'</b>, et au plus tard à <b>'+e.piece+'</b> pour le lever de rideau.';
+   g('t-red-txt').innerHTML='<b>Tarif réduit (demandeurs d’emploi et étudiants) — 19&nbsp;</b><br>Arrivée au plus tard à <b>'+e.ent+'</b> pour assister aux présentations des entreprises qui recrutent.';
    g('t-ent-txt').innerHTML='<br>Je réserve 10 places et je présente mes offres d’emploi sur scène à <b>'+e.ent+'</b>. ';
    var l=5-(PRIS[s.c]||0); g('t-ent-slots').textContent=l>0?'Il reste au moins une des 5 places.':'Les 5 places sont déjà prises.';
   } else {
-   g('t-norm-txt').innerHTML='<b>Tarif normal — 20&nbsp;€</b>';
-   g('t-red-txt').innerHTML='<b>Tarif réduit — 15&nbsp;€</b> (étudiants, demandeurs d’emploi…) · justificatif à présenter à l’entrée';
+   g('t-norm-txt').innerHTML='<b>Tarif normal — 25&nbsp;</b>';
+   g('t-red-txt').innerHTML='<b>Tarif réduit — 19&nbsp;</b> (étudiants, demandeurs d’emploi…) · justificatif à présenter à l’entrée';
    var x=document.querySelector('input[name=tarif][value=entreprise]'); if(x&&x.checked){ document.querySelector('input[name=tarif][value=partenaire]').checked=true; }
   }
   var t=(document.querySelector('input[name=tarif]:checked')||{}).value;
