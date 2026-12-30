@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-22T18:08:52.052Z",
+ "maj": "2026-12-30T15:47:32.827Z",
  "seances": [
   {
    "code": "PAR-1202-19",
@@ -175,7 +175,7 @@
    "ville": "Nice",
    "date": "2027-02-10",
    "jour": "Mercredi 10 février 2027",
-   "heure": "19h30",
+   "heure": "20h",
    "troupe": "",
    "theatre": "Espace Magnan",
    "adresse": "31 rue Louis de Coppet, 06000 Nice",
